@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' data: blob:; connect-src 'self' https://zaptor-games.github.io data: blob: wss://0.peerjs.com wss://broker.hivemq.com:8884 wss://test.mosquitto.org:8081 wss://relay.primal.net wss://nostr.data.haus wss://relay.ditto.pub; worker-src 'self' blob:; frame-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<script>if(top!==self){var z=0;try{z=top.location.host===location.host}catch(e){}if(!z)document.documentElement.style.display='none'}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kasteelwacht: torenverdediging met Ziggy in je browser</title>
+<meta name="description" content="Kasteelwacht is een gratis torenverdedigingsspel: bouw 6 soorten torens op 8 kaarten, hou kobolds, rotsgieren, draak Vurion en de Moerastrol buiten de poort en verdedig samen met een vriend. Meteen in je browser, geen download.">
+<!-- seo (gemaakt door tools/website_seo.ps1, niet met de hand aanpassen) -->
+<link rel="canonical" href="https://zaptorgames.netlify.app/kasteel.html">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Zaptor Games">
+<meta property="og:locale" content="nl_BE">
+<meta property="og:url" content="https://zaptorgames.netlify.app/kasteel.html">
+<meta property="og:title" content="Kasteelwacht: torenverdediging met Ziggy in je browser">
+<meta property="og:description" content="Kasteelwacht is een gratis torenverdedigingsspel: bouw 6 soorten torens op 8 kaarten, hou kobolds, rotsgieren, draak Vurion en de Moerastrol buiten de poort en verdedig samen met een vriend. Meteen in je browser, geen download.">
+<meta property="og:image" content="https://zaptorgames.netlify.app/beelden/kasteel_spel.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="/manifest.webmanifest">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Kasteelwacht","url":"https://zaptorgames.netlify.app/kasteel.html","image":"https://zaptorgames.netlify.app/beelden/kasteel_spel.jpg","description":"Kasteelwacht is een gratis torenverdedigingsspel: bouw 6 soorten torens op 8 kaarten, hou kobolds, rotsgieren, draak Vurion en de Moerastrol buiten de poort en verdedig samen met een vriend. Meteen in je browser, geen download.","genre":"Strategie, torenverdediging","gamePlatform":"Webbrowser","applicationCategory":"Game","operatingSystem":"Windows, macOS, ChromeOS, Android, iOS","inLanguage":"nl","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"publisher":{"@type":"Organization","name":"Zaptor Games","url":"https://zaptorgames.netlify.app/"}}</script>
+<!-- /seo -->
+<meta name="theme-color" content="#0a1220">
+<link rel="icon" type="image/png" href="beelden/kasteel_icoon.png">
+<link rel="apple-touch-icon" href="beelden/kasteel_icoon.png">
+<style>
+@font-face { font-family: "Lilita One"; src: url("fonts/LilitaOne.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Nunito"; src: url("fonts/Nunito-ExtraBold.woff2") format("woff2"); font-weight: 800; font-display: swap; }
+
+:root {
+	--nacht: #0a1220;
+	--nacht2: #111c30;
+	--gras: #2f8a3a;
+	--rand: rgba(255, 255, 255, 0.09);
+	--tekst: #f4f7fb;
+	--zacht: #9fb0c8;
+	--limoen: #c6ff3d;
+	--oranje: #ff8d2a;
+	--paars: #8a5cff;
+	--geel: #ffd23f;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { background: var(--nacht); color: var(--tekst); font-family: "Nunito", system-ui, sans-serif; font-weight: 800; line-height: 1.5; overflow-x: hidden; }
+a { color: inherit; }
+img { display: block; max-width: 100%; }
+.titel { font-family: "Lilita One", "Nunito", sans-serif; font-weight: 400; letter-spacing: 0.01em; line-height: 0.95; }
+.breed { width: min(1120px, 100% - 32px); margin-inline: auto; }
+
+.balk { position: sticky; top: 0; z-index: 20; background: rgba(10, 18, 32, 0.78); backdrop-filter: blur(12px); border-bottom: 1px solid var(--rand); }
+.balk .breed { display: flex; align-items: center; gap: 12px; height: 64px; }
+.balk img { width: 40px; height: 40px; border-radius: 11px; }
+.balk .naam { font-size: 26px; white-space: nowrap; }
+.balk .naam span { color: var(--limoen); }
+.balk nav { margin-left: auto; display: flex; gap: 22px; }
+.balk nav a { text-decoration: none; color: var(--zacht); font-size: 15px; }
+.balk nav a:hover { color: var(--limoen); }
+.terug { text-decoration: none; color: var(--zacht); font-size: 15px; padding: 6px 12px; border: 1px solid var(--rand); border-radius: 999px; margin-right: 6px; white-space: nowrap; }
+.terug:hover { color: var(--tekst); border-color: var(--limoen); }
+@media (max-width: 640px) { .balk nav { display: none; } .terug span { display: none; } }
+@media (max-width: 420px) { .balk .naam { font-size: 19px; } }
+
+.knop {
+	display: inline-flex; align-items: center; gap: 10px; text-decoration: none; cursor: pointer;
+	font-family: "Lilita One", sans-serif; font-size: 22px; padding: 14px 26px; border-radius: 16px; border: 0;
+	background: var(--limoen); color: var(--nacht);
+	box-shadow: 0 6px 0 #6f9a12, 0 14px 30px rgba(198, 255, 61, 0.25); transition: transform 0.12s, box-shadow 0.12s;
+}
+.knop:hover { transform: translateY(-2px); }
+.knop:active { transform: translateY(4px); box-shadow: 0 2px 0 #6f9a12; }
+.knop.zacht { background: rgba(255,255,255,0.08); color: var(--tekst); box-shadow: inset 0 0 0 1px var(--rand); font-size: 18px; }
+
+/* held met het stadion op de achtergrond */
+.held { position: relative; padding: 90px 0 70px; overflow: hidden; }
+.held .bg { position: absolute; inset: 0; z-index: -1; }
+.held .bg img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.06); filter: saturate(1.15); }
+.held .bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(10,18,32,0.95) 30%, rgba(10,18,32,0.4)), linear-gradient(transparent 60%, var(--nacht)); }
+.held .boven { color: var(--limoen); font-size: 15px; letter-spacing: 0.2em; }
+.held h1 { font-size: clamp(42px, 8.5vw, 112px); margin: 10px 0 14px; }
+.held h1 span { color: var(--limoen); display: block; }
+.held p { color: #d3dceb; font-size: 19px; max-width: 520px; }
+.held .rij { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 28px; }
+.held .bal { position: absolute; right: 8%; bottom: 40px; width: 90px; height: 90px; animation: stuit 1.6s cubic-bezier(.4,0,.6,1) infinite; }
+@keyframes stuit { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-120px) rotate(180deg); } }
+@media (max-width: 700px) { .held .bal { display: none; } }
+
+/* sfeer: lichtbundels die zwaaien, flitsende fotocamera's en confetti, en een juichend publiek */
+.held { isolation: isolate; }
+.held .breed { position: relative; z-index: 1; }
+.sfeer-doek { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+.straal { position: absolute; top: -12%; width: 190px; height: 135%; z-index: 0; pointer-events: none; transform-origin: 50% 0; background: linear-gradient(rgba(255, 250, 220, 0.2), transparent 75%); filter: blur(8px); clip-path: polygon(44% 0, 56% 0, 100% 100%, 0 100%); animation: zwaai 8s ease-in-out infinite alternate; }
+.straal.a { left: 8%; }
+.straal.b { right: 6%; animation-duration: 10s; animation-delay: -4s; }
+.straal.c { left: 46%; animation-duration: 12s; animation-delay: -7s; opacity: 0.6; }
+@keyframes zwaai { from { transform: rotate(-22deg); } to { transform: rotate(22deg); } }
+.publiek { position: absolute; left: -20px; right: -20px; bottom: -6px; height: 64px; z-index: 0; pointer-events: none; opacity: 0.7;
+	background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='64'%3E%3Cg fill='%23050a14'%3E%3Ccircle cx='12' cy='26' r='9'/%3E%3Crect x='1' y='34' width='22' height='30' rx='9'/%3E%3Ccircle cx='42' cy='20' r='10'/%3E%3Crect x='30' y='29' width='24' height='35' rx='10'/%3E%3Ccircle cx='72' cy='28' r='8'/%3E%3Crect x='62' y='35' width='20' height='29' rx='8'/%3E%3Ccircle cx='100' cy='22' r='9'/%3E%3Crect x='89' y='31' width='22' height='33' rx='9'/%3E%3Crect x='96' y='4' width='4' height='20' rx='2'/%3E%3C/g%3E%3C/svg%3E") repeat-x bottom / 120px 64px;
+	animation: juich 0.7s steps(2) infinite; }
+.publiek.twee { bottom: -18px; opacity: 0.95; background-position-x: 60px; animation-delay: -0.35s; }
+@keyframes juich { 50% { transform: translateY(-5px); } }
+
+/* speelvak: groot, op een gloeiend grasveld */
+section { padding: 50px 0; }
+.spelen { position: relative; overflow: hidden; isolation: isolate; padding: 40px 0 60px; }
+.spelen::before { content: ""; position: absolute; inset: 0; z-index: -1;
+	background:
+		radial-gradient(ellipse at 50% 55%, rgba(255, 141, 42, 0.26), transparent 62%),
+		radial-gradient(ellipse at 15% 0%, rgba(198, 255, 61, 0.12), transparent 40%),
+		radial-gradient(ellipse at 85% 0%, rgba(138, 92, 255, 0.16), transparent 40%),
+		repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.03) 0 90px, transparent 90px 180px); }
+.spelen::after { content: ""; position: absolute; left: 50%; top: 50%; width: min(520px, 70vw); aspect-ratio: 1; transform: translate(-50%, -50%); border: 3px solid rgba(255, 255, 255, 0.05); border-radius: 50%; z-index: -1; }
+.spelen .groot { width: min(1440px, calc(100% - 32px), calc((100vh - 150px) * 16 / 9)); min-width: min(100% - 32px, 760px); margin-inline: auto; position: relative; }
+.spelen .groot .scherm { box-shadow: 0 0 0 1px var(--rand), 0 0 60px rgba(198, 255, 61, 0.18), 0 40px 90px rgba(0, 0, 0, 0.6); }
+.scherm { position: relative; aspect-ratio: 16 / 9; border-radius: 22px; overflow: hidden; background: #000; border: 2px solid var(--rand); box-shadow: 0 30px 70px rgba(0,0,0,0.5); }
+.scherm iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+#start { position: absolute; inset: 0; display: grid; place-items: center; cursor: pointer; }
+#start img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: brightness(0.55); transition: transform 0.4s, filter 0.4s; }
+#start:hover img { transform: scale(1.03); filter: brightness(0.7); }
+#start .speel { position: relative; display: grid; place-items: center; gap: 10px; text-align: center; }
+#start .rond { width: 110px; height: 110px; border-radius: 50%; background: var(--limoen); display: grid; place-items: center; box-shadow: 0 0 0 12px rgba(198,255,61,0.25), 0 0 60px rgba(198,255,61,0.6); animation: puls 1.6s infinite; }
+#start .rond::after { content: ""; border-left: 34px solid var(--nacht); border-top: 21px solid transparent; border-bottom: 21px solid transparent; margin-left: 8px; }
+@keyframes puls { 50% { box-shadow: 0 0 0 22px rgba(198,255,61,0.08), 0 0 80px rgba(198,255,61,0.7); } }
+#start .titel { font-size: 34px; text-shadow: 0 4px 20px rgba(0,0,0,0.6); }
+#start small { color: #d3dceb; }
+.onder { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; margin-top: 14px; color: var(--zacht); font-size: 14px; align-items: center; }
+
+.kop { text-align: center; margin-bottom: 30px; }
+.kop .boven { color: var(--oranje); font-size: 14px; letter-spacing: 0.2em; }
+.kop h2 { font-size: clamp(34px, 5vw, 54px); margin-top: 8px; }
+.kaarten { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+@media (max-width: 860px) { .kaarten { grid-template-columns: 1fr; } }
+.kaart { background: var(--nacht2); border: 1px solid var(--rand); border-radius: 22px; padding: 26px; transition: transform 0.2s, border-color 0.2s; }
+.kaart:hover { transform: translateY(-4px); border-color: var(--k); }
+.kaart .ic { font-size: 34px; }
+.kaart h3 { font-family: "Lilita One", sans-serif; font-weight: 400; font-size: 26px; margin: 8px 0 6px; color: var(--k); }
+.kaart p { color: var(--zacht); }
+
+.fotos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+@media (max-width: 760px) { .fotos { grid-template-columns: 1fr; } }
+.fotos img { border-radius: 18px; border: 1px solid var(--rand); aspect-ratio: 16 / 9; object-fit: cover; width: 100%; transition: transform 0.25s; }
+.fotos img:hover { transform: scale(1.03) rotate(-0.5deg); }
+
+.toetsen { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+@media (max-width: 760px) { .toetsen { grid-template-columns: 1fr; } }
+.toetsen .kaart { min-width: 0; }
+.toetsen .kaart ul { list-style: none; display: grid; gap: 10px; margin-top: 10px; }
+.toetsen li { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; color: var(--zacht); }
+kbd { font-family: "Nunito", sans-serif; font-weight: 800; font-size: 14px; color: var(--tekst); background: rgba(255,255,255,0.08); border: 1px solid var(--rand); border-bottom-width: 3px; border-radius: 8px; padding: 2px 9px; min-width: 34px; text-align: center; }
+
+footer { border-top: 1px solid var(--rand); padding: 28px 0 40px; color: var(--zacht); font-size: 14px; margin-top: 30px; }
+footer .breed { display: flex; flex-wrap: wrap; gap: 10px 26px; justify-content: space-between; }
+@media (max-width: 700px) { .straal.c, .publiek.twee { display: none; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+
+<header class="balk">
+	<div class="breed">
+		<a class="terug" href="index.html">&larr; <span>Alle games</span></a>
+		<img src="beelden/kasteel_icoon.png" alt="">
+		<div class="naam titel">KASTEEL<span>WACHT</span></div>
+		<nav>
+			<a href="#spelen">Spelen</a>
+			<a href="#wat">Wat is het</a>
+			<a href="#toetsen">Besturing</a>
+		</nav>
+	</div>
+</header>
+
+<div class="held">
+	<div class="bg"><img src="beelden/kasteel_bliksem.jpg" alt=""></div>
+	<div class="breed">
+		<div class="boven titel">NIEUW VAN ZAPTOR GAMES · TORENVERDEDIGING</div>
+		<h1 class="titel">KASTEEL<span>WACHT</span></h1>
+		<p>Verdedig het kasteel van commandant Ziggy de giraf! Bouw boogschutters, ijstorens, kanonnen, katapulten, bliksemtorens en drakenkoppen langs de weg en hou kobolds, zwarte ridders, rotsgieren, draak Vurion en de Moerastrol buiten de poort. Alleen of samen met een vriend!</p>
+		<div class="rij">
+			<a class="knop" href="#spelen" onclick="startSpel()">▶ SPEEL NU</a>
+			<a class="knop zacht" href="#wat">Wat is het?</a>
+		</div>
+	</div>
+</div>
+
+<section id="spelen" class="spelen">
+	<canvas class="sfeer-doek" aria-hidden="true"></canvas>
+	<div class="groot">
+		<div class="scherm" id="scherm">
+			<div id="start" role="button" tabindex="0" aria-label="Start Kasteelwacht" onclick="startSpel()">
+				<img src="beelden/kasteel_menu.jpg" alt="">
+				<div class="speel"><div class="rond"></div><div class="titel">KLIK OM TE SPELEN</div><small>Geluid aan? Dan hoor je de trompetten!</small></div>
+			</div>
+		</div>
+		<div class="onder">
+			<span>Speel je op een gsm? Draai hem in de breedte.</span>
+			<a class="knop zacht" href="#spelen" onclick="volScherm(); return false;">⛶ Volledig scherm</a>
+		</div>
+	</div>
+</section>
+
+<section id="wat">
+	<div class="breed">
+		<div class="kop"><div class="boven titel">WAT IS HET</div><h2 class="titel">Zo speel je Kasteelwacht</h2></div>
+		<div class="kaarten">
+			<div class="kaart" style="--k: var(--oranje)"><div class="ic">⚡</div><h3>Nieuw: bliksem en vuur</h3><p>De Bliksemtoren springt van vijand naar vijand, de Drakenkop zet een hele rij in brand. Twee nieuwe kaarten: het Gletsjermeer en het Moeraseiland.</p></div>
+			<div class="kaart" style="--k: var(--oranje)"><div class="ic">🧌</div><h3>Nieuw: de Moerastrol</h3><p>Rotsgieren vliegen over alles heen, schilddragers beschermen hun vrienden en moddermonsters splitsen. En de Moerastrol legt je torens stil met één stamp!</p></div>
+			<div class="kaart" style="--k: var(--oranje)"><div class="ic">♾️</div><h3>Nieuw: Eindeloze belegering</h3><p>Golven die steeds zwaarder worden, met om de 10 golven een baas. Hoe lang hou jij het kasteel vast?</p></div>
+			<div class="kaart" style="--k: var(--limoen)"><div class="ic">🏰</div><h3>6 torens, 8 kaarten</h3><p>Boogschutters, ijstorens, kanonnen, katapulten, bliksemtorens en drakenkoppen, elk 3 keer te verbeteren. Van de Groene Weide tot het Moeraseiland, met sterren per kaart.</p></div>
+			<div class="kaart" style="--k: var(--oranje)"><div class="ic">🐉</div><h3>Veel soorten vijanden</h3><p>Kobolds, schaduwwolven, vleermuizen, zwarte ridders, sjamanen, stormrammen en draak Vurion. Ziggy vertelt je hoe je ze verslaat, en zijn bliksem helpt als het spannend wordt!</p></div>
+			<div class="kaart" style="--k: var(--paars)"><div class="ic">🤝</div><h3>Smidse en samen spelen</h3><p>Maak je torens voor altijd sterker in de smidse. Of verdedig online samen met een vriend, met of zonder code, en met één gedeelde schatkist.</p></div>
+		</div>
+	</div>
+</section>
+
+<section>
+	<div class="breed">
+		<div class="kop"><div class="boven titel">IN BEELD</div><h2 class="titel">Zo ziet het eruit</h2></div>
+		<div class="fotos">
+			<img src="beelden/kasteel_bliksem.jpg" alt="Kasteelwacht: bliksemtorens en drakenkoppen op het Moeraseiland" loading="lazy">
+			<img src="beelden/kasteel_kaart_nieuw.jpg" alt="Kasteelwacht: het Gletsjermeer" loading="lazy">
+			<img src="beelden/kasteel_baas2.jpg" alt="Kasteelwacht: de Moerastrol stampt" loading="lazy">
+			<img src="beelden/kasteel_kaart.jpg" alt="Kasteelwacht: kies een kaart" loading="lazy">
+			<img src="beelden/kasteel_spel.jpg" alt="Kasteelwacht: een grote golf bij de Drakenrots" loading="lazy">
+			<img src="beelden/kasteel_smidse.jpg" alt="Kasteelwacht: de smidse met verbeteringen" loading="lazy">
+		</div>
+	</div>
+</section>
+
+<section id="toetsen">
+	<div class="breed">
+		<div class="kop"><div class="boven titel">BESTURING</div><h2 class="titel">De knoppen</h2></div>
+		<div class="toetsen">
+			<div class="kaart" style="--k: var(--limoen)">
+				<h3>💻 Computer</h3>
+				<ul>
+						<li>Klik op een stenen plek: kies een toren</li><li>Klik op een toren: verbeteren, verkopen of doelwit kiezen</li>
+						<li><kbd>Spatie</kbd> volgende golf · <kbd>F</kbd> sneller (x2) · <kbd>B</kbd> Ziggy&#39;s bliksem</li><li><kbd>1</kbd>-<kbd>6</kbd> torens · <kbd>U</kbd> verbeteren · <kbd>V</kbd> verkopen</li>
+						<li><kbd>Esc</kbd> of <kbd>P</kbd> pauze</li>
+				</ul>
+			</div>
+			<div class="kaart" style="--k: var(--oranje)">
+				<h3>📱 Gsm of tablet</h3>
+				<ul>
+						<li>Tik op een plek of toren: je ziet de info en het bereik</li>
+						<li>Tik nog eens om te bouwen of te verbeteren</li>
+						<li>Draai je gsm in de breedte</li>
+				</ul>
+			</div>
+		</div>
+	</div>
+</section>
+
+<footer>
+	<div class="breed">
+		<span>© <span id="jaar"></span> <a href="index.html">Zaptor Games</a> · Kasteelwacht · Speel ook <a href="voetbal.html">The Football Game</a> en <a href="zombiewoud.html">Zombiewoud</a></span>
+		<span>Gemaakt met <a href="https://godotengine.org" target="_blank" rel="noopener">Godot</a> · Lettertypes <a href="fonts/OFL-LilitaOne.txt">Lilita One</a> en <a href="fonts/OFL-Nunito.txt">Nunito</a> (SIL OFL) · <a href="licenties.html">Licenties &amp; privacy</a></span>
+	</div>
+</footer>
+
+<script>
+document.getElementById("jaar").textContent = new Date().getFullYear();
+
+// het spel pas laden als je erop klikt (zo laadt de website zelf meteen)
+function startSpel() {
+	// alle games spelen we op de speelpagina (daar zie je ook andere games en 'verder spelen')
+	location.href = "speel.html?game=kasteelwacht";
+	return;
+	var scherm = document.getElementById("scherm");
+	if (scherm.querySelector("iframe")) return;
+	// op een gsm: het spel op een eigen pagina, met het hele scherm
+	if (window.matchMedia("(pointer: coarse)").matches && window.innerWidth < 900) {
+		window.location.href = "kasteel/index.html";
+		return;
+	}
+	var f = document.createElement("iframe");
+	f.src = "kasteel/index.html";
+	f.title = "Kasteelwacht";
+	f.allow = "autoplay; fullscreen; gamepad";
+	f.allowFullscreen = true;
+	scherm.appendChild(f);
+	var st = document.getElementById("start");
+	if (st) st.remove();
+	f.addEventListener("load", function () { f.focus(); });
+}
+
+function volScherm() {
+	startSpel();
+	var s = document.getElementById("scherm");
+	(s.requestFullscreen || s.webkitRequestFullscreen || function () {}).call(s);
+	var f = s.querySelector("iframe");
+	if (f) f.focus();
+}
+
+document.getElementById("start").addEventListener("keydown", function (e) {
+	if (e.key === "Enter" || e.key === " ") { e.preventDefault(); startSpel(); }
+});
+// sfeer: confetti die rustig valt en flitsende fotocamera's in het publiek
+// (stopt vanzelf als je het niet ziet, en helemaal uit als je "minder beweging" aanzet)
+document.querySelectorAll(".sfeer-doek").forEach(function (c) {
+	if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+	var ctx = c.getContext("2d");
+	var kleuren = ["#c6ff3d", "#ff8d2a", "#8a5cff", "#ffd23f", "#4fb3ff", "#ff4fa3"];
+	var veel = window.innerWidth < 700 ? 18 : 34;
+	var stukjes = [], flitsen = [];
+	var w = 0, h = 0, dpr = Math.min(2, window.devicePixelRatio || 1);
+	function maat() {
+		var r = c.getBoundingClientRect();
+		w = r.width; h = r.height;
+		c.width = w * dpr; c.height = h * dpr;
+		ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+	}
+	maat();
+	addEventListener("resize", maat);
+	for (var i = 0; i < veel; i++) {
+		stukjes.push({ x: Math.random(), y: Math.random(), v: 0.012 + Math.random() * 0.025, z: (Math.random() - 0.5) * 0.02, d: Math.random() * 6.28, dv: (Math.random() - 0.5) * 0.12, k: kleuren[i % kleuren.length], s: 4 + Math.random() * 5 });
+	}
+	var zicht = true;
+	new IntersectionObserver(function (e) { zicht = e[0].isIntersecting; }).observe(c);
+	var vorige = 0;
+	function stap(t) {
+		requestAnimationFrame(stap);
+		if (!zicht) { vorige = t; return; }
+		var dt = Math.min(0.05, (t - vorige) / 1000 || 0.016);
+		vorige = t;
+		ctx.clearRect(0, 0, w, h);
+		// confetti
+		for (var i = 0; i < stukjes.length; i++) {
+			var p = stukjes[i];
+			p.y += p.v * dt * 3; p.x += p.z * dt * 3 + Math.sin(t / 900 + i) * 0.0004; p.d += p.dv;
+			if (p.y > 1.05) { p.y = -0.05; p.x = Math.random(); }
+			ctx.save();
+			ctx.translate(p.x * w, p.y * h);
+			ctx.rotate(p.d);
+			ctx.scale(1, Math.abs(Math.sin(p.d * 1.7)) + 0.2);
+			ctx.globalAlpha = 0.75;
+			ctx.fillStyle = p.k;
+			ctx.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2);
+			ctx.restore();
+		}
+		// fotoflitsen: af en toe een felle witte flits, vooral onderaan (het publiek) en bovenaan (de tribunes)
+		if (Math.random() < dt * 2.2) {
+			flitsen.push({ x: Math.random() * w, y: Math.random() < 0.5 ? h - 20 - Math.random() * 60 : Math.random() * h * 0.25, l: 1 });
+		}
+		for (var j = flitsen.length - 1; j >= 0; j--) {
+			var f = flitsen[j];
+			f.l -= dt * 4;
+			if (f.l <= 0) { flitsen.splice(j, 1); continue; }
+			var g = ctx.createRadialGradient(f.x, f.y, 0, f.x, f.y, 26);
+			g.addColorStop(0, "rgba(255,255,255," + (0.9 * f.l) + ")");
+			g.addColorStop(1, "rgba(255,255,255,0)");
+			ctx.globalAlpha = 1;
+			ctx.fillStyle = g;
+			ctx.fillRect(f.x - 26, f.y - 26, 52, 52);
+		}
+	}
+	requestAnimationFrame(stap);
+});
+
+// via "SPEEL NU" op de hoofdpagina: meteen starten
+if (location.hash === "#spelen") startSpel();
+</script>
+<script src="instellingen.js"></script><script src="games.js"></script><script src="namen.js"></script><script src="profiel.js"></script><script src="beheer_sleutel.js"></script><script src="beheer.js"></script><script src="vrienden.js"></script>
+<script src="delen.js"></script>
+</body>
+</html>

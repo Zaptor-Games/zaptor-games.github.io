@@ -1,0 +1,597 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' data: blob:; connect-src 'self' https://zaptor-games.github.io data: blob: wss://0.peerjs.com wss://broker.hivemq.com:8884 wss://test.mosquitto.org:8081 wss://relay.primal.net wss://nostr.data.haus wss://relay.ditto.pub; worker-src 'self' blob:; frame-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<script>if(top!==self){var z=0;try{z=top.location.host===location.host}catch(e){}if(!z)document.documentElement.style.display='none'}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zombiewoud: overleef het bos</title>
+<meta name="description" content="Zombiewoud is een gratis zombieschietspel in je browser. Overleef golven zombies, kies upgrades, speel helden vrij en word de Zombiekoning.">
+<!-- seo (gemaakt door tools/website_seo.ps1, niet met de hand aanpassen) -->
+<link rel="canonical" href="https://zaptorgames.netlify.app/zombiewoud.html">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Zaptor Games">
+<meta property="og:locale" content="nl_BE">
+<meta property="og:url" content="https://zaptorgames.netlify.app/zombiewoud.html">
+<meta property="og:title" content="Zombiewoud: overleef het bos">
+<meta property="og:description" content="Zombiewoud is een gratis zombieschietspel in je browser. Overleef golven zombies, kies upgrades, speel helden vrij en word de Zombiekoning.">
+<meta property="og:image" content="https://zaptorgames.netlify.app/beelden/spel.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="/manifest.webmanifest">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Zombiewoud","url":"https://zaptorgames.netlify.app/zombiewoud.html","image":"https://zaptorgames.netlify.app/beelden/spel.jpg","description":"Zombiewoud is een gratis zombieschietspel in je browser. Overleef golven zombies, kies upgrades, speel helden vrij en word de Zombiekoning.","genre":"Actie, schietspel","gamePlatform":"Webbrowser","applicationCategory":"Game","operatingSystem":"Windows, macOS, ChromeOS, Android, iOS","inLanguage":"nl","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"publisher":{"@type":"Organization","name":"Zaptor Games","url":"https://zaptorgames.netlify.app/"}}</script>
+<!-- /seo -->
+<meta name="theme-color" content="#12241d">
+<link rel="icon" type="image/png" href="beelden/icoon.png">
+<link rel="apple-touch-icon" href="beelden/icoon.png">
+<style>
+@font-face { font-family: "Lilita One"; src: url("fonts/LilitaOne.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Nunito"; src: url("fonts/Nunito-ExtraBold.woff2") format("woff2"); font-weight: 800; font-display: swap; }
+
+:root {
+	--bos: #12241d;
+	--bos2: #1d362c;
+	--glas: rgba(10, 20, 17, 0.72);
+	--rand: rgba(255, 255, 255, 0.1);
+	--tekst: #f7efdc;
+	--zacht: #b6c8b5;
+	--oranje: #ff8d2a;
+	--geel: #ffd23f;
+	--groen: #86d45f;
+	--lijn: #0b1310;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+	background: var(--bos);
+	color: var(--tekst);
+	font-family: "Nunito", system-ui, sans-serif;
+	font-weight: 800;
+	line-height: 1.5;
+	overflow-x: hidden;
+}
+a { color: inherit; }
+img { display: block; max-width: 100%; }
+.titel { font-family: "Lilita One", "Nunito", sans-serif; font-weight: 400; letter-spacing: 0.01em; line-height: 0.95; }
+.breed { width: min(1120px, 100% - 32px); margin-inline: auto; }
+
+/* ---------- bovenbalk */
+.balk {
+	position: sticky; top: 0; z-index: 20;
+	background: rgba(11, 19, 16, 0.82);
+	backdrop-filter: blur(10px);
+	border-bottom: 1px solid var(--rand);
+}
+.balk .breed { display: flex; align-items: center; gap: 12px; height: 64px; }
+.balk img { width: 40px; height: 40px; border-radius: 10px; }
+.balk .naam { font-size: 26px; }
+.balk .naam span { color: var(--oranje); }
+.balk nav { margin-left: auto; display: flex; gap: 22px; }
+.balk nav a { text-decoration: none; color: var(--zacht); font-size: 15px; }
+.balk nav a:hover { color: var(--oranje); }
+.balk .terug { text-decoration: none; color: var(--zacht); font-size: 15px; padding: 6px 12px; border: 1px solid var(--rand); border-radius: 999px; margin-right: 6px; white-space: nowrap; }
+.balk .terug:hover { color: var(--tekst); border-color: var(--oranje); }
+@media (max-width: 560px) { .balk .terug span { display: none; } }
+
+/* ---------- knoppen */
+.knop {
+	display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+	font-family: "Lilita One", sans-serif; font-size: 28px; letter-spacing: 0.02em;
+	color: var(--lijn); background: var(--oranje);
+	border: 3px solid var(--lijn); border-radius: 16px;
+	box-shadow: 0 6px 0 #a8531a, 0 12px 30px rgba(255, 141, 42, 0.35);
+	padding: 14px 34px; cursor: pointer; text-decoration: none;
+	transition: transform 0.12s, box-shadow 0.12s, filter 0.12s;
+}
+.knop:hover { transform: translateY(-2px); filter: brightness(1.07); }
+.knop:active { transform: translateY(4px); box-shadow: 0 2px 0 #a8531a; }
+.knop.zacht {
+	background: rgba(255, 255, 255, 0.08); color: var(--tekst);
+	border: 2px solid var(--rand); box-shadow: none; font-size: 20px; padding: 12px 24px;
+}
+.knop.zacht:hover { border-color: var(--oranje); }
+
+/* ---------- held (bovenaan) */
+.held {
+	position: relative; overflow: hidden; isolation: isolate;
+	padding: 72px 0 56px;
+}
+.held::before {
+	content: ""; position: absolute; inset: -20px; z-index: -1;
+	background:
+		linear-gradient(180deg, rgba(18, 36, 29, 0.7) 0%, rgba(18, 36, 29, 0.9) 65%, var(--bos) 100%),
+		radial-gradient(ellipse at 75% 45%, rgba(255, 141, 42, 0.18), transparent 55%),
+		url("beelden/spel.jpg") center / cover no-repeat;
+	filter: blur(4px);
+}
+.held .breed { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 40px; align-items: center; }
+.held h1 { font-size: clamp(64px, 11vw, 132px); text-shadow: 0 6px 0 var(--lijn), 0 0 40px rgba(0, 0, 0, 0.6); -webkit-text-stroke: 3px var(--lijn); paint-order: stroke fill; }
+.held h1 span { display: block; color: var(--oranje); }
+.held .slogan { letter-spacing: 0.4em; color: var(--zacht); font-size: 14px; margin: 18px 0 22px; }
+.held p.uitleg { font-size: 19px; max-width: 520px; color: var(--tekst); margin-bottom: 30px; }
+.held .knoppen { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+.held .gratis { color: var(--groen); font-size: 14px; margin-top: 16px; }
+.held .icoon {
+	justify-self: center; width: min(360px, 80%);
+	border-radius: 28%; border: 4px solid var(--lijn);
+	box-shadow: 0 30px 60px rgba(0, 0, 0, 0.55), 0 0 80px rgba(255, 141, 42, 0.25);
+	transform: rotate(-4deg);
+	animation: zweef 5s ease-in-out infinite;
+}
+@keyframes zweef { 50% { transform: rotate(-2deg) translateY(-12px); } }
+
+/* ---------- speelveld */
+.spelen { padding: 30px 0 70px; scroll-margin-top: 70px; }
+.scherm {
+	position: relative; aspect-ratio: 16 / 9; width: 100%;
+	border-radius: 18px; overflow: hidden;
+	border: 3px solid var(--lijn);
+	box-shadow: 0 0 0 1px var(--rand), 0 30px 70px rgba(0, 0, 0, 0.5);
+	background: #000 url("beelden/menu.jpg") center / cover no-repeat;
+}
+.scherm iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.scherm .start {
+	position: absolute; inset: 0; display: grid; place-items: center; text-align: center;
+	background: rgba(5, 10, 8, 0.55); cursor: pointer; transition: background 0.2s;
+}
+.scherm .start:hover { background: rgba(5, 10, 8, 0.35); }
+.scherm .start .rond {
+	width: 120px; height: 120px; border-radius: 50%;
+	background: var(--oranje); border: 4px solid var(--lijn);
+	display: grid; place-items: center; margin: 0 auto 16px;
+	box-shadow: 0 0 0 10px rgba(255, 141, 42, 0.25), 0 0 60px rgba(255, 141, 42, 0.6);
+	animation: puls 1.8s ease-in-out infinite;
+}
+.scherm .start .rond::after { content: ""; border-left: 40px solid var(--lijn); border-top: 25px solid transparent; border-bottom: 25px solid transparent; margin-left: 10px; }
+@keyframes puls { 50% { box-shadow: 0 0 0 18px rgba(255, 141, 42, 0.12), 0 0 80px rgba(255, 141, 42, 0.8); } }
+.scherm .start .titel { font-size: 38px; text-shadow: 0 4px 0 var(--lijn); }
+.scherm .start small { display: block; color: var(--zacht); font-size: 14px; margin-top: 6px; }
+.onder-scherm { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center; margin-top: 14px; color: var(--zacht); font-size: 14px; }
+
+/* ---------- kopjes en blokken */
+section h2 { font-size: clamp(38px, 6vw, 56px); margin-bottom: 8px; text-shadow: 0 4px 0 var(--lijn); }
+section h2 span { color: var(--oranje); }
+section .onder-kop { color: var(--zacht); margin-bottom: 30px; font-size: 17px; }
+.blok { padding: 70px 0; scroll-margin-top: 70px; }
+.blok.donker { background: linear-gradient(180deg, var(--bos) 0%, #0d1b16 100%); }
+
+.kaarten { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.kaart {
+	background: var(--glas); border: 1px solid var(--rand); border-radius: 18px; padding: 24px;
+	transition: transform 0.15s, border-color 0.15s;
+}
+.kaart:hover { transform: translateY(-4px); border-color: var(--k, var(--oranje)); }
+.kaart .bol {
+	width: 52px; height: 52px; border-radius: 50%; margin-bottom: 14px;
+	background: var(--k, var(--oranje)); border: 3px solid var(--lijn);
+	box-shadow: 0 0 30px color-mix(in srgb, var(--k, var(--oranje)) 50%, transparent);
+	display: grid; place-items: center;
+	font-family: "Lilita One", sans-serif; font-size: 24px; color: var(--lijn);
+}
+.kaart h3 { font-family: "Lilita One", sans-serif; font-weight: 400; font-size: 25px; color: var(--k, var(--oranje)); margin-bottom: 6px; }
+.kaart p { color: var(--zacht); font-size: 16px; }
+
+.fotos { display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; }
+.fotos figure { grid-column: span 2; }
+.fotos figure:first-child { grid-column: span 4; }
+.fotos figure { border-radius: 16px; overflow: hidden; border: 2px solid var(--lijn); box-shadow: 0 0 0 1px var(--rand), 0 20px 40px rgba(0, 0, 0, 0.4); position: relative; }
+.fotos figure:first-child { grid-row: span 2; }
+.fotos img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s; }
+.fotos figure:hover img { transform: scale(1.04); }
+.fotos figcaption { position: absolute; left: 12px; bottom: 12px; background: rgba(0, 0, 0, 0.7); padding: 4px 12px; border-radius: 8px; font-size: 14px; }
+
+.toetsen { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.toetsen table { width: 100%; border-collapse: collapse; }
+.toetsen td { padding: 9px 0; border-bottom: 1px solid var(--rand); font-size: 16px; }
+.toetsen td:first-child { color: var(--zacht); }
+.toetsen td:last-child { text-align: right; }
+kbd {
+	display: inline-block; min-width: 30px; text-align: center;
+	font-family: "Nunito", sans-serif; font-size: 14px; color: var(--tekst);
+	background: #2b4b3e; border: 2px solid var(--lijn); border-bottom-width: 4px; border-radius: 7px;
+	padding: 1px 8px; margin-left: 4px;
+}
+
+.slot { text-align: center; padding: 90px 0; background: radial-gradient(ellipse at 50% 100%, rgba(255, 141, 42, 0.18), transparent 60%); }
+.slot h2 { margin-bottom: 26px; }
+
+footer { border-top: 1px solid var(--rand); padding: 30px 0 40px; color: #6f8479; font-size: 13px; }
+footer .breed { display: flex; flex-wrap: wrap; gap: 8px 26px; justify-content: space-between; }
+footer a { color: var(--zacht); }
+
+/* ---------- sfeer in de held: vuurvliegjes, mist en ogen in het donker */
+#vliegjes { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+.held .breed { position: relative; z-index: 1; }
+.mist {
+	position: absolute; left: -50%; right: -50%; height: 260px; z-index: 0; pointer-events: none;
+	background: radial-gradient(ellipse at center, rgba(182, 200, 181, 0.13), transparent 65%);
+	filter: blur(20px);
+}
+.mist.een { bottom: -40px; animation: drijf 26s linear infinite; }
+.mist.twee { bottom: 60px; opacity: 0.6; animation: drijf 38s linear infinite reverse; }
+@keyframes drijf { from { transform: translateX(-12%); } to { transform: translateX(12%); } }
+.ogen { position: absolute; z-index: 0; pointer-events: none; display: flex; gap: 9px; animation: knipper 6s infinite; }
+.ogen i { width: 7px; height: 7px; border-radius: 50%; background: #ff3b3b; box-shadow: 0 0 10px 3px rgba(255, 40, 40, 0.75); }
+.ogen i:last-child { width: 5px; height: 5px; margin-top: 1px; }
+@keyframes knipper { 0%, 44%, 50%, 100% { opacity: 1; } 47% { opacity: 0; } }
+
+/* glimmende knop */
+.knop:not(.zacht) { position: relative; overflow: hidden; }
+.knop:not(.zacht)::after {
+	content: ""; position: absolute; top: 0; bottom: 0; width: 40%; left: -60%;
+	background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+	transform: skewX(-20deg); animation: glans 3.5s ease-in-out infinite;
+}
+@keyframes glans { 0%, 70% { left: -60%; } 100% { left: 130%; } }
+
+/* ---------- cijfers */
+.cijfers { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-top: 26px; }
+.cijfer { text-align: center; background: var(--glas); border: 1px solid var(--rand); border-radius: 16px; padding: 16px 8px; }
+.cijfer b { display: block; font-family: "Lilita One", sans-serif; font-weight: 400; font-size: 44px; color: var(--geel); text-shadow: 0 4px 0 var(--lijn); line-height: 1; }
+.cijfer span { color: var(--zacht); font-size: 14px; }
+
+/* ---------- vijanden */
+.vijanden { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.vijand { display: flex; gap: 16px; align-items: center; }
+.vijand .kop {
+	flex: none; width: 74px; height: 74px; border-radius: 22px; position: relative;
+	background: var(--k); border: 3px solid var(--lijn);
+	box-shadow: inset 0 -10px 0 rgba(0, 0, 0, 0.18), 0 0 30px color-mix(in srgb, var(--k) 35%, transparent);
+}
+.vijand .kop::before, .vijand .kop::after {
+	content: ""; position: absolute; top: 26px; width: 14px; height: 14px; border-radius: 50%;
+	background: #fff; border: 3px solid var(--lijn); box-shadow: inset -3px -3px 0 #e5484d;
+}
+.vijand .kop::before { left: 12px; }
+.vijand .kop::after { right: 14px; width: 10px; height: 10px; top: 29px; }
+.vijand .mond { position: absolute; left: 20px; right: 20px; bottom: 14px; height: 7px; border-radius: 0 0 8px 8px; background: var(--lijn); }
+.vijand.groot .kop { width: 88px; height: 88px; }
+.vijand h3 { font-size: 23px; margin-bottom: 2px; }
+.vijand p { font-size: 15px; }
+.nieuw { display: inline-block; font-size: 12px; font-family: "Nunito", sans-serif; background: var(--oranje); color: var(--lijn); border-radius: 6px; padding: 0 7px; margin-left: 6px; vertical-align: middle; animation: puls2 1.4s ease-in-out infinite; }
+@keyframes puls2 { 50% { transform: scale(1.12); } }
+.vijand.boem .kop { animation: sis 0.9s ease-in-out infinite; }
+@keyframes sis { 50% { box-shadow: inset 0 -10px 0 rgba(0, 0, 0, 0.18), 0 0 46px rgba(255, 141, 42, 0.9); } }
+
+/* ---------- binnenkomen bij scrollen */
+.verschijn { opacity: 0; transform: translateY(28px); transition: opacity 0.7s ease, transform 0.7s ease; }
+.verschijn.zichtbaar { opacity: 1; transform: none; }
+.kaart.verschijn.zichtbaar { transition: opacity 0.7s ease, transform 0.15s ease-out, border-color 0.15s; }
+.kaart { transform-style: preserve-3d; will-change: transform; }
+
+/* ---------- grote foto */
+.fotos figure { cursor: zoom-in; }
+#lichtbak {
+	position: fixed; inset: 0; z-index: 50; display: none; place-items: center;
+	background: rgba(3, 6, 5, 0.9); backdrop-filter: blur(6px); cursor: zoom-out; padding: 16px;
+}
+#lichtbak.open { display: grid; }
+#lichtbak img { max-width: min(1280px, 100%); max-height: 90vh; border-radius: 14px; border: 3px solid var(--lijn); box-shadow: 0 30px 80px rgba(0, 0, 0, 0.7); }
+
+@media (prefers-reduced-motion: reduce) {
+	*, *::before, *::after { animation: none !important; transition: none !important; }
+	.verschijn { opacity: 1; transform: none; }
+}
+
+/* ---------- smalle schermen (gsm) */
+@media (max-width: 860px) {
+	.held .breed { grid-template-columns: 1fr; text-align: center; }
+	.held p.uitleg { margin-inline: auto; }
+	.held .knoppen { justify-content: center; }
+	.held .icoon { width: 200px; grid-row: 1; }
+	.kaarten { grid-template-columns: 1fr 1fr; }
+	.fotos { grid-template-columns: 1fr; }
+	.fotos figure, .fotos figure:first-child { grid-column: auto; grid-row: auto; }
+	.fotos figure:first-child { grid-row: auto; }
+	.toetsen { grid-template-columns: 1fr; }
+	.balk nav { display: none; }
+	.cijfers { grid-template-columns: repeat(3, 1fr); }
+	.vijanden { grid-template-columns: 1fr 1fr; }
+	.ogen { display: none; }
+}
+@media (max-width: 520px) {
+	.kaarten { grid-template-columns: 1fr; }
+	.vijanden { grid-template-columns: 1fr; }
+	.cijfers { grid-template-columns: repeat(2, 1fr); }
+	.cijfer b { font-size: 36px; }
+	.knop { font-size: 24px; padding: 12px 26px; }
+	.scherm .start .rond { width: 84px; height: 84px; }
+	.scherm .start .rond::after { border-left-width: 28px; border-top-width: 18px; border-bottom-width: 18px; }
+	.scherm .start .titel { font-size: 26px; }
+}
+</style>
+</head>
+<body>
+
+<header class="balk">
+	<div class="breed">
+		<a class="terug" href="index.html" title="Alle games van Zaptor Games">&larr; <span>Alle games</span></a>
+		<img src="beelden/icoon.png" alt="">
+		<div class="naam titel">ZOMBIE<span>WOUD</span></div>
+		<nav>
+			<a href="#spelen">Spelen</a>
+			<a href="#wat">Wat zit erin</a>
+			<a href="#vijanden">Vijanden</a>
+			<a href="#fotos">Beelden</a>
+			<a href="#toetsen">Besturing</a>
+		</nav>
+	</div>
+</header>
+
+<section class="held">
+	<canvas id="vliegjes" aria-hidden="true"></canvas>
+	<div class="mist een"></div>
+	<div class="mist twee"></div>
+	<div class="ogen" style="left: 6%; top: 74%; animation-delay: -1s"><i></i><i></i></div>
+	<div class="ogen" style="right: 4%; top: 18%; animation-delay: -3.5s"><i></i><i></i></div>
+	<div class="ogen" style="left: 47%; top: 86%; animation-delay: -5s; transform: scale(0.8)"><i></i><i></i></div>
+	<div class="breed">
+		<div>
+			<h1 class="titel">ZOMBIE<span>WOUD</span></h1>
+			<div class="slogan">OVERLEEF HET BOS</div>
+			<p class="uitleg">Je bent alleen in een donker bos vol verlaten huizen, en de zombies komen eraan. Overleef golf na golf, kies na elke golf een nieuwe upgrade en blaas hele hordes op met explosieve vaten.</p>
+			<div class="knoppen">
+				<a class="knop" href="#spelen" onclick="startSpel()">SPEEL NU</a>
+				<a class="knop zacht" href="#wat">Wat zit erin?</a>
+			</div>
+			<div class="gratis">100% gratis · werkt in je browser · ook op gsm en tablet</div>
+		</div>
+		<img class="icoon" src="beelden/icoon_groot.png" alt="Zombiewoud-icoon: een zombiekop in het bos">
+	</div>
+</section>
+
+<section class="spelen" id="spelen">
+	<div class="breed">
+		<div class="scherm" id="scherm">
+			<div class="start" id="start" onclick="startSpel()" role="button" tabindex="0" aria-label="Start het spel">
+				<div>
+					<div class="rond"></div>
+					<div class="titel">KLIK OM TE SPELEN</div>
+					<small>Het spel laadt in een paar seconden (± 12 MB)</small>
+				</div>
+			</div>
+		</div>
+		<div class="onder-scherm">
+			<span>Tip: je voortgang wordt bewaard in je browser. Kom elke dag terug voor je dagbeloning!</span>
+			<button class="knop zacht" onclick="volScherm()">⛶ Volledig scherm</button>
+		</div>
+	</div>
+</section>
+
+<section class="blok donker" id="wat">
+	<div class="breed">
+		<h2 class="titel">WAT ZIT <span>ERIN?</span></h2>
+		<p class="onder-kop">Elk potje speelt anders. Hoe langer je overleeft, hoe gekker het wordt.</p>
+		<div class="kaarten">
+			<div class="kaart" style="--k: #ffd23f"><div class="bol">U</div><h3>Upgrades na elke golf</h3><p>Kies uit drie kaarten: dubbelloops, doorboren, kritieke treffers, vampier, ontploffende zombies... Ze stapelen op! En de laatste zombie van elke golf gaat in slow-motion.</p></div>
+			<div class="kaart" style="--k: #5ec8ff"><div class="bol">8</div><h3>8 helden</h3><p>Van Sam tot de legendarische Titan, elk met een eigen superkracht: kogelstorm, kettingbliksem, vriesgolf, een drone...</p></div>
+			<div class="kaart" style="--k: #b26bff"><div class="bol">W</div><h3>9 wapens</h3><p>Van pistool tot minigun, in vijf zeldzaamheden. Zeldzame wapens gloeien en schieten gekleurde kogels.</p></div>
+			<div class="kaart" style="--k: #86d45f"><div class="bol">7</div><h3>11 mappen, 4 modes</h3><p>Het Bos, De Stad, het besneeuwde Winterwoud, De Boerderij en <b>nieuw:</b> het mistige Kerkhof, de Woestijn met zandstormen en het Ziekenhuisterrein... Speel Overleven, Eindeloos, Tijdrace of vecht tegen De Reus. <b>Nieuw:</b> speel samen met z'n tweeën op één toetsenbord!</p></div>
+			<div class="kaart" style="--k: #ff8d2a"><div class="bol">D</div><h3>Dagbeloning &amp; opdrachten</h3><p>Elke dag munten en drie nieuwe opdrachten, en na elk potje een beloningskist. <b>Nieuw:</b> mysteriekisten in de winkel, met kans op een nieuw wapen of een nieuwe held!</p></div>
+			<div class="kaart" style="--k: #e5484d"><div class="bol">!</div><h3>Boem!</h3><p>Schiet op een vat en kijk hoe de kettingreactie zombies de lucht in blaast. Hoe langer je reeks, hoe meer munten.</p></div>
+		</div>
+		<div class="cijfers">
+			<div class="cijfer verschijn"><b data-tel="8">8</b><span>helden</span></div>
+			<div class="cijfer verschijn"><b data-tel="9">9</b><span>wapens</span></div>
+			<div class="cijfer verschijn"><b data-tel="7">7</b><span>mappen</span></div>
+			<div class="cijfer verschijn"><b data-tel="11">11</b><span>upgrades</span></div>
+			<div class="cijfer verschijn"><b>∞</b><span>zombies</span></div>
+		</div>
+	</div>
+</section>
+
+<section class="blok" id="vijanden">
+	<div class="breed">
+		<h2 class="titel">KEN JE <span>VIJAND</span></h2>
+		<p class="onder-kop">Ze komen uit het bos. Elke soort vraagt een andere aanpak.</p>
+		<div class="vijanden">
+			<div class="kaart vijand" style="--k: #8fbf6a"><div class="kop"><div class="mond"></div></div><div><h3>Loper</h3><p>Traag maar met velen. Houd ze op afstand.</p></div></div>
+			<div class="kaart vijand" style="--k: #a8cc6e"><div class="kop"><div class="mond"></div></div><div><h3>Renner</h3><p>Klein en razendsnel. Vanaf golf 2 sprinten ze op je af.</p></div></div>
+			<div class="kaart vijand" style="--k: #6f9e5a"><div class="kop"><div class="mond"></div></div><div><h3>Bruut</h3><p>Groot, taai en slaat hard. Laat vaak power-ups vallen.</p></div></div>
+			<div class="kaart vijand" style="--k: #b9cc4a"><div class="kop"><div class="mond"></div></div><div><h3>Spuwer</h3><p>Spuwt gif van ver. Blijf bewegen!</p></div></div>
+			<div class="kaart vijand boem" style="--k: #e0873a"><div class="kop"><div class="mond"></div></div><div><h3>Ontploffer<span class="nieuw">NIEUW</span></h3><p>Gloeit, sist en rent op je af. Schiet hem neer tussen andere zombies voor een kettingreactie.</p></div></div>
+			<div class="kaart vijand boem" style="--k: #ffd23f"><div class="kop"><div class="mond"></div></div><div><h3>Gouden zombie<span class="nieuw">NIEUW</span></h3><p>Zeldzaam en snel. Hij vlucht voor je! Vang hem binnen 20 seconden voor een jackpot.</p></div></div>
+			<div class="kaart vijand groot" style="--k: #5c8a4c"><div class="kop"><div class="mond"></div></div><div><h3>De Reus</h3><p>De baas van het bos. Roept hulp en laat de grond trillen.</p></div></div>
+		</div>
+	</div>
+</section>
+
+<section class="blok" id="fotos">
+	<div class="breed">
+		<h2 class="titel">IN <span>BEELD</span></h2>
+		<p class="onder-kop">Zo ziet het eruit.</p>
+		<div class="fotos">
+			<figure><img src="beelden/spel.jpg" alt="Een held omringd door zombies in het bos" loading="lazy"><figcaption>Golf na golf zombies</figcaption></figure>
+			<figure><img src="beelden/keuze.jpg" alt="Het scherm om een upgrade te kiezen" loading="lazy"><figcaption>Kies je upgrade</figcaption></figure>
+			<figure><img src="beelden/menu.jpg" alt="Het startscherm met kampvuur" loading="lazy"><figcaption>Rust bij het kampvuur</figcaption></figure>
+			<figure><img src="beelden/zw_kerkhof.jpg" alt="Het Kerkhof: grafstenen, hekken en zombies in de mist" loading="lazy"><figcaption>Nieuw: Het Kerkhof</figcaption></figure>
+			<figure><img src="beelden/zw_woestijn.jpg" alt="De Woestijn: cactussen, zand en zombies" loading="lazy"><figcaption>Nieuw: De Woestijn</figcaption></figure>
+			<figure><img src="beelden/zw_ziekenhuis.jpg" alt="Ziekenhuisterrein: ambulances en een groot ziekenhuis" loading="lazy"><figcaption>Nieuw: Ziekenhuisterrein</figcaption></figure>
+		</div>
+	</div>
+</section>
+
+<section class="blok donker" id="toetsen">
+	<div class="breed">
+		<h2 class="titel">BESTU<span>RING</span></h2>
+		<p class="onder-kop">Met toetsenbord en muis, of met je duimen op gsm en tablet.</p>
+		<div class="toetsen">
+			<div class="kaart">
+				<h3>Computer</h3>
+				<table>
+					<tr><td>Lopen</td><td><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> of pijltjes</td></tr>
+					<tr><td>Richten en schieten</td><td>muis, linkerknop ingedrukt</td></tr>
+					<tr><td>Sprinten</td><td><kbd>Shift</kbd></td></tr>
+					<tr><td>Superkracht</td><td><kbd>Spatie</kbd></td></tr>
+					<tr><td>Herladen</td><td><kbd>R</kbd></td></tr>
+					<tr><td>Wapen wisselen</td><td><kbd>1</kbd>–<kbd>7</kbd> of scrollwiel</td></tr>
+					<tr><td>Grote kaart · Pauze</td><td><kbd>M</kbd> · <kbd>Esc</kbd></td></tr>
+					<tr><td>Speler 2 (met z'n tweeën)</td><td><kbd>pijltjes</kbd> · <kbd>rechter Ctrl</kbd>/<kbd>Enter</kbd> schieten · <kbd>rechter Shift</kbd> herladen</td></tr>
+				</table>
+			</div>
+			<div class="kaart" style="--k: #5ec8ff">
+				<h3>Gsm en tablet</h3>
+				<table>
+					<tr><td>Lopen</td><td>linkerduim</td></tr>
+					<tr><td>Richten en schieten</td><td>rechterduim</td></tr>
+					<tr><td>Sprinten</td><td>linkerduim helemaal duwen</td></tr>
+					<tr><td>Superkracht</td><td>ster rechtsonder</td></tr>
+					<tr><td>Wapen wisselen</td><td>tik op een wapen</td></tr>
+					<tr><td>Grote kaart</td><td>tik op de minikaart</td></tr>
+				</table>
+			</div>
+		</div>
+	</div>
+</section>
+
+<section class="slot">
+	<div class="breed">
+		<h2 class="titel">DURF JIJ HET <span>BOS</span> IN?</h2>
+		<a class="knop" href="#spelen" onclick="startSpel()">SPEEL NU, GRATIS</a>
+	</div>
+</section>
+
+<footer>
+	<div class="breed">
+		<span>© <span id="jaar"></span> <a href="index.html">Zaptor Games</a> · Zombiewoud · Speel ook <a href="voetbal.html">The Football Game</a></span>
+		<span>Gemaakt met <a href="https://godotengine.org" target="_blank" rel="noopener">Godot</a> · Lettertypes <a href="fonts/OFL-LilitaOne.txt">Lilita One</a> en <a href="fonts/OFL-Nunito.txt">Nunito</a> (SIL OFL) · <a href="licenties.html">Licenties &amp; privacy</a></span>
+	</div>
+</footer>
+
+<div id="lichtbak" onclick="this.classList.remove('open')"><img alt=""></div>
+
+<script>
+document.getElementById("jaar").textContent = new Date().getFullYear();
+var rustig = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+// vuurvliegjes in de held
+(function () {
+	var c = document.getElementById("vliegjes");
+	if (!c || rustig) return;
+	var ctx = c.getContext("2d");
+	var vl = [];
+	function maat() {
+		var r = c.getBoundingClientRect();
+		c.width = r.width * devicePixelRatio;
+		c.height = r.height * devicePixelRatio;
+	}
+	maat();
+	addEventListener("resize", maat);
+	for (var i = 0; i < 46; i++) {
+		vl.push({ x: Math.random(), y: Math.random(), vx: (Math.random() - 0.5) * 0.00025, vy: (Math.random() - 0.5) * 0.00025, f: Math.random() * 6.28, r: 1 + Math.random() * 2.2 });
+	}
+	var zicht = true;
+	new IntersectionObserver(function (e) { zicht = e[0].isIntersecting; }).observe(c);
+	function stap(t) {
+		requestAnimationFrame(stap);
+		if (!zicht) return;
+		ctx.clearRect(0, 0, c.width, c.height);
+		for (var i = 0; i < vl.length; i++) {
+			var v = vl[i];
+			v.vx += (Math.random() - 0.5) * 0.00002; v.vy += (Math.random() - 0.5) * 0.00002;
+			v.vx = Math.max(-0.0004, Math.min(0.0004, v.vx)); v.vy = Math.max(-0.0004, Math.min(0.0004, v.vy));
+			v.x = (v.x + v.vx + 1) % 1; v.y = (v.y + v.vy + 1) % 1;
+			var a = 0.35 + 0.65 * Math.max(0, Math.sin(t * 0.002 + v.f));
+			var x = v.x * c.width, y = v.y * c.height, r = v.r * devicePixelRatio;
+			var g = ctx.createRadialGradient(x, y, 0, x, y, r * 7);
+			g.addColorStop(0, "rgba(255, 230, 120," + (0.55 * a) + ")");
+			g.addColorStop(1, "rgba(255, 210, 63, 0)");
+			ctx.fillStyle = g;
+			ctx.beginPath(); ctx.arc(x, y, r * 7, 0, 6.29); ctx.fill();
+			ctx.fillStyle = "rgba(255, 248, 200," + a + ")";
+			ctx.beginPath(); ctx.arc(x, y, r, 0, 6.29); ctx.fill();
+		}
+	}
+	requestAnimationFrame(stap);
+})();
+
+// dingen schuiven zacht binnen als je naar beneden scrolt, cijfers tellen op
+(function () {
+	document.querySelectorAll(".kaart, section h2, .onder-kop, .fotos figure, .scherm").forEach(function (el) { el.classList.add("verschijn"); });
+	var obs = new IntersectionObserver(function (items) {
+		items.forEach(function (it) {
+			if (!it.isIntersecting) return;
+			var el = it.target;
+			var broertjes = Array.prototype.indexOf.call(el.parentNode.children, el);
+			el.style.transitionDelay = Math.min(broertjes, 6) * 70 + "ms";
+			el.classList.add("zichtbaar");
+			var b = el.querySelector("b[data-tel]");
+			if (b && !rustig) {
+				var doel = +b.dataset.tel, start = performance.now();
+				(function tel(nu) {
+					var k = Math.min(1, (nu - start) / 900);
+					b.textContent = Math.round(doel * (1 - Math.pow(1 - k, 3)));
+					if (k < 1) requestAnimationFrame(tel);
+				})(start);
+			}
+			obs.unobserve(el);
+		});
+	}, { threshold: 0.15 });
+	document.querySelectorAll(".verschijn").forEach(function (el) { obs.observe(el); });
+	// na het binnenkomen geen vertraging meer bij hover
+	document.addEventListener("transitionend", function (e) { if (e.target.classList.contains("zichtbaar")) e.target.style.transitionDelay = ""; });
+})();
+
+// kaarten kantelen een beetje mee met de muis
+document.querySelectorAll(".kaart").forEach(function (k) {
+	if (rustig || matchMedia("(pointer: coarse)").matches) return;
+	k.addEventListener("mousemove", function (e) {
+		var r = k.getBoundingClientRect();
+		var x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+		k.style.transform = "perspective(700px) rotateY(" + (x * 10) + "deg) rotateX(" + (-y * 10) + "deg) translateY(-4px)";
+	});
+	k.addEventListener("mouseleave", function () { k.style.transform = ""; });
+});
+
+// foto's groot bekijken
+document.querySelectorAll(".fotos figure").forEach(function (f) {
+	f.addEventListener("click", function () {
+		var lb = document.getElementById("lichtbak");
+		lb.querySelector("img").src = f.querySelector("img").src;
+		lb.querySelector("img").alt = f.querySelector("img").alt;
+		lb.classList.add("open");
+	});
+});
+addEventListener("keydown", function (e) { if (e.key === "Escape") document.getElementById("lichtbak").classList.remove("open"); });
+
+// het spel pas laden als je erop klikt (zo laadt de website zelf meteen)
+function startSpel() {
+	// alle games spelen we op de speelpagina (daar zie je ook andere games en 'verder spelen')
+	location.href = "speel.html?game=zombiewoud";
+	return;
+	var scherm = document.getElementById("scherm");
+	if (scherm.querySelector("iframe")) return;
+	// op een gsm: het spel op een eigen pagina, met het hele scherm
+	if (window.matchMedia("(pointer: coarse)").matches && window.innerWidth < 900) {
+		window.location.href = "spel/index.html";
+		return;
+	}
+	var f = document.createElement("iframe");
+	f.src = "spel/index.html";
+	f.title = "Zombiewoud";
+	f.allow = "autoplay; fullscreen; gamepad";
+	f.allowFullscreen = true;
+	scherm.appendChild(f);
+	document.getElementById("start").remove();
+	f.addEventListener("load", function () { f.focus(); });
+}
+
+function volScherm() {
+	startSpel();
+	var s = document.getElementById("scherm");
+	(s.requestFullscreen || s.webkitRequestFullscreen || function () {}).call(s);
+	var f = s.querySelector("iframe");
+	if (f) f.focus();
+}
+
+document.getElementById("start").addEventListener("keydown", function (e) {
+	if (e.key === "Enter" || e.key === " ") { e.preventDefault(); startSpel(); }
+});
+// via "SPEEL NU" op de hoofdpagina van Zaptor Games: meteen starten
+if (location.hash === "#spelen") startSpel();
+</script>
+<script src="instellingen.js"></script><script src="games.js"></script><script src="namen.js"></script><script src="profiel.js"></script><script src="beheer_sleutel.js"></script><script src="beheer.js"></script><script src="vrienden.js"></script>
+<script src="delen.js"></script>
+</body>
+</html>

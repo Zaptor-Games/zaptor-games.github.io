@@ -1,0 +1,532 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' data: blob:; connect-src 'self' https://zaptor-games.github.io data: blob: wss://0.peerjs.com wss://broker.hivemq.com:8884 wss://test.mosquitto.org:8081 wss://relay.primal.net wss://nostr.data.haus wss://relay.ditto.pub; worker-src 'self' blob:; frame-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<script>if(top!==self){var z=0;try{z=top.location.host===location.host}catch(e){}if(!z)document.documentElement.style.display='none'}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Groepen en klassen · Zaptor Games</title>
+<meta name="description" content="Maak een groep met je vrienden of speel met je hele klas: weekmissies, teams, uitdagingen en toernooien op Zaptor Games.">
+<!-- seo (gemaakt door tools/website_seo.ps1, niet met de hand aanpassen) -->
+<meta name="robots" content="noindex, follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Zaptor Games">
+<meta property="og:locale" content="nl_BE">
+<meta property="og:url" content="https://zaptorgames.netlify.app/groepen.html">
+<meta property="og:title" content="Groepen en klassen · Zaptor Games">
+<meta property="og:description" content="Maak een groep met je vrienden of speel met je hele klas: weekmissies, teams, uitdagingen en toernooien op Zaptor Games.">
+<meta property="og:image" content="https://zaptorgames.netlify.app/beelden/zaptor_delen.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="/manifest.webmanifest">
+<!-- /seo -->
+<meta name="theme-color" content="#0a1220">
+<link rel="icon" type="image/png" href="beelden/zaptor_logo.png">
+<style>
+@font-face { font-family: "Lilita One"; src: url("fonts/LilitaOne.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Nunito"; src: url("fonts/Nunito-ExtraBold.woff2") format("woff2"); font-weight: 800; font-display: swap; }
+:root { --nacht: #0a1220; --nacht2: #111c30; --rand: rgba(255,255,255,0.1); --tekst: #f4f7fb; --zacht: #9fb0c8; --limoen: #c6ff3d; --geel: #ffc93c; --roze: #ff4fa3; --blauw: #4fb3ff; --kl: #8a5cff; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+[hidden] { display: none !important; }
+body { background: var(--nacht); color: var(--tekst); font-family: "Nunito", system-ui, sans-serif; font-weight: 800; line-height: 1.5; overflow-x: hidden; }
+body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: radial-gradient(ellipse at 15% 0%, rgba(138,92,255,0.28), transparent 55%), radial-gradient(ellipse at 100% 60%, rgba(79,179,255,0.16), transparent 50%); }
+a { color: inherit; }
+button, select, input { font: inherit; color: inherit; }
+.titel { font-family: "Lilita One", "Nunito", sans-serif; font-weight: 400; letter-spacing: 0.01em; line-height: 1.05; }
+.breed { width: min(1080px, 100% - 32px); margin-inline: auto; }
+.balk { position: sticky; top: 0; z-index: 30; background: rgba(10,18,32,0.85); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid var(--rand); }
+.balk .breed { width: min(1240px, 100% - 32px); display: flex; align-items: center; gap: 12px; height: 62px; }
+.terug { text-decoration: none; color: var(--zacht); font-size: 15px; padding: 7px 14px; border: 1px solid var(--rand); border-radius: 999px; white-space: nowrap; }
+.terug:hover { color: var(--tekst); border-color: var(--limoen); }
+.balk .naam { font-size: 23px; white-space: nowrap; text-decoration: none; } .balk .naam span { color: var(--geel); }
+.balk nav { margin-left: auto; }
+@media (max-width: 520px) { .balk .naam { display: none; } }
+h1 { font-size: clamp(36px, 7vw, 56px); margin: 34px 0 8px; } h1 span { color: var(--limoen); }
+.uitleg { color: #d3dceb; font-size: 17px; margin-bottom: 22px; max-width: 62ch; }
+.vlak { background: var(--nacht2); border: 1px solid var(--rand); border-radius: 24px; padding: 22px; min-width: 0; }
+.vlak h2, .vlak h3 { font-size: 22px; margin-bottom: 10px; }
+.vlak p { color: #d3dceb; font-size: 15px; }
+.klein, .vlak p.klein { color: var(--zacht); font-size: 14px; }
+.twee { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: start; margin-top: 18px; }
+.keuze { border-top: 5px solid var(--kl); display: flex; flex-direction: column; gap: 12px; }
+.keuze .groot { font-size: 46px; line-height: 1; }
+.keuze ul { list-style: none; color: #d3dceb; font-size: 15px; display: grid; gap: 4px; }
+.knop { cursor: pointer; padding: 10px 16px; border-radius: 14px; border: 2px solid var(--rand); background: rgba(255,255,255,0.05); transition: border-color 0.15s, background 0.15s, transform 0.15s; text-decoration: none; display: inline-block; text-align: center; }
+.knop:hover { transform: translateY(-2px); border-color: rgba(255,255,255,0.3); }
+.knop.vol { background: var(--limoen); color: var(--nacht); border-color: var(--limoen); } .knop.rood { border-color: rgba(255,90,90,0.5); }
+.knop:disabled { opacity: 0.45; cursor: default; transform: none; } .knop[aria-pressed=true] { border-color: var(--limoen); background: rgba(198,255,61,0.12); }
+button:focus-visible, a:focus-visible, select:focus-visible { outline: 3px solid var(--blauw); outline-offset: 3px; }
+input[type=text], select { background: rgba(255,255,255,0.06); border: 2px solid var(--rand); border-radius: 14px; padding: 11px 12px; outline: none; min-width: 0; max-width: 100%; }
+input[type=text]:focus, select:focus { border-color: var(--limoen); } select option { background: var(--nacht2); color: var(--tekst); }
+.rij { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; } .rij input { flex: 1 1 180px; }
+.melding { min-height: 24px; margin-top: 8px; font-size: 15px; color: var(--limoen); } .melding.fout { color: #ff8f8f; }
+.kies { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; } .kies button { cursor: pointer; width: 46px; height: 46px; border-radius: 14px; border: 2px solid var(--rand); background: rgba(255,255,255,0.05); font-size: 22px; line-height: 1; }
+.kies button[aria-pressed=true] { border-color: #fff; box-shadow: 0 0 0 3px var(--limoen); } .kies.kleuren button { border-radius: 50%; width: 40px; height: 40px; }
+.mijn { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 14px; margin-top: 14px; }
+.clubkaart { text-decoration: none; background: linear-gradient(160deg, color-mix(in srgb, var(--kl) 38%, var(--nacht2)), var(--nacht2) 70%); border: 2px solid color-mix(in srgb, var(--kl) 60%, transparent); border-radius: 22px; padding: 18px; display: grid; gap: 4px; transition: transform 0.15s; overflow-wrap: anywhere; }
+.clubkaart:hover { transform: translateY(-3px); } .clubkaart .em { font-size: 40px; line-height: 1.1; } .clubkaart b { font-size: 24px; } .clubkaart small { color: #d3dceb; font-size: 14px; }
+.etiket { justify-self: start; font-size: 12px; letter-spacing: 0.08em; padding: 2px 10px; border-radius: 99px; background: rgba(0,0,0,0.35); }
+.leeg { color: var(--zacht); border: 2px dashed var(--rand); border-radius: 20px; padding: 20px; text-align: center; grid-column: 1 / -1; }
+.verzoek { display: grid; grid-template-columns: 56px 1fr; gap: 4px 14px; align-items: center; background: linear-gradient(90deg, rgba(255,79,163,0.2), rgba(255,79,163,0.06)); border: 2px solid var(--roze); border-radius: 20px; padding: 14px 16px; margin-top: 14px; }
+.vf { width: 56px; height: 56px; border-radius: 16px; overflow: hidden; background: rgba(255,255,255,0.07); display: grid; place-items: center; font-size: 24px; flex: none; } .vf svg { display: block; width: 100%; height: 100%; }
+.verzoek b { overflow-wrap: anywhere; } .verzoek small { color: var(--geel); } .verzoek p { color: #d3dceb; font-size: 14px; } .verzoek .rij { grid-column: 1 / -1; margin-top: 8px; }
+.wachtrij { display: flex; justify-content: space-between; gap: 10px; align-items: center; border-top: 1px solid var(--rand); padding-top: 10px; margin-top: 10px; font-size: 14px; color: #d3dceb; overflow-wrap: anywhere; } .wachtrij .knop { padding: 6px 12px; flex: none; }
+
+.clubkop { display: grid; grid-template-columns: auto 1fr auto; gap: 18px; align-items: center; margin-top: 26px; border-radius: 28px; padding: 24px; background: linear-gradient(120deg, color-mix(in srgb, var(--kl) 60%, #0a1220), var(--nacht2)); border: 2px solid var(--kl); }
+.clubkop .em { font-size: 62px; line-height: 1; } .clubkop h1 { margin: 0; font-size: clamp(30px, 6vw, 48px); overflow-wrap: anywhere; } .clubkop p { color: #e6ecf6; }
+.level { text-align: center; } .level b { display: block; font-size: 46px; color: var(--geel); } .level small { font-size: 13px; letter-spacing: 0.08em; }
+.meter { height: 14px; border-radius: 99px; background: rgba(0,0,0,0.35); overflow: hidden; margin-top: 8px; } .meter i { display: block; height: 100%; border-radius: 99px; background: var(--limoen); transition: width 0.6s; }
+.lid { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-top: 1px solid var(--rand); } .lid:first-child { border-top: 0; }
+.lid .vf { width: 48px; height: 48px; position: relative; overflow: visible; background: none; } .lid .vf svg { border-radius: 14px; } .lid .aan::after { content: ""; position: absolute; right: -4px; bottom: -4px; width: 15px; height: 15px; border-radius: 50%; background: #2fd36b; border: 3px solid var(--nacht2); }
+.lid .wie { flex: 1; min-width: 0; } .lid .wie b { display: block; overflow-wrap: anywhere; line-height: 1.2; } .lid .wie small { color: var(--zacht); font-size: 13px; display: block; } .lid .wie b small { display: inline; color: var(--geel); }
+.lid .cijfer { text-align: right; font-size: 13px; color: var(--zacht); } .lid .cijfer b { display: block; font-size: 20px; color: var(--tekst); line-height: 1.1; } .lid .knop { padding: 6px 11px; font-size: 13px; }
+@media (max-width: 560px) { .lid { flex-wrap: wrap; } .lid .wie { flex: 1 1 60%; } }
+.bolletje { display: inline-block; width: 11px; height: 11px; border-radius: 50%; margin-right: 5px; }
+.spelkeuze { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 8px; margin-top: 12px; } .spelkeuze button { cursor: pointer; border: 2px solid var(--rand); background: rgba(255,255,255,0.05); border-radius: 14px; padding: 8px 4px; font-size: 12px; display: grid; justify-items: center; gap: 4px; line-height: 1.2; } .spelkeuze button:hover { border-color: var(--limoen); } .spelkeuze img { width: 44px; height: 44px; border-radius: 12px; } .spelkeuze button:disabled { opacity: 0.45; cursor: default; border-color: var(--rand); }
+.stickers { display: grid; grid-template-columns: repeat(auto-fill, minmax(135px, 1fr)); gap: 8px; margin-bottom: 12px; } .stickers button { cursor: pointer; border: 2px solid var(--rand); background: rgba(255,255,255,0.05); border-radius: 14px; padding: 8px 10px; font-size: 14px; text-align: left; } .stickers button:hover { border-color: var(--limoen); } .stickers span { font-size: 20px; margin-right: 6px; }
+.praat { font-size: 15px; display: flex; gap: 8px; align-items: baseline; padding: 5px 0; overflow-wrap: anywhere; } .praat small { color: var(--zacht); margin-left: auto; white-space: nowrap; font-size: 12px; }
+.missie { background: linear-gradient(120deg, rgba(255,201,60,0.2), var(--nacht2)); border-color: rgba(255,201,60,0.45); } .missie .wat { font-size: 20px; color: var(--tekst); } .missie .meter i { background: var(--geel); }
+.code { font-family: ui-monospace, Consolas, monospace; font-size: clamp(26px, 6vw, 38px); letter-spacing: 0.08em; color: var(--limoen); overflow-wrap: anywhere; }
+.teams { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; } .teamvak { border-radius: 18px; padding: 14px; background: color-mix(in srgb, var(--tk) 18%, var(--nacht2)); border: 2px solid var(--tk); } .teamvak b { color: var(--tk); font-size: 18px; } .teamvak .pt { font-size: 30px; line-height: 1.1; } .teamvak p { font-size: 13px; }
+.schema { display: flex; gap: 14px; overflow-x: auto; padding-bottom: 8px; } .ronde { display: flex; flex-direction: column; justify-content: space-around; gap: 12px; min-width: 205px; } .ronde h4 { color: var(--zacht); font-size: 14px; }
+.match { border: 2px solid var(--rand); border-radius: 16px; padding: 10px; background: rgba(255,255,255,0.03); } .match.mij { border-color: var(--limoen); } .match .sp { display: flex; justify-content: space-between; gap: 6px; padding: 3px 0; font-size: 15px; overflow-wrap: anywhere; } .match .sp.win { color: var(--limoen); } .match .sp.uit { color: var(--zacht); text-decoration: line-through; } .match .knop { padding: 6px 10px; font-size: 13px; margin-top: 6px; }
+.kampioen { text-align: center; padding: 14px; } .kampioen .vf { width: 110px; height: 110px; margin: 8px auto; border-radius: 28px; box-shadow: 0 0 0 5px var(--geel); } .kampioen b { font-size: 26px; color: var(--geel); }
+.radvak { display: grid; justify-items: center; gap: 10px; } .radvak canvas { width: min(300px, 100%); } .radvak .uitkomst { font-size: 24px; min-height: 32px; text-align: center; overflow-wrap: anywhere; }
+.zeker { margin-top: 10px; } footer { border-top: 1px solid var(--rand); padding: 24px 0 36px; color: var(--zacht); font-size: 14px; margin-top: 50px; }
+@media (max-width: 860px) { .twee { grid-template-columns: 1fr; } }
+@media (max-width: 560px) { .vlak { padding: 18px; } .clubkop { grid-template-columns: auto 1fr; padding: 18px; gap: 12px; } .clubkop .em { font-size: 44px; } .level { grid-column: 1 / -1; display: flex; gap: 10px; align-items: center; justify-content: center; } .level b { font-size: 32px; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<header class="balk"><div class="breed">
+	<a class="terug" href="profiel.html">&larr; Profiel</a>
+	<a class="naam titel" href="index.html">ZAPTOR <span>GAMES</span></a>
+	<nav></nav>
+</div></header>
+
+<main class="breed">
+	<section id="start">
+		<h1 class="titel">Groepen en <span>klassen</span></h1>
+		<p class="uitleg" id="intro">Speel samen met je vrienden of met je hele klas. Er is geen chat, en iedereen moet eerst ja zeggen.</p>
+		<div class="vlak" id="geen-profiel" hidden><h2 class="titel">Maak eerst je profiel</h2><p>Dan krijg je een Zaptor-naam, en kan je een groep of klas maken.</p><p style="margin-top:12px"><a class="knop vol" href="profiel.html">Maak mijn profiel</a></p></div>
+		<div id="met-profiel" hidden>
+			<div id="verzoeken"></div>
+			<div id="vind"></div>
+			<div class="mijn" id="mijn"></div>
+			<div class="twee">
+				<div class="vlak keuze" style="--kl:var(--limoen)">
+					<div class="groot" aria-hidden="true">⚡</div><h2 class="titel">Een groep</h2>
+					<p>Een kleine ploeg met je beste vrienden, tot 10 spelers. Iedereen mag vrienden uitnodigen.</p>
+					<ul><li>⭐ Jullie groep krijgt een level</li><li>🏆 Elke week een nieuwe missie</li><li>🎮 Roep wie er mee wil spelen</li><li>🏟️ Speel een vriendentoernooi</li><li>👋 Stuur elkaar stickers</li></ul>
+					<button class="knop vol" type="button" data-maak="groep">Groep maken</button>
+				</div>
+				<div class="vlak keuze" style="--kl:var(--blauw)">
+					<div class="groot" aria-hidden="true">🏫</div><h2 class="titel">Een klas</h2>
+					<p>Voor je hele klas, tot 30 spelers. Er is één leider, bv. de juf, de meester of een leerling.</p>
+					<ul><li>🔑 Binnen met een klascode</li><li>🎨 Teams die tegen elkaar spelen</li><li>🎯 Een klasuitdaging</li><li>🏟️ Een echt toernooi</li><li>🎡 Het Rad van Ziggy</li></ul>
+					<button class="knop vol" type="button" data-maak="klas">Klas maken</button>
+					<div class="rij"><input type="text" id="klascode" maxlength="12" autocomplete="off" spellcheck="false" placeholder="Klascode" aria-label="Klascode" style="text-transform:uppercase"><button class="knop" id="klascode-ok" type="button">Klas binnengaan</button></div>
+					<div class="melding" id="klas-melding" role="status"></div>
+				</div>
+			</div>
+			<div class="vlak" id="maakvak" hidden style="margin-top:18px">
+				<h2 class="titel" id="maak-titel"></h2>
+				<div class="rij"><input type="text" id="maak-naam" maxlength="14" autocomplete="off" spellcheck="false" aria-label="Naam"></div>
+				<p class="klein" id="maak-tip"></p>
+				<div class="kies" id="maak-em" role="group" aria-label="Embleem"></div>
+				<div class="kies kleuren" id="maak-kl" role="group" aria-label="Kleur"></div>
+				<p class="klein">Kies een nette naam, zonder echte namen of de naam van je school. De maker van Zaptor Games kijkt namen na (<a href="licenties.html#privacy">uitleg</a>).</p>
+			<div class="rij"><button class="knop vol" id="maak-ok" type="button">Maken!</button><button class="knop" id="maak-nee" type="button">Annuleren</button></div>
+				<div class="melding" id="maak-melding" role="status"></div>
+			</div>
+		</div>
+	</section>
+
+	<section id="club" hidden>
+		<div class="clubkop" id="kop"></div>
+		<div class="twee">
+			<div style="display:grid;gap:18px;min-width:0" id="links"></div>
+			<div style="display:grid;gap:18px;min-width:0" id="rechts"></div>
+		</div>
+	</section>
+</main>
+
+<footer><div class="breed">© <span id="jaar"></span> <a href="index.html">Zaptor Games</a> · <a href="feedback.html">Fout of idee?</a> · <a href="licenties.html#privacy">Privacy</a></div></footer>
+
+<script src="instellingen.js"></script><script src="games.js"></script><script src="namen.js"></script><script src="profiel.js"></script><script src="beheer_sleutel.js"></script><script src="beheer.js"></script><script src="vrienden.js"></script>
+<script>
+(function () {
+	var P = window.ZAPTOR_PROFIEL, Z = window.ZAPTOR, V = window.ZAPTOR_VRIENDEN, C = null;
+	function $(id) { return document.getElementById(id); }
+	$("jaar").textContent = new Date().getFullYear();
+	function maak(soort, klas, tekst) { var e = document.createElement(soort); if (klas) e.className = klas; if (tekst !== undefined) e.textContent = tekst; if (soort === "button") e.type = "button"; return e; }
+	function knop(tekst, f, klas) { var b = maak("button", "knop" + (klas ? " " + klas : ""), tekst); b.addEventListener("click", function () { f(b); }); return b; }
+	function meld(el, t, fout) { el.textContent = t; el.classList.toggle("fout", !!fout); }
+	function foto(n, klas) { var f = maak("div", "vf" + (klas ? " " + klas : "")); if (n) f.innerHTML = P.avatar(n); else f.textContent = "⏳"; return f; }
+	function kopieer(t, b) { var oud = b.textContent; (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () { b.textContent = "Gekopieerd!"; }, function () { b.textContent = "Lukte niet"; }).then(function () { setTimeout(function () { b.textContent = oud; }, 1500); }); }
+	function spelNaam(id) { var g = Z.game(id); return g ? g.naam : "alle games"; }
+	function meter(nu, doel) { var m = maak("div", "meter"), i = maak("i"); i.style.width = Math.max(0, Math.min(100, 100 * nu / Math.max(1, doel))) + "%"; m.appendChild(i); return m; }
+	function geleden(t) { var m = Math.floor((Date.now() - t) / 60000); return m < 1 ? "nu" : m < 60 ? m + " min" : m < 1440 ? Math.floor(m / 60) + " uur" : Math.floor(m / 1440) + " d"; }
+
+	// ---------- groep of klas maken
+	var mk = { s: "groep", em: 0, kl: 0 };
+	function kiesRij(vak, lijst, sleutel, kleur, st) {
+		vak.innerHTML = "";
+		lijst.forEach(function (x, i) {
+			var b = maak("button", "", kleur ? "" : x);
+			if (kleur) b.style.background = x;
+			b.setAttribute("aria-label", (kleur ? "Kleur " : "Embleem ") + (i + 1)); b.setAttribute("aria-pressed", String(st[sleutel] === i));
+			b.addEventListener("click", function () { st[sleutel] = i; Array.prototype.forEach.call(vak.children, function (q, j) { q.setAttribute("aria-pressed", String(i === j)); }); });
+			vak.appendChild(b);
+		});
+	}
+	Array.prototype.forEach.call(document.querySelectorAll("[data-maak]"), function (b) {
+		b.addEventListener("click", function () {
+			if (!C) return;
+			mk = { s: b.getAttribute("data-maak"), em: Math.floor(Math.random() * C.embleem.length), kl: Math.floor(Math.random() * C.kleur.length) };
+			$("maak-titel").textContent = mk.s === "klas" ? "Nieuwe klas" : "Nieuwe groep";
+			$("maak-naam").placeholder = mk.s === "klas" ? "Klas 5B" : "De Bliksems"; $("maak-naam").value = "";
+			$("maak-tip").textContent = mk.s === "klas" ? "Schrijf de naam van je school er niet bij. Jij wordt de leider." : "Kies een leuke naam. Jij wordt de kapitein.";
+			kiesRij($("maak-em"), C.embleem, "em", false, mk); kiesRij($("maak-kl"), C.kleur, "kl", true, mk); meld($("maak-melding"), "");
+			$("maakvak").hidden = false; $("maak-naam").focus(); $("maakvak").scrollIntoView({ block: "center", behavior: "smooth" });
+		});
+	});
+	$("maak-nee").addEventListener("click", function () { $("maakvak").hidden = true; });
+	function maken() { $("maak-ok").disabled = true; C.maak(mk.s, $("maak-naam").value, mk.em, mk.kl).then(function (r) { $("maak-ok").disabled = false; if (r.fout) { meld($("maak-melding"), r.fout, true); return; } $("maakvak").hidden = true; location.hash = r.id; }, function () { $("maak-ok").disabled = false; meld($("maak-melding"), "Dat lukte niet. Probeer het nog eens.", true); }); }
+	$("maak-ok").addEventListener("click", maken);
+	$("maak-naam").addEventListener("keydown", function (e) { if (e.key === "Enter") maken(); });
+	function binnen() { var r = C ? C.klasCode($("klascode").value) : "Nog even geduld."; if (!r) $("klascode").value = ""; meld($("klas-melding"), r || "Je klopte aan! De leider moet je nog binnenlaten. Laat deze pagina open.", !!r); toon(); }
+	$("klascode-ok").addEventListener("click", binnen);
+	$("klascode").addEventListener("keydown", function (e) { if (e.key === "Enter") binnen(); });
+
+	// ---------- alleen hertekenen wat veranderde (zo blijven knoppen en invulvakjes staan)
+	var vorig = {};
+	function vak(id, stand, f) { var el = $(id), s = JSON.stringify(stand); if (vorig[id] === s && el.childNodes.length) return; vorig[id] = s; el.innerHTML = ""; f(el); }
+	function plek(ouder, id, klas) { var e = $(id); if (!e) { e = maak("div", "vlak" + (klas ? " " + klas : "")); e.id = id; ouder.appendChild(e); } return e; }
+
+	function verzoekVak(el, l) {
+		l.forEach(function (x) {
+			var e = maak("div", "verzoek"), t = maak("div"), b = maak("b", "", P.naam(x.n) + " "), r = maak("div", "rij"), m = maak("div", "melding fout");
+			b.appendChild(maak("small", "", "#" + x.ken)); t.appendChild(b); t.appendChild(maak("p", "", C.wat(x) + " Zeg alleen ja als je deze speler echt kent."));
+			r.appendChild(knop(x.w === "klop" ? "Binnenlaten" : "Ja, ik doe mee!", function () { m.textContent = C.antwoord(x.id, true); if (!m.textContent) toon(); }, "vol"));
+			r.appendChild(knop("Nee", function () { C.antwoord(x.id, false); toon(); })); r.appendChild(knop("Nee, en blokkeren", function () { C.antwoord(x.id, false, true); toon(); }, "rood"));
+			e.appendChild(foto(x.n)); e.appendChild(t); e.appendChild(r); e.appendChild(m); el.appendChild(e);
+		});
+	}
+	function toonStart() {
+		vak("verzoeken", [C.verzoeken(), C.verstuurd()], function (el) {
+			verzoekVak(el, C.verzoeken().filter(function (x) { return x.w !== "vriend"; }));
+			var vr = C.verzoeken().filter(function (x) { return x.w === "vriend"; }).length;
+			if (vr) { var a = maak("a", "knop", vr === 1 ? "Je hebt ook een vriendschapsverzoek →" : "Je hebt ook " + vr + " vriendschapsverzoeken →"); a.href = "profiel.html#verzoeken"; a.style.marginTop = "14px"; el.appendChild(a); }
+			C.verstuurd().filter(function (x) { return x.w === "klop"; }).forEach(function (x) { var r = maak("div", "wachtrij"); r.appendChild(maak("span", "", "⏳ Wachten tot de leider je binnenlaat in klas " + x.naam)); r.appendChild(knop("Stop", function () { C.annuleer(x.id); toon(); })); el.appendChild(r); });
+		});
+		vak("vind", [C.vindbaar(), C.mijnNaam()], function (el) {
+			if (C.vindbaar()) return;
+			var d = maak("div", "wachtrij"); d.style.cssText = "border:1px solid var(--rand);border-radius:18px;padding:14px 18px;flex-wrap:wrap";
+			d.appendChild(maak("span", "", "Mogen mensen je uitnodigen op je Zaptor-naam (" + C.mijnNaam() + ")? Dat staat nu uit. Vrienden en een klascode werken altijd."));
+			d.appendChild(knop("Zet aan", function () { C.vindbaar(true); toon(); })); el.appendChild(d);
+		});
+		var l = C.lijst();
+		vak("mijn", l.map(function (c) { return [c.id, c.naam, c.em, c.kl, c.leden.length, c.leden.filter(function (x) { return x.online; }).length, c.level]; }), function (el) {
+			if (!l.length) { el.appendChild(maak("div", "leeg", "Je zit nog niet in een groep of klas. Maak er hieronder één!")); return; }
+			l.forEach(function (c) {
+				var a = maak("a", "clubkaart"), on = c.leden.filter(function (x) { return x.online; }).length; a.href = "#" + c.id; a.style.setProperty("--kl", c.kl);
+				a.appendChild(maak("span", "etiket", c.soort === "klas" ? "KLAS" : "GROEP")); a.appendChild(maak("span", "em", c.em)); a.appendChild(maak("b", "titel", c.naam));
+				a.appendChild(maak("small", "", c.leden.length + (c.leden.length === 1 ? " speler" : " spelers") + " · " + on + " online" + (c.soort === "groep" ? " · level " + c.level : ""))); el.appendChild(a);
+			});
+		});
+	}
+
+	// ---------- één groep of klas
+	var nu = null, zeker = "", uitKnop = {};
+	function toonClub(c) {
+		var L = $("links"), R = $("rechts"), klas = c.soort === "klas", on = c.leden.filter(function (x) { return x.online; }).length;
+		if (nu !== c.id) { nu = c.id; L.innerHTML = R.innerHTML = ""; vorig = {}; zeker = ""; radStop(); window.scrollTo(0, 0); }
+		document.body.style.setProperty("--kl", c.kl);
+		document.title = c.naam + " · Zaptor Games";
+		vak("kop", [c.naam, c.em, c.kl, c.leden.length, on, c.xp, c.bekers], function (el) {
+			var t = maak("div"), lv;
+			el.appendChild(maak("div", "em", c.em)); t.appendChild(maak("span", "etiket", klas ? "KLAS" : "GROEP")); t.appendChild(maak("h1", "titel", c.naam));
+			t.appendChild(maak("p", "", c.leden.length + " van " + c.max + " spelers · " + on + " online" + (!klas && c.bekers ? " · " + c.bekers + " 🏆" : "")));
+			if (!klas) { t.appendChild(meter(c.xp - c.van, c.tot - c.van)); t.appendChild(maak("p", "klein", "Nog " + (c.tot - c.xp) + " punten tot level " + (c.level + 1) + ". Elke keer spelen is 10 punten.")); }
+			el.appendChild(t);
+			if (!klas) { lv = maak("div", "level"); lv.appendChild(maak("small", "", "LEVEL")); lv.appendChild(maak("b", "titel", c.level)); el.appendChild(lv); }
+		});
+		if (klas) toonKlas(c, L, R); else toonGroep(c, L, R);
+		toonLeden(c, L);
+		toonSchaak(c, L);
+		toonVoetbal(c, L);
+		uitnodigen(c, R);
+		beheer(c, R);
+	}
+	function toonLeden(c, L) {
+		plek(L, "v-leden");
+		var klas = c.soort === "klas", l = c.leden.slice().sort(function (a, b) { return (b.hand && c.baas ? 1 : 0) - (a.hand && c.baas ? 1 : 0) || b.online - a.online || b.week - a.week; }), top = Math.max.apply(null, l.map(function (x) { return x.week; }));
+		vak("v-leden", [l, zeker, c.baas], function (el) {
+			el.appendChild(maak("h3", "titel", klas ? "Onze klas" : "Onze ploeg"));
+			l.forEach(function (x) {
+				var r = maak("div", "lid"), w = maak("div", "wie"), b = maak("b", "", x.naam + " "), t;
+				if (x.ken) b.appendChild(maak("small", "", "#" + x.ken));
+				w.appendChild(b);
+				t = (x.leider ? (klas ? "Leider" : "Kapitein") : "") + (x.ik ? (x.leider ? " · " : "") + "Jij" : "");
+				if (!klas && top > 0 && x.week === top) t += (t ? " · " : "") + "👑 speler van de week";
+				if (!x.ik) t += (t ? " · " : "") + (x.online ? (x.spel ? "speelt " + spelNaam(x.spel) : "online") : "niet online");
+				var s = maak("small"); if (x.team !== undefined) { var d = maak("span", "bolletje"); d.style.background = C.team[x.team][1]; s.appendChild(d); } s.appendChild(document.createTextNode((x.hand ? "✋ " : "") + t)); w.appendChild(s);
+				r.appendChild(foto(x.n, x.online ? "aan" : "")); r.appendChild(w);
+				if (zeker === x.pub) { r.appendChild(knop("Ja, weg", function () { zeker = ""; C.verwijder(c.id, x.pub); }, "rood")); r.appendChild(knop("Nee", function () { zeker = ""; toon(); })); }
+				else {
+					if (!klas) { var q = maak("div", "cijfer"); q.appendChild(maak("b", "", x.week)); q.appendChild(document.createTextNode("deze week")); r.appendChild(q); }
+					if (!x.ik && x.ken && x.n) { var ru = maak("a", "knop", "Ruil"); ru.href = "ruilen.html#met=" + x.ken; ru.style.textDecoration = "none"; ru.setAttribute("aria-label", "Ruilen met " + x.naam); r.appendChild(ru); }
+					if (c.baas && !x.ik) { var k = knop("Weg", function () { zeker = x.pub; toon(); }); k.setAttribute("aria-label", x.naam + " verwijderen"); r.appendChild(k); }
+					if (!x.ik && x.ken && window.ZAPTOR_BEHEER && ZAPTOR_BEHEER.kan) { var ml = knop("Meld", function () { ZAPTOR_BEHEER.meld({ pub: x.pub, ken: x.ken, naam: x.naam, club: c.id, clubNaam: c.naam }); }); ml.setAttribute("aria-label", x.naam + " melden"); r.appendChild(ml); }
+				}
+				el.appendChild(r);
+			});
+			if (!c.baas && window.ZAPTOR_BEHEER && ZAPTOR_BEHEER.kan) el.appendChild(knop((klas ? "Klas" : "Groep") + " melden", function () { ZAPTOR_BEHEER.meld({ club: c.id, clubNaam: c.naam }); }));
+		});
+	}
+	// Ziggy Schaak: wie in deze groep of klas heeft de meeste Ziggy-punten? (geblokkeerde en verwijderde accounts staan er niet in)
+	function toonSchaak(c, L) {
+		var el0 = plek(L, "v-schaak");
+		if (!el0.childNodes.length) el0.style.display = "none";
+		if (!V || !V.eloRang) { el0.style.display = "none"; return; }
+		var rijen = c.leden.map(function (x) { return { naam: x.naam, pub: x.pub, elo: x.ik ? V.mijnElo() : x.elo, ik: x.ik }; });
+		V.eloRang(rijen).then(function (l) {
+			if (nu !== c.id) return;
+			el0.style.display = l.length ? "" : "none";
+			vak("v-schaak", l, function (el) {
+				el.appendChild(maak("h3", "titel", "♟️ Schaak: Ziggy-punten (Elo)"));
+				l.forEach(function (x, i) {
+					var r = maak("div", "lid"), w = maak("div", "wie"), q = maak("div", "cijfer");
+					// nagerekend: het getal; anders "niet bevestigd" (nooit een getal dat we niet konden nakijken)
+					w.appendChild(maak("b", "", (x.niet ? "" : (i + 1) + ". ") + x.naam + (x.ik ? " (jij)" : "")));
+					w.appendChild(maak("small", "", x.niet ? "klopt niet of nog niet nagekeken" : x.n + (x.n === 1 ? " partij" : " partijen")));
+					if (x.niet) q.appendChild(maak("small", "", "niet bevestigd"));
+					else { q.appendChild(maak("b", "", x.r)); q.appendChild(document.createTextNode("punten")); }
+					r.appendChild(w); r.appendChild(q); el.appendChild(r);
+				});
+			});
+		});
+	}
+	// The Football Game: wie in deze groep of klas heeft de hoogste Zaptor-rang? (geblokkeerde en verwijderde accounts staan er niet in)
+	function toonVoetbal(c, L) {
+		var el0 = plek(L, "v-voetbal");
+		if (!el0.childNodes.length) el0.style.display = "none";
+		if (!V || !V.voetbalRang || !V.mijnFv) { el0.style.display = "none"; return; }
+		var rijen = c.leden.map(function (x) { return { naam: x.naam, pub: x.pub, fv: x.ik ? V.mijnFv() : x.fv, ik: x.ik }; });
+		V.voetbalRang(rijen).then(function (l) {
+			if (nu !== c.id) return;
+			el0.style.display = l.length ? "" : "none";
+			vak("v-voetbal", l, function (el) {
+				el.appendChild(maak("h3", "titel", "⚽ Voetbal: Zaptor-rang (Elo)"));
+				l.forEach(function (x, i) {
+					var r = maak("div", "lid"), w = maak("div", "wie"), q = maak("div", "cijfer");
+					// nagerekend: het getal en de divisie; anders "niet bevestigd" (nooit een getal dat we niet konden nakijken)
+					var div = x.niet ? "" : x.div || (window.zaptorVoetbal ? window.zaptorVoetbal.divisie(x.r).naam : "");
+					w.appendChild(maak("b", "", (x.niet ? "" : (i + 1) + ". ") + x.naam + (x.ik ? " (jij)" : "")));
+					w.appendChild(maak("small", "", x.niet ? "klopt niet of nog niet nagekeken" : (div ? div + " · " : "") + x.n + (x.n === 1 ? " match" : " matchen")));
+					if (x.niet) q.appendChild(maak("small", "", "niet bevestigd"));
+					else { q.appendChild(maak("b", "", x.r)); q.appendChild(document.createTextNode("rang")); }
+					r.appendChild(w); r.appendChild(q); el.appendChild(r);
+				});
+			});
+		});
+	}
+	function spelRij(f, uit) { var s = maak("div", "spelkeuze"); Z.games.forEach(function (g) { var x = maak("button"), im = maak("img"); im.src = g.icoon; im.alt = ""; x.disabled = !!uit; x.appendChild(im); x.appendChild(maak("span", "", g.naam)); x.addEventListener("click", function () { f(g.id); }); s.appendChild(x); }); return s; }
+
+	function toonGroep(c, L, R) {
+		plek(L, "v-missie", "missie"); plek(R, "v-samen"); plek(R, "v-toer"); plek(R, "v-praat");
+		toernooi(c, c.leden.filter(function (x) { return x.ik; })[0], function (p) { var l = c.leden.filter(function (x) { return x.pub === p; })[0]; return l ? l.naam : "Iemand"; });
+		vak("v-missie", [c.missie, c.leden.length], function (el) {
+			var m = c.missie; el.appendChild(maak("h3", "titel", "Missie van deze week")); el.appendChild(maak("p", "wat", m.tekst)); el.appendChild(meter(m.nu, m.doel));
+			el.appendChild(maak("p", "klein", c.leden.length < 2 ? "Nodig eerst een vriend uit, een missie doe je samen." : m.klaar ? "🏆 Gelukt! Jullie krijgen een beker. Maandag komt er een nieuwe missie." : m.nu + " van " + m.doel + ". Maandag komt er een nieuwe missie."));
+		});
+		var an = c.leden.filter(function (x) { return x.online && !x.ik; }).length;
+		vak("v-samen", [an], function (el) {
+			el.appendChild(maak("h3", "titel", "Wie doet er mee?")); el.appendChild(maak("p", "", an ? "Kies een game. De eerste die ja zegt, speelt met jou." : "Er is nu niemand anders online. Roep je ploeg erbij!"));
+			el.appendChild(spelRij(function (g) { C.roep(c.id, g); }, !an));
+		});
+		praat(c);
+	}
+	function praat(c) {
+		vak("v-praat", [c.stickers, c.baas, Math.floor(Date.now() / 60000)], function (el) {
+			var mag = c.soort === "groep" || c.baas, s = maak("div", "stickers");
+			el.appendChild(maak("h3", "titel", c.soort === "klas" ? "Berichtjes van de leider" : "Stickers"));
+			if (mag) { C.sticker.forEach(function (x, i) { if (c.soort === "klas" && (i === 2 || i === 5)) return; var b = maak("button"), q = maak("span", "", x[0]); b.appendChild(q); b.appendChild(document.createTextNode(x[1])); b.addEventListener("click", function () { C.stuurSticker(c.id, i).then(toon); }); s.appendChild(b); }); el.appendChild(s); }
+			if (!c.stickers.length) el.appendChild(maak("p", "klein", mag ? "Stuur de eerste sticker!" : "Nog geen berichtjes."));
+			c.stickers.slice().reverse().forEach(function (x) { var l = c.leden.filter(function (y) { return y.pub === x.p; })[0], r = maak("div", "praat"); if (!l) return; r.appendChild(maak("span", "", C.sticker[x.i][0])); r.appendChild(maak("span", "", l.naam + ": " + C.sticker[x.i][1])); r.appendChild(maak("small", "", geleden(x.t))); el.appendChild(r); });
+		});
+	}
+
+	// ---------- de klas
+	function toonKlas(c, L, R) {
+		if (c.baas) { plek(L, "v-deur"); plek(L, "v-klop"); }
+		plek(L, "v-uitd", "missie"); plek(L, "v-teams"); plek(R, "v-toer"); plek(R, "v-rad"); plek(R, "v-praat");
+		var ik = c.leden.filter(function (x) { return x.ik; })[0], naam = function (p) { var l = c.leden.filter(function (x) { return x.pub === p; })[0]; return l ? l.naam : "Iemand"; };
+		if (c.baas) {
+			var kl = C.verzoeken().filter(function (x) { return x.w === "klop" && x.club === c.id; });
+			$("v-klop").hidden = !kl.length;
+			vak("v-klop", kl, function (el) { el.appendChild(maak("h3", "titel", "Aan de deur (" + kl.length + ")")); if (kl.length > 1) el.appendChild(knop("Iedereen binnenlaten", function () { kl.forEach(function (x) { C.antwoord(x.id, true); }); toon(); }, "vol")); verzoekVak(el, kl); });
+			vak("v-deur", [c.code, c.deur], function (el) {
+				el.appendChild(maak("h3", "titel", "Klascode"));
+				if (c.deur) { el.appendChild(maak("div", "code", c.code.slice(0, 4) + "-" + c.code.slice(4))); el.appendChild(maak("p", "klein", "Wie deze code typt, klopt aan. Jij laat iedereen zelf binnen. Laat deze pagina open tot iedereen er is.")); }
+				else el.appendChild(maak("p", "", "De deur is dicht. Niemand kan nog aankloppen."));
+				var r = maak("div", "rij"); r.style.marginTop = "10px";
+				if (c.deur) r.appendChild(knop("Kopieer", function (b) { kopieer(c.code.slice(0, 4) + "-" + c.code.slice(4), b); }));
+				r.appendChild(knop(c.deur ? "Deur dichtdoen" : "Deur opendoen", function () { C.deur(c.id, !c.deur, false); })); if (c.deur) r.appendChild(knop("Nieuwe code", function () { C.deur(c.id, true, true); }));
+				el.appendChild(r);
+			});
+		}
+		// uitdaging
+		var u = c.uitd, som = c.leden.reduce(function (s, x) { return s + x.ud; }, 0), over = u ? Math.ceil((u.tot - Date.now()) / 86400000) : 0;
+		vak("v-uitd", [u, som, over, c.baas], function (el) {
+			el.appendChild(maak("h3", "titel", "Klasuitdaging"));
+			if (u) {
+				el.appendChild(maak("p", "wat", "Speel samen " + u.doel + " keer " + (u.spel ? spelNaam(u.spel) : "om het even welke game"))); el.appendChild(meter(som, u.doel));
+				el.appendChild(maak("p", "", som >= u.doel ? "🎉 Gelukt, " + som + " van " + u.doel + "! Wat een klas!" : som + " van " + u.doel + (over > 0 ? " · nog " + over + (over === 1 ? " dag" : " dagen") : " · de tijd is om")));
+				if (c.baas) el.appendChild(knop("Nieuwe uitdaging", function () { C.uitdaging(c.id, "", 0, 0); }));
+			} else if (c.baas) {
+				el.appendChild(maak("p", "", "Kies een game en een doel. De hele klas telt mee."));
+				var r = maak("div", "rij"), g = maak("select"), d = maak("select"), t = maak("select"); r.style.marginTop = "10px";
+				[["", "Alle games"]].concat(Z.games.map(function (x) { return [x.id, x.naam]; })).forEach(function (x) { var o = maak("option", "", x[1]); o.value = x[0]; g.appendChild(o); });
+				[20, 50, 100, 200, 500].forEach(function (x) { var o = maak("option", "", x + " keer"); o.value = x; d.appendChild(o); }); d.value = 50;
+				[[1, "vandaag"], [7, "1 week"], [14, "2 weken"], [30, "1 maand"]].forEach(function (x) { var o = maak("option", "", x[1]); o.value = x[0]; t.appendChild(o); }); t.value = 7;
+				g.setAttribute("aria-label", "Game"); d.setAttribute("aria-label", "Doel"); t.setAttribute("aria-label", "Hoe lang");
+				r.appendChild(g); r.appendChild(d); r.appendChild(t); r.appendChild(knop("Start", function () { C.uitdaging(c.id, g.value, +d.value, +t.value); }, "vol")); el.appendChild(r);
+			} else el.appendChild(maak("p", "", "De leider startte nog geen uitdaging."));
+		});
+		// teams
+		vak("v-teams", [c.teams, c.baas, c.leden.map(function (x) { return [x.naam, x.team, x.ud]; }), !!u], function (el) {
+			el.appendChild(maak("h3", "titel", "Teams"));
+			if (c.teams) {
+				var v = maak("div", "teams");
+				for (var i = 0; i < c.teams.n; i++) (function (i) {
+					var l = c.leden.filter(function (x) { return x.team === i; }), e = maak("div", "teamvak"); e.style.setProperty("--tk", C.team[i][1]);
+					e.appendChild(maak("b", "titel", C.team[i][0])); if (u) e.appendChild(maak("div", "pt titel", l.reduce(function (s, x) { return s + x.ud; }, 0) + " pt")); e.appendChild(maak("p", "", l.map(function (x) { return x.naam; }).join(", "))); v.appendChild(e);
+				})(i);
+				el.appendChild(v); el.appendChild(maak("p", "klein", u ? "Punten = hoe vaak je team speelde voor de uitdaging." : "Start een klasuitdaging, dan verdienen de teams punten."));
+			} else el.appendChild(maak("p", "", c.baas ? "Verdeel de klas eerlijk in teams. Het lot beslist." : "Er zijn nog geen teams."));
+			if (c.baas) { var r = maak("div", "rij"); r.style.marginTop = "10px"; [2, 3, 4].forEach(function (n) { r.appendChild(knop(n + " teams", function () { C.teams(c.id, n); })); }); if (c.teams) r.appendChild(knop("Geen teams", function () { C.teams(c.id, 0); })); el.appendChild(r); }
+		});
+		toernooi(c, ik, naam);
+		rad(c, naam);
+		praat(c);
+		if (!c.baas) { plek(L, "v-hand"); vak("v-hand", [c.hand], function (el) { el.appendChild(maak("h3", "titel", "Vraag je iets?")); el.appendChild(knop(c.hand ? "✋ Je hand is omhoog. Klik om te zakken" : "✋ Steek je hand op", function () { C.hand(c.id); }, c.hand ? "vol" : "")); }); }
+	}
+	function toernooi(c, ik, naam) {
+		var T = c.toer, on = c.leden.filter(function (x) { return x.online && x.n; });
+		vak("v-toer", [T, c.baas, on.map(function (x) { return x.pub; }), c.leden.map(function (x) { return [x.naam, x.u]; })], function (el) {
+			el.appendChild(maak("h3", "titel", c.soort === "klas" ? "Klastoernooi" : "Vriendentoernooi"));
+			if (!T) {
+				el.appendChild(maak("p", "", c.baas ? (on.length < 2 ? "Er moeten minstens 2 spelers online zijn." : "Kies een game. Alle " + on.length + " spelers die nu online zijn, doen mee.") : "De " + (c.soort === "klas" ? "leider" : "kapitein") + " kan hier een toernooi starten. Zorg dat je online bent!"));
+				if (c.baas) el.appendChild(spelRij(function (g) { C.toernooi(c.id, g, on.map(function (x) { return x.pub; })); }, on.length < 2));
+				return;
+			}
+			var laatste = T.r.length - 1, finale = T.r[laatste], win = finale.length === 1 && finale[0].w;
+			el.appendChild(maak("p", "", spelNaam(T.spel) + (win ? "" : " · wie verliest, ligt eruit. Speel met de knop hieronder: in de meeste games komt de uitslag dan vanzelf.")));
+			if (win) { var k = maak("div", "kampioen"), w = c.leden.filter(function (x) { return x.pub === win; })[0]; k.appendChild(foto(w && w.n)); k.appendChild(maak("b", "titel", "🏆 " + naam(win))); k.appendChild(maak("p", "", "wint het toernooi!")); el.appendChild(k); }
+			var s = maak("div", "schema");
+			T.r.forEach(function (ro, ri) {
+				var e = maak("div", "ronde"); e.appendChild(maak("h4", "", ro.length === 1 ? "Finale" : ro.length === 2 ? "Halve finale" : "Ronde " + (ri + 1)));
+				ro.forEach(function (m, mi) {
+					var d = maak("div", "match"), id = T.id + "." + ri + "." + mi, mij = ik && (m.a === ik.pub || m.b === ik.pub), bezig = !m.w && ri === laatste;
+					if (mij && bezig) d.className += " mij";
+					[m.a, m.b].forEach(function (p) { if (!p) { d.appendChild(maak("div", "sp", "vrij")); return; } var r = maak("div", "sp" + (m.w ? (m.w === p ? " win" : " uit") : ""), naam(p) + (m.w === p ? " ✓" : "")); d.appendChild(r); });
+					if (bezig && mij) {
+						var z = ik.u[id]; d.appendChild(knop("Speel nu!", function () { C.speelMatch(c.id, mi); }, "vol")); d.appendChild(document.createTextNode(" "));
+						if (z === undefined) { d.appendChild(knop("Ik won", function () { C.uitslag(c.id, id, true); })); d.appendChild(document.createTextNode(" ")); d.appendChild(knop("Ik verloor", function () { C.uitslag(c.id, id, false); })); }
+						else { d.appendChild(maak("p", "klein", "Jij zei: " + (z ? "gewonnen" : "verloren") + ". Wachten op de ander.")); d.appendChild(knop("Toch anders", function () { C.uitslag(c.id, id, !z); })); }
+					}
+					if (bezig && c.baas) {
+						var a = c.leden.filter(function (x) { return x.pub === m.a; })[0], b = c.leden.filter(function (x) { return x.pub === m.b; })[0];
+						if (a && b && a.u[id] !== undefined && a.u[id] === b.u[id]) d.appendChild(maak("p", "klein", "⚠️ Ze zeggen niet hetzelfde. Beslis jij?"));
+						var q = maak("div", "rij"); [m.a, m.b].forEach(function (p) { q.appendChild(knop(naam(p) + " wint", function () { C.winnaar(c.id, mi, p); })); }); d.appendChild(q);
+					}
+					e.appendChild(d);
+				});
+				s.appendChild(e);
+			});
+			el.appendChild(s);
+			if (c.baas) el.appendChild(knop(win ? "Nieuw toernooi" : "Toernooi stoppen", function () { C.toernooi(c.id, "", []); }, win ? "vol" : ""));
+		});
+	}
+
+	// ---------- het Rad van Ziggy: iedereen ziet hetzelfde rad draaien
+	var radF = 0;
+	function radStop() { cancelAnimationFrame(radF); radF = 0; }
+	function rad(c, naam) {
+		vak("v-rad", [c.rad, c.baas, c.leden.length > 1], function (el) {
+			radStop();
+			var r = c.rad, b = maak("div", "radvak"), q = maak("div", "rij"), u = maak("div", "uitkomst titel"), cv = maak("canvas"), tk = function (x) { return r.s === "game" ? spelNaam(x) : naam(x); };
+			el.appendChild(maak("h3", "titel", "Rad van Ziggy"));
+			if (r) {
+				cv.width = cv.height = 600; b.appendChild(cv); b.appendChild(u); u.setAttribute("aria-live", "polite");
+				var n = r.l.length, stap = Math.PI * 2 / n, doel = Math.PI * 2 * 6 - (r.i + 0.5) * stap, duur = matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 5200, x = cv.getContext("2d"), t0 = performance.now(), oud = Date.now() - r.t > 60000;
+				var teken = function (h) {
+					x.clearRect(0, 0, 600, 600); x.save(); x.translate(300, 308); x.rotate(h - Math.PI / 2);
+					for (var i = 0; i < n; i++) { x.beginPath(); x.moveTo(0, 0); x.arc(0, 0, 280, i * stap, (i + 1) * stap); x.closePath(); x.fillStyle = C.kleur[(i === n - 1 && n % C.kleur.length === 1 ? i + 1 : i) % C.kleur.length]; x.fill(); x.strokeStyle = "#0a1220"; x.lineWidth = 4; x.stroke(); x.save(); x.rotate((i + 0.5) * stap); x.fillStyle = "#0a1220"; x.textAlign = "right"; x.textBaseline = "middle"; x.font = "800 " + Math.max(16, Math.min(30, 420 / n)) + "px Nunito, sans-serif"; x.fillText(tk(r.l[i]).slice(0, 16), 266, 0); x.restore(); }
+					x.beginPath(); x.arc(0, 0, 42, 0, 7); x.fillStyle = "#ffc93c"; x.fill(); x.lineWidth = 8; x.strokeStyle = "#0a1220"; x.stroke(); x.restore();
+					x.beginPath(); x.moveTo(276, 2); x.lineTo(324, 2); x.lineTo(300, 52); x.closePath(); x.fillStyle = "#f4f7fb"; x.fill(); x.lineWidth = 6; x.strokeStyle = "#0a1220"; x.stroke();
+				};
+				var eind = function () { teken(doel); u.textContent = (r.s === "game" ? "🎮 " : "🎉 ") + tk(r.l[r.i]) + "!"; };
+				var draai = function (t) { var f = Math.min(1, (t - t0) / duur); if (f >= 1) { radF = 0; eind(); return; } teken(doel * (1 - Math.pow(1 - f, 3.2))); radF = requestAnimationFrame(draai); };
+				if (oud || !duur) eind(); else radF = requestAnimationFrame(draai);
+			} else b.appendChild(maak("p", "", c.baas ? "Wie mag er eerst? Welke game spelen we? Het rad kiest, en iedereen ziet het draaien." : "De leider kan hier het rad laten draaien."));
+			if (c.baas) { var k = knop("Kies een speler", function () { C.rad(c.id, "lid"); }, "vol"); k.disabled = c.leden.length < 2; q.appendChild(k); q.appendChild(knop("Kies een game", function () { C.rad(c.id, "game"); })); b.appendChild(q); }
+			el.appendChild(b);
+		});
+	}
+
+	// ---------- uitnodigen op Zaptor-naam, en beheer
+	function uitnodigen(c, R) {
+		var mag = c.soort === "groep" || c.baas;
+		if (!mag) return;
+		var nieuw = !$("v-nodig"), el = plek(R, "v-nodig");
+		if (nieuw) {
+			el.appendChild(maak("h3", "titel", c.soort === "klas" ? "Iemand in de klas zetten" : "Vriend uitnodigen"));
+			var r = maak("div", "rij"), i = maak("input"), m = maak("div", "melding"), f = function (t, pub) { var q = C.vraag(t, c.soort, c.id, pub); if (!q) i.value = ""; meld(m, q || "Uitnodiging verstuurd! De ander moet nog ja zeggen.", !!q); toon(); };
+			i.type = "text"; i.maxLength = 40; i.placeholder = "ZiggyKing #AB12C"; i.autocomplete = "off"; i.spellcheck = false; i.setAttribute("aria-label", "Zaptor-naam"); i.id = "nodig-naam"; m.setAttribute("role", "status");
+			i.addEventListener("keydown", function (e) { if (e.key === "Enter") f(i.value); });
+			r.appendChild(i); r.appendChild(knop("Nodig uit", function () { f(i.value); }, "vol")); el.appendChild(r); el.appendChild(m);
+			el.appendChild(maak("p", "klein", "Typ de volledige Zaptor-naam met het kenmerk erachter. Die staat op de profielpagina van je vriend. Is het nog geen vriend van jou? Dan moet die daar ook aanzetten dat hij gevonden wil worden.")); var s = maak("div"); s.id = "nodig-vr"; s.nodig = f; el.appendChild(s);
+		}
+		var zit = c.leden.map(function (x) { return x.pub; }), vr = V.lijst().filter(function (f) { return f.bevestigd && zit.indexOf(f.pub) < 0; }).slice(0, 12), w = C.verstuurd().filter(function (x) { return x.club === c.id; });
+		vak("nodig-vr", [vr.map(function (f) { return f.kenmerk + P.naam(f.naam); }), w], function (e) {
+			if (vr.length) { var r = maak("div", "rij"); r.style.marginTop = "10px"; vr.forEach(function (f) { r.appendChild(knop("+ " + P.naam(f.naam), function () { e.nodig("", f.pub); })); }); e.appendChild(r); }
+			w.forEach(function (x) { var q = maak("div", "wachtrij"); q.appendChild(maak("span", "", "⏳ " + x.naam + " #" + x.ken)); q.appendChild(knop("Stop", function () { C.annuleer(x.id); toon(); })); e.appendChild(q); });
+		});
+	}
+	function beheer(c, R) {
+		plek(R, "v-beheer");
+		vak("v-beheer", [c.baas, c.naam, zeker === "weg"], function (el) {
+			var woord = c.soort === "klas" ? "klas" : "groep";
+			if (zeker === "weg") {
+				el.appendChild(maak("p", "", c.baas ? "Zeker? De " + woord + " verdwijnt voor iedereen." : "Zeker? Je kan alleen terug als iemand je opnieuw uitnodigt."));
+				var r = maak("div", "rij"); r.className += " zeker"; r.appendChild(knop(c.baas ? "Ja, opheffen" : "Ja, weggaan", function () { zeker = ""; C.verlaat(c.id).then(function () { location.hash = ""; toon(); }); }, "rood")); r.appendChild(knop("Nee", function () { zeker = ""; toon(); })); el.appendChild(r); return;
+			}
+			var q = maak("div", "rij"), a = maak("a", "knop", "← Al mijn groepen en klassen"); a.href = "#"; q.appendChild(a);
+			q.appendChild(knop(c.baas ? "De " + woord + " opheffen" : "Uit de " + woord + " gaan", function () { zeker = "weg"; toon(); }, "rood")); el.appendChild(q);
+			if (c.baas) el.appendChild(maak("p", "klein", "Alles van deze " + woord + " staat in jouw browser. Bewaar je verhuiscode (op je profielpagina), dan ben je niets kwijt.")).style.marginTop = "10px";
+		});
+	}
+
+	function toon() {
+		if (!C) return;
+		var ok = C.klaar(), id = location.hash.slice(1), c = ok && /^[a-z0-9]{16}$/.test(id) ? C.club(id) : null;
+		$("geen-profiel").hidden = ok; $("met-profiel").hidden = !ok;
+		$("start").hidden = !!c; $("club").hidden = !c;
+		if (c) { toonClub(c); return; }
+		if (nu) { nu = null; vorig = {}; radStop(); document.title = "Groepen en klassen · Zaptor Games"; }
+		$("intro").textContent = /^[a-z0-9]{16}$/.test(id) && ok && C.weg(id) ? (C.weg(id) === "blok" ? "Die groep of klas is geblokkeerd door Zaptor Games." : C.weg(id) === "uit" ? "Je zit niet meer in die groep of klas." : "Die groep of klas bestaat niet meer.") : "Speel samen met je vrienden of met je hele klas. Er is geen chat, en iedereen moet eerst ja zeggen.";
+		if (ok) toonStart();
+	}
+	window.addEventListener("hashchange", toon);
+	V.opnieuw().then(function (ik) {
+		if (!ik) { $("geen-profiel").hidden = false; if (!V.kan) $("geen-profiel").innerHTML = "<p>Groepen en klassen werken niet in deze browser.</p>"; return; }
+		(function wacht() { C = window.ZAPTOR_CLUBS; if (!C) { setTimeout(wacht, 150); return; } C.op(toon); V.op(toon); toon(); setInterval(toon, 20000); })();
+	});
+})();
+</script>
+</body>
+</html>

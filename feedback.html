@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' data: blob:; connect-src 'self' https://zaptor-games.github.io data: blob: wss://0.peerjs.com wss://broker.hivemq.com:8884 wss://test.mosquitto.org:8081 wss://relay.primal.net wss://nostr.data.haus wss://relay.ditto.pub; worker-src 'self' blob:; frame-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<script>if(top!==self){var z=0;try{z=top.location.host===location.host}catch(e){}if(!z)document.documentElement.style.display='none'}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fout of idee? · Zaptor Games</title>
+<meta name="description" content="Meld een fout of deel je idee voor de games van Zaptor Games.">
+<!-- seo (gemaakt door tools/website_seo.ps1, niet met de hand aanpassen) -->
+<link rel="canonical" href="https://zaptorgames.netlify.app/feedback.html">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Zaptor Games">
+<meta property="og:locale" content="nl_BE">
+<meta property="og:url" content="https://zaptorgames.netlify.app/feedback.html">
+<meta property="og:title" content="Fout of idee? · Zaptor Games">
+<meta property="og:description" content="Meld een fout of deel je idee voor de games van Zaptor Games.">
+<meta property="og:image" content="https://zaptorgames.netlify.app/beelden/zaptor_delen.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="/manifest.webmanifest">
+<!-- /seo -->
+<meta name="theme-color" content="#0a1220">
+<link rel="icon" type="image/png" href="beelden/zaptor_logo.png">
+<style>
+@font-face { font-family: "Lilita One"; src: url("fonts/LilitaOne.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Nunito"; src: url("fonts/Nunito-ExtraBold.woff2") format("woff2"); font-weight: 800; font-display: swap; }
+:root { --nacht: #0a1220; --nacht2: #111c30; --nacht3: #182742; --rand: rgba(255,255,255,0.1); --tekst: #f4f7fb; --zacht: #9fb0c8; --limoen: #c6ff3d; --geel: #ffc93c; --roze: #ff4fa3; --blauw: #4fb3ff; --oranje: #ff8d2a; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--nacht); color: var(--tekst); font-family: "Nunito", system-ui, sans-serif; font-weight: 800; line-height: 1.5; overflow-x: hidden; }
+body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: radial-gradient(ellipse at 20% 0%, rgba(138,92,255,0.25), transparent 55%), radial-gradient(ellipse at 100% 70%, rgba(255,79,163,0.15), transparent 50%); }
+a { color: inherit; }
+.titel { font-family: "Lilita One", "Nunito", sans-serif; font-weight: 400; letter-spacing: 0.01em; line-height: 1; }
+.breed { width: min(760px, 100% - 32px); margin-inline: auto; }
+.balk { position: sticky; top: 0; z-index: 30; background: rgba(10,18,32,0.85); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid var(--rand); }
+.balk .breed { width: min(1240px, 100% - 32px); display: flex; align-items: center; gap: 12px; height: 62px; }
+.terug { text-decoration: none; color: var(--zacht); font-size: 15px; padding: 7px 14px; border: 1px solid var(--rand); border-radius: 999px; white-space: nowrap; }
+.terug:hover { color: var(--tekst); border-color: var(--limoen); }
+.balk .naam { font-size: 23px; white-space: nowrap; text-decoration: none; }
+.balk .naam span { color: var(--geel); }
+.balk nav { margin-left: auto; }
+h1 { font-size: clamp(40px, 7vw, 60px); margin: 40px 0 8px; }
+h1 span { color: var(--limoen); }
+.uitleg { color: #d3dceb; font-size: 18px; margin-bottom: 24px; }
+form { background: var(--nacht2); border: 1px solid var(--rand); border-radius: 24px; padding: 26px; display: grid; gap: 20px; }
+label.vraag { display: block; font-family: "Lilita One", sans-serif; font-weight: 400; font-size: 20px; margin-bottom: 8px; }
+.keuzes { display: flex; flex-wrap: wrap; gap: 10px; }
+.keuzes input { position: absolute; opacity: 0; pointer-events: none; }
+.keuzes label { cursor: pointer; display: flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 14px; border: 2px solid var(--rand); background: rgba(255,255,255,0.04); transition: border-color 0.15s, background 0.15s, transform 0.15s; }
+.keuzes label:hover { transform: translateY(-2px); }
+.keuzes input:checked + label { border-color: var(--limoen); background: rgba(198,255,61,0.12); }
+.keuzes input:focus-visible + label { outline: 3px solid var(--blauw); outline-offset: 2px; }
+select, textarea { width: 100%; font: inherit; color: var(--tekst); background: rgba(255,255,255,0.06); border: 2px solid var(--rand); border-radius: 14px; padding: 12px 14px; outline: none; }
+select:focus, textarea:focus { border-color: var(--limoen); }
+select option { background: var(--nacht2); }
+textarea { min-height: 150px; resize: vertical; }
+.teller { color: var(--zacht); font-size: 13px; text-align: right; margin-top: 4px; }
+.let-op { display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px; border-radius: 16px; background: rgba(255,201,60,0.1); border: 1px solid rgba(255,201,60,0.35); color: #ffe6a6; font-size: 15px; }
+.let-op b { color: var(--geel); }
+.verstopt { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+button[type=submit] { justify-self: start; cursor: pointer; font-family: "Lilita One", sans-serif; font-size: 24px; padding: 14px 30px; border-radius: 16px; border: 0; background: var(--limoen); color: var(--nacht); box-shadow: 0 6px 0 #6f9a12, 0 14px 30px rgba(198,255,61,0.25); transition: transform 0.12s, box-shadow 0.12s; }
+button[type=submit]:hover { transform: translateY(-2px); }
+button[type=submit]:active { transform: translateY(4px); box-shadow: 0 2px 0 #6f9a12; }
+footer { border-top: 1px solid var(--rand); padding: 24px 0 36px; color: var(--zacht); font-size: 14px; margin-top: 50px; }
+footer a { color: var(--zacht); }
+</style>
+</head>
+<body>
+<header class="balk">
+	<div class="breed">
+		<a class="terug" href="index.html">&larr; Alle games</a>
+		<a class="naam titel" href="index.html">ZAPTOR <span>GAMES</span></a>
+		<nav></nav>
+	</div>
+</header>
+
+<main class="breed">
+	<h1 class="titel">Fout of <span>idee?</span></h1>
+	<p class="uitleg">Loopt er iets mis in een game, of heb je een leuk idee? Laat het ons weten! We lezen alles en maken de games er beter mee.</p>
+
+	<!-- Je bericht gaat versleuteld naar Zaptor Beheer (website/beheer.js): alleen de eigenaar van de site kan het lezen. -->
+	<form id="formulier">
+
+		<div>
+			<label class="vraag">Wat wil je ons vertellen?</label>
+			<div class="keuzes">
+				<input type="radio" id="s-fout" name="soort" value="Fout" checked><label for="s-fout">🐞 Een fout</label>
+				<input type="radio" id="s-idee" name="soort" value="Idee"><label for="s-idee">💡 Een idee</label>
+				<input type="radio" id="s-anders" name="soort" value="Iets anders"><label for="s-anders">💬 Iets anders</label>
+			</div>
+		</div>
+
+		<div>
+			<label class="vraag" for="game">Over welke game?</label>
+			<select id="game" name="game">
+				<option value="Algemeen">De hele website</option>
+				<option value="The Football Game">The Football Game</option>
+				<option value="Zombiewoud">Zombiewoud</option>
+				<option value="Zap Kart">Zap Kart</option>
+				<option value="Zap Jump">Zap Jump</option>
+				<option value="The Run Game">The Run Game</option>
+				<option value="Sterrenjacht">Sterrenjacht</option>
+				<option value="Kasteelwacht">Kasteelwacht</option>
+	<option value="Ziggy Rit">Ziggy Rit</option>
+<option value="Ziggy Schaak">Ziggy Schaak</option>
+				<option value="Zaptor Launcher">De Zaptor Launcher</option>
+				<option value="Een nieuwe game">Een idee voor een nieuwe game</option>
+			</select>
+		</div>
+
+		<div>
+			<label class="vraag">Waarop speel je?</label>
+			<div class="keuzes">
+				<input type="radio" id="t-pc" name="toestel" value="Computer" checked><label for="t-pc">💻 Computer</label>
+				<input type="radio" id="t-school" name="toestel" value="Schoollaptop"><label for="t-school">🎒 Schoollaptop</label>
+				<input type="radio" id="t-gsm" name="toestel" value="Gsm"><label for="t-gsm">📱 Gsm</label>
+				<input type="radio" id="t-tablet" name="toestel" value="Tablet"><label for="t-tablet">📲 Tablet</label>
+			</div>
+		</div>
+
+		<div>
+			<label class="vraag" for="bericht">Je bericht</label>
+			<textarea id="bericht" name="bericht" required minlength="5" maxlength="1000" placeholder="Bv. In Zap Jump level 2-3 val ik altijd door de grond. Of: maak een level in de ruimte!"></textarea>
+			<div class="teller"><span id="teller">0</span> / 1000</div>
+		</div>
+
+		<div class="let-op"><span>🔒</span><span><b>Zet geen naam, adres, e-mail of telefoonnummer</b> in je bericht. Dat hebben we niet nodig: we willen alleen weten wat er misloopt of wat je leuk zou vinden.</span></div>
+
+		<p id="uit" role="status" hidden style="border-radius:14px;padding:12px 16px;border:1px solid rgba(255,90,90,.5);background:rgba(255,90,90,.14)"></p>
+		<button type="submit" id="stuur">VERSTUREN</button>
+	</form>
+</main>
+
+<footer>
+	<div class="breed">© <span id="jaar"></span> <a href="index.html">Zaptor Games</a> · <a href="licenties.html#privacy">Privacy</a></div>
+</footer>
+
+<script>
+document.getElementById("jaar").textContent = new Date().getFullYear();
+// vanaf de speelpagina: de game en "fout" staan al ingevuld
+var q = new URLSearchParams(location.search);
+var namen = { voetbal: "The Football Game", zombiewoud: "Zombiewoud", zapkart: "Zap Kart", zapjump: "Zap Jump", rungame: "The Run Game", sterrenjacht: "Sterrenjacht", kasteelwacht: "Kasteelwacht", ziggyrit: "Ziggy Rit", ziggyschaak: "Ziggy Schaak", launcher: "Zaptor Launcher" };
+if (q.get("game") && namen[q.get("game")]) document.getElementById("game").value = namen[q.get("game")];
+if (q.get("soort") === "idee") document.getElementById("s-idee").checked = true;
+// vanuit de Zaptor Launcher: de foutmelding staat al klaar (zonder mappen van de pc, dat doet de launcher zelf)
+if (q.get("fout")) document.getElementById("bericht").value = String(q.get("fout")).slice(0, 900);
+// toestel raden (je kan het zelf nog veranderen)
+if (window.matchMedia("(pointer: coarse)").matches) {
+	document.getElementById(Math.min(screen.width, screen.height) < 600 ? "t-gsm" : "t-tablet").checked = true;
+}
+var b = document.getElementById("bericht");
+b.addEventListener("input", function () { document.getElementById("teller").textContent = b.value.length; });
+document.getElementById("formulier").addEventListener("submit", function (e) {
+	e.preventDefault();
+	var k = document.getElementById("stuur"), u = document.getElementById("uit"), kies = function (n) { return document.querySelector("input[name=" + n + "]:checked").value; };
+	if (k.disabled) return;
+	k.disabled = true; k.textContent = "EVEN VERSTUREN..."; u.hidden = true;
+	window.ZAPTOR_BEHEER.idee(kies("soort"), document.getElementById("game").value, kies("toestel"), b.value).catch(function () { return "Er ging iets mis. Probeer het zo nog eens."; }).then(function (f) {
+		if (!f) { location.href = "bedankt.html"; return; }
+		k.disabled = false; k.textContent = "VERSTUREN"; u.hidden = false; u.textContent = f;
+	});
+});
+</script>
+<script src="instellingen.js"></script><script src="games.js"></script><script src="namen.js"></script><script src="profiel.js"></script><script src="beheer_sleutel.js"></script><script src="beheer.js"></script><script src="vrienden.js"></script>
+</body>
+</html>

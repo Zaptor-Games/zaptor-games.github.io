@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' data: blob:; connect-src 'self' https://zaptor-games.github.io data: blob: wss://0.peerjs.com wss://broker.hivemq.com:8884 wss://test.mosquitto.org:8081 wss://relay.primal.net wss://nostr.data.haus wss://relay.ditto.pub; worker-src 'self' blob:; frame-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<script>if(top!==self){var z=0;try{z=top.location.host===location.host}catch(e){}if(!z)document.documentElement.style.display='none'}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spelen · Zaptor Games</title>
+<meta name="description" content="Speel gratis games van Zaptor Games meteen in je browser.">
+<!-- seo (gemaakt door tools/website_seo.ps1, niet met de hand aanpassen) -->
+<meta name="robots" content="noindex, follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Zaptor Games">
+<meta property="og:locale" content="nl_BE">
+<meta property="og:url" content="https://zaptorgames.netlify.app/speel.html">
+<meta property="og:title" content="Spelen · Zaptor Games">
+<meta property="og:description" content="Speel gratis games van Zaptor Games meteen in je browser.">
+<meta property="og:image" content="https://zaptorgames.netlify.app/beelden/zaptor_delen.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="/manifest.webmanifest">
+<!-- /seo -->
+<meta name="theme-color" content="#0a1220">
+<link rel="icon" type="image/png" href="beelden/zaptor_logo.png">
+<style>
+@font-face { font-family: "Lilita One"; src: url("fonts/LilitaOne.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Nunito"; src: url("fonts/Nunito-ExtraBold.woff2") format("woff2"); font-weight: 800; font-display: swap; }
+:root { --nacht: #0a1220; --nacht2: #111c30; --nacht3: #182742; --rand: rgba(255,255,255,0.09); --tekst: #f4f7fb; --zacht: #9fb0c8; --limoen: #c6ff3d; --geel: #ffc93c; --roze: #ff4fa3; --kleur: #c6ff3d; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--nacht); color: var(--tekst); font-family: "Nunito", system-ui, sans-serif; font-weight: 800; line-height: 1.45; overflow-x: hidden; }
+a { color: inherit; }
+img { display: block; max-width: 100%; }
+button { font: inherit; color: inherit; }
+.titel { font-family: "Lilita One", "Nunito", sans-serif; font-weight: 400; letter-spacing: 0.01em; line-height: 0.95; }
+.breed { width: min(1400px, 100% - 32px); margin-inline: auto; }
+body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: radial-gradient(ellipse at 30% 0%, color-mix(in srgb, var(--kleur) 18%, transparent), transparent 55%), radial-gradient(ellipse at 100% 60%, rgba(138,92,255,0.18), transparent 50%); }
+
+.balk { position: sticky; top: 0; z-index: 30; background: rgba(10,18,32,0.85); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid var(--rand); }
+.balk .breed { display: flex; align-items: center; gap: 12px; height: 62px; }
+.terug { text-decoration: none; color: var(--zacht); font-size: 15px; padding: 7px 14px; border: 1px solid var(--rand); border-radius: 999px; white-space: nowrap; }
+.terug:hover { color: var(--tekst); border-color: var(--limoen); }
+.balk .merk { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.balk .merk img { width: 38px; height: 38px; border-radius: 11px; box-shadow: 0 0 0 2px rgba(255,255,255,0.12); }
+.balk .naam { font-size: 23px; white-space: nowrap; }
+.balk .naam span { color: var(--geel); }
+.balk nav { margin-left: auto; display: flex; gap: 16px; }
+.balk nav a { color: var(--zacht); text-decoration: none; font-size: 15px; }
+@media (max-width: 640px) { .balk nav { display: none; } .balk .naam { display: none; } }
+
+.speelveld { display: grid; grid-template-columns: 1fr 290px; gap: 18px; margin-top: 18px; align-items: start; }
+@media (max-width: 1000px) { .speelveld { grid-template-columns: 1fr; } }
+.scherm-houder { width: min(100%, calc((100vh - 200px) * 16 / 9)); margin-inline: auto; }
+.scherm { position: relative; aspect-ratio: 16 / 9; border-radius: 20px; overflow: hidden; background: #000; border: 2px solid color-mix(in srgb, var(--kleur) 55%, transparent); box-shadow: 0 0 60px color-mix(in srgb, var(--kleur) 18%, transparent), 0 40px 90px rgba(0,0,0,0.6); }
+.scherm iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.scherm .laden { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; color: var(--zacht); }
+.scherm .laden img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: brightness(0.35) blur(2px); }
+.scherm .laden div { position: relative; }
+.draai { width: 46px; height: 46px; border-radius: 50%; border: 5px solid rgba(255,255,255,0.15); border-top-color: var(--kleur); animation: draai 0.9s linear infinite; margin: 0 auto 12px; }
+@keyframes draai { to { transform: rotate(360deg); } }
+
+.onder { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 14px; }
+.onder .ic { width: 58px; height: 58px; border-radius: 16px; flex: none; box-shadow: 0 8px 20px rgba(0,0,0,0.4); }
+.onder h1 { font-size: 36px; }
+.onder small { color: var(--kleur); font-size: 14px; letter-spacing: 0.06em; }
+.acties { margin-left: auto; display: flex; gap: 10px; flex-wrap: wrap; }
+.knop { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; text-decoration: none; border: 1px solid var(--rand); background: rgba(255,255,255,0.07); border-radius: 14px; padding: 9px 15px; font-size: 15px; transition: background 0.15s, border-color 0.15s, transform 0.15s; }
+.knop:hover { background: rgba(255,255,255,0.13); transform: translateY(-1px); }
+.knop.hart.aan { background: var(--roze); border-color: var(--roze); }
+.knop svg { width: 18px; height: 18px; }
+.uitleg { display: grid; grid-template-columns: 1.4fr 1fr; gap: 14px; margin-top: 16px; }
+@media (max-width: 760px) { .uitleg { grid-template-columns: 1fr; } }
+.vak { padding: 18px 20px; border-radius: 20px; background: var(--nacht2); border: 1px solid var(--rand); }
+.vak h3 { font-family: "Lilita One", sans-serif; font-weight: 400; font-size: 20px; color: var(--kleur); margin-bottom: 6px; }
+.vak p { color: #d3dceb; }
+
+.zij h2 { font-size: 24px; margin-bottom: 10px; }
+.zij h2 span { color: var(--limoen); }
+.mini { display: flex; gap: 12px; align-items: center; text-decoration: none; padding: 8px; border-radius: 16px; background: var(--nacht2); border: 2px solid transparent; margin-bottom: 10px; transition: border-color 0.2s, transform 0.2s; }
+.mini:hover { border-color: var(--k); transform: translateX(-3px); }
+.mini img { width: 104px; aspect-ratio: 16/10; object-fit: cover; border-radius: 11px; flex: none; }
+.mini b { font-family: "Lilita One", sans-serif; font-weight: 400; font-size: 19px; display: block; line-height: 1.1; }
+.mini small { color: var(--zacht); font-size: 13px; }
+.mini .nieuw { color: var(--limoen); }
+.mini .upd { color: #ffc93c; }
+@media (max-width: 1000px) { .zij-lijst { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; } .mini { margin: 0; } }
+
+footer { border-top: 1px solid var(--rand); padding: 24px 0 36px; color: var(--zacht); font-size: 14px; margin-top: 50px; }
+footer .breed { display: flex; flex-wrap: wrap; gap: 10px 24px; justify-content: space-between; }
+footer a { color: var(--zacht); }
+</style>
+</head>
+<body>
+<header class="balk">
+	<div class="breed">
+		<a class="terug" href="index.html">&larr; Alle games</a>
+		<a class="merk" href="index.html" aria-label="Zaptor Games">
+			<img src="beelden/zaptor_logo.png" alt="" width="38" height="38">
+			<span class="naam titel">ZAPTOR <span>GAMES</span></span>
+		</a>
+		<nav><a href="index.html#alle">Alle games</a></nav>
+	</div>
+</header>
+
+<main class="breed">
+	<div class="speelveld">
+		<div>
+			<div class="scherm-houder">
+				<div class="scherm" id="scherm">
+					<div class="laden" id="laden"><img id="laden-beeld" alt=""><div><div class="draai"></div>Het spel laadt...</div></div>
+				</div>
+			</div>
+			<div class="onder">
+				<img class="ic" id="ic" alt="">
+				<div><small class="titel" id="cat"></small><h1 class="titel" id="naam"></h1></div>
+				<div class="acties">
+					<button class="knop hart" id="hart" type="button"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-10-9.3C.3 8.4 2.1 4.5 6 4.5c2.3 0 3.7 1.3 4.5 2.6.3.5 1 .5 1.3 0 .8-1.3 2.2-2.6 4.5-2.6 3.9 0 5.7 3.9 4 7.2C19.5 16.4 12 21 12 21z" fill="currentColor"/></svg><span>Favoriet</span></button>
+					<button class="knop" id="vol" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg>Volledig scherm</button>
+					<a class="knop" id="info" href="#">Meer info</a>
+					<a class="knop" id="meld" href="feedback.html">🐞 Fout of idee?</a>
+				</div>
+			</div>
+			<div class="uitleg">
+				<div class="vak"><h3>Over deze game</h3><p id="lang"></p></div>
+				<div class="vak"><h3>Toetsen</h3><p id="toetsen"></p></div>
+			</div>
+		</div>
+		<aside class="zij">
+			<h2 class="titel">Speel <span>ook</span></h2>
+			<div class="zij-lijst" id="ook"></div>
+		</aside>
+	</div>
+</main>
+
+<footer>
+	<div class="breed">
+		<span>© <span id="jaar"></span> <a href="index.html">Zaptor Games</a> · Gratis games in je browser</span>
+		<span>Gemaakt met <a href="https://godotengine.org" target="_blank" rel="noopener">Godot</a> · <a href="feedback.html">Fout of idee?</a> · <a href="licenties.html">Licenties &amp; privacy</a></span>
+	</div>
+</footer>
+
+<script src="games.js"></script>
+<script>
+document.getElementById("jaar").textContent = new Date().getFullYear();
+var Z = window.ZAPTOR;
+var id = new URLSearchParams(location.search).get("game");
+var g = Z.game(id);
+if (!g) {
+	location.replace("index.html");
+} else {
+	Z.gespeeld(g.id);
+	var spelUrl = g.map + "/index.html", ltd = "";
+	// een speciale game van de pagina Limited Editions? Die pagina zette ze klaar in dit tabblad. Anders altijd de gewone game
+	try { var l = JSON.parse(sessionStorage.getItem("zaptor_ltd") || "null"); if (l && new URLSearchParams(location.search).get("ltd") === l.m && l.s === g.id && (!l.e || Date.now() < l.e)) ltd = l.m; else sessionStorage.removeItem("zaptor_ltd"); } catch (e) {}
+	if (Z.isGsm()) {
+		// op een gsm: het spel op een eigen pagina, op het hele scherm
+		location.replace(spelUrl);
+	} else {
+		document.title = g.naam + " · Zaptor Games";
+		document.documentElement.style.setProperty("--kleur", g.kleur);
+		document.getElementById("naam").textContent = g.naam;
+		var cat = Z.categorieen.filter(function (c) { return c.id === g.cat; })[0];
+		document.getElementById("cat").textContent = (ltd ? "💎 LIMITED EDITION · " : g.update ? "UPDATE " + g.update + " · " : g.nieuw ? "NIEUW · " : "") + (cat ? cat.naam.toUpperCase() : "");
+		document.getElementById("ic").src = g.icoon;
+		document.getElementById("laden-beeld").src = g.beeld;
+		document.getElementById("lang").textContent = g.lang;
+		document.getElementById("toetsen").textContent = g.toetsen;
+		document.getElementById("info").href = g.info;
+		document.getElementById("meld").href = "feedback.html?game=" + g.id;
+		// het spel meteen starten
+		var scherm = document.getElementById("scherm");
+		var f = document.createElement("iframe");
+		f.src = spelUrl;
+		f.title = g.naam;
+		f.allow = "autoplay; fullscreen; gamepad";
+		f.addEventListener("load", function () {
+			var l = document.getElementById("laden");
+			if (l) l.remove();
+			f.focus();
+		});
+		scherm.appendChild(f);
+		// favoriet
+		var hart = document.getElementById("hart");
+		hart.classList.toggle("aan", Z.favoriet(g.id));
+		hart.addEventListener("click", function () { hart.classList.toggle("aan", Z.wisselFavoriet(g.id)); });
+		// volledig scherm
+		document.getElementById("vol").addEventListener("click", function () {
+			(scherm.requestFullscreen || scherm.webkitRequestFullscreen || function () {}).call(scherm);
+			f.focus();
+		});
+		// speel ook: eerst nieuwe games die je nog niet speelde, dan de rest
+		var ook = Z.games.filter(function (x) { return x.id !== g.id; });
+		ook.sort(function (a, b) { return (Z.keer(a.id) - Z.keer(b.id)) || ((b.nieuw ? 1 : 0) - (a.nieuw ? 1 : 0)); });
+		var lijst = document.getElementById("ook");
+		ook.forEach(function (x) {
+			var a = document.createElement("a");
+			a.className = "mini";
+			a.href = Z.speelLink(x);
+			a.style.setProperty("--k", x.kleur);
+			a.innerHTML = '<img src="' + x.beeld + '" alt="" loading="lazy"><div><b></b><small></small></div>';
+			a.querySelector("b").textContent = x.naam;
+			a.querySelector("small").innerHTML = x.update ? '<span class="upd">UPDATE</span> · ' : x.nieuw ? '<span class="nieuw">NIEUW</span> · ' : "";
+			a.querySelector("small").appendChild(document.createTextNode(Z.keer(x.id) ? "Speel opnieuw" : "Nog niet gespeeld"));
+			lijst.appendChild(a);
+		});
+	}
+}
+</script>
+<script src="instellingen.js"></script><script src="namen.js"></script><script src="profiel.js"></script><script src="beheer_sleutel.js"></script><script src="beheer.js"></script><script src="vrienden.js"></script>
+<script src="delen.js"></script>
+</body>
+</html>

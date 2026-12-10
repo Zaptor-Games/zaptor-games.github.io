@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' data: blob:; connect-src 'self' https://zaptor-games.github.io data: blob: wss://0.peerjs.com wss://broker.hivemq.com:8884 wss://test.mosquitto.org:8081 wss://relay.primal.net wss://nostr.data.haus wss://relay.ditto.pub; worker-src 'self' blob:; frame-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<script>if(top!==self){var z=0;try{z=top.location.host===location.host}catch(e){}if(!z)document.documentElement.style.display='none'}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bedankt! · Zaptor Games</title>
+<!-- seo (gemaakt door tools/website_seo.ps1, niet met de hand aanpassen) -->
+<meta name="robots" content="noindex, follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Zaptor Games">
+<meta property="og:locale" content="nl_BE">
+<meta property="og:url" content="https://zaptorgames.netlify.app/bedankt.html">
+<meta property="og:title" content="Bedankt! · Zaptor Games">
+<meta property="og:description" content="">
+<meta property="og:image" content="https://zaptorgames.netlify.app/beelden/zaptor_delen.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="/manifest.webmanifest">
+<!-- /seo -->
+<meta name="theme-color" content="#0a1220">
+<link rel="icon" type="image/png" href="beelden/zaptor_logo.png">
+<style>
+@font-face { font-family: "Lilita One"; src: url("fonts/LilitaOne.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Nunito"; src: url("fonts/Nunito-ExtraBold.woff2") format("woff2"); font-weight: 800; font-display: swap; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { min-height: 100vh; display: grid; place-items: center; text-align: center; padding: 24px; background: #0a1220; color: #f4f7fb; font-family: "Nunito", system-ui, sans-serif; font-weight: 800; }
+body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: radial-gradient(ellipse at 50% 30%, rgba(198,255,61,0.18), transparent 55%); }
+svg { width: 170px; height: 170px; margin: 0 auto 10px; display: block; animation: wiebel 1.6s ease-in-out infinite; }
+@keyframes wiebel { 50% { transform: rotate(-6deg) translateY(-6px); } }
+h1 { font-family: "Lilita One", sans-serif; font-weight: 400; font-size: clamp(44px, 9vw, 72px); color: #c6ff3d; }
+p { color: #d3dceb; font-size: 19px; max-width: 460px; margin: 10px auto 26px; }
+.knoppen { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+a { display: inline-block; text-decoration: none; font-family: "Lilita One", sans-serif; font-size: 21px; padding: 13px 26px; border-radius: 16px; background: #c6ff3d; color: #0a1220; box-shadow: 0 6px 0 #6f9a12; }
+a.zacht { background: rgba(255,255,255,0.1); color: #f4f7fb; box-shadow: inset 0 0 0 1px rgba(255,255,255,0.18); }
+@media (prefers-reduced-motion: reduce) { svg { animation: none; } }
+</style>
+</head>
+<body>
+<main>
+	<svg viewBox="110 0 200 160" role="img" aria-label="Ziggy is blij">
+		<path d="M150 110 Q150 60 205 58 L250 62 Q296 70 294 110 Q292 146 250 150 L196 152 Q150 150 150 110 Z" fill="#ffc93c"/>
+		<path d="M240 70 Q300 76 298 112 Q296 146 248 148 Q230 120 240 70 Z" fill="#ffe08a"/>
+		<path d="M248 126 Q272 146 292 124" fill="none" stroke="#7a4a1a" stroke-width="6" stroke-linecap="round"/>
+		<rect x="176" y="18" width="12" height="44" rx="6" fill="#a0551c"/><circle cx="182" cy="18" r="12" fill="#7a4a1a"/>
+		<rect x="206" y="14" width="12" height="46" rx="6" fill="#a0551c"/><circle cx="212" cy="14" r="12" fill="#7a4a1a"/>
+		<path d="M160 76 Q122 56 118 82 Q126 100 162 96 Z" fill="#f0a92c"/>
+		<path d="M200 96 Q214 80 230 96" fill="none" stroke="#0a1220" stroke-width="6" stroke-linecap="round"/>
+		<path d="M158 70 Q170 30 216 34 Q246 36 250 60 Z" fill="#8a5cff"/>
+		<path d="M244 58 Q276 54 290 66 Q262 70 244 66 Z" fill="#6d42e0"/>
+		<path d="M208 38 L192 56 L203 56 L196 70 L214 50 L203 50 Z" fill="#c6ff3d" stroke="#0a1220" stroke-width="2" stroke-linejoin="round"/>
+		<path d="M168 120 q10 -8 20 0 q2 12 -10 14 q-12 -2 -10 -14z" fill="#e07b24"/>
+	</svg>
+	<h1>Bedankt!</h1>
+	<p>Je bericht is goed aangekomen. Ziggy leest alles en we gebruiken je tip om de games nog beter te maken.</p>
+	<div class="knoppen"><a href="index.html">Verder spelen</a><a class="zacht" href="feedback.html">Nog iets melden</a></div>
+</main>
+</body>
+</html>
