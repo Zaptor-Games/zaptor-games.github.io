@@ -1,0 +1,458 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' data: blob:; connect-src 'self' https://zaptor-games.github.io data: blob: wss://0.peerjs.com wss://broker.hivemq.com:8884 wss://test.mosquitto.org:8081 wss://relay.primal.net wss://nostr.data.haus wss://relay.ditto.pub; worker-src 'self' blob:; frame-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<script>if(top!==self){var z=0;try{z=top.location.host===location.host}catch(e){}if(!z)document.documentElement.style.display='none'}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ruilen · Zaptor Games</title>
+<meta name="description" content="Ruil je skins en spelers met je vrienden en met je groep of klas. Altijd gratis.">
+<!-- seo (gemaakt door tools/website_seo.ps1, niet met de hand aanpassen) -->
+<link rel="canonical" href="https://zaptorgames.netlify.app/ruilen.html">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Zaptor Games">
+<meta property="og:locale" content="nl_BE">
+<meta property="og:url" content="https://zaptorgames.netlify.app/ruilen.html">
+<meta property="og:title" content="Ruilen · Zaptor Games">
+<meta property="og:description" content="Ruil je skins en spelers met je vrienden en met je groep of klas. Altijd gratis.">
+<meta property="og:image" content="https://zaptorgames.netlify.app/beelden/zaptor_delen.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="/app.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Zaptor">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<script src="app.js"></script>
+<!-- /seo -->
+<meta name="theme-color" content="#0b0d12">
+<link rel="icon" type="image/png" href="beelden/zaptor_logo.png">
+<link rel="stylesheet" href="zaptor.css">
+<style>
+/* ---------- gedeeld door profiel, groepen, ruilen en limited (stijl "Strak"; kleuren, knoppen en de balk staan in zaptor.css) */
+[hidden] { display: none !important; }
+.z-logo i { margin-left: -2px; }
+.z-duw { order: 2; flex: 1 1 0; min-width: 0; }
+.z-pagina select { font: inherit; color: inherit; }
+.kop1 { padding: 40px 0 8px; }
+.kop1 h1 { font-size: 40px; font-weight: 800; line-height: 1.1; letter-spacing: -0.5px; margin-top: 10px; overflow-wrap: anywhere; }
+.kop1 > p { color: var(--z-zacht); font-size: 16px; max-width: 64ch; margin-top: 10px; }
+.z-pagina .kop2 { margin: 48px 0 16px; font-size: 20px; font-weight: 700; line-height: 1.3; }
+.vlak { background: var(--z-vlak); border: 1px solid var(--z-vlak2); border-radius: var(--z-hoek); padding: 20px; min-width: 0; }
+.vlak h2, .vlak h3 { font-size: 16px; font-weight: 700; line-height: 1.3; margin-bottom: 10px; }
+.vlak p { color: var(--z-zacht); font-size: 14px; }
+.klein, .vlak p.klein { color: var(--z-stil); font-size: 13px; }
+.z-pagina main p a, .z-pagina .klein a { color: var(--z-accent2); }
+.z-pagina .knop { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 40px; padding: 0 16px; border-radius: var(--z-hoek-klein); border: 1px solid var(--z-rand2); background: transparent; color: #cfd5e2; font-size: 14px; font-weight: 600; line-height: 1.2; text-align: center; text-decoration: none; cursor: pointer; transition: background 0.15s, border-color 0.15s, color 0.15s; }
+.knop:hover { background: rgba(255, 255, 255, 0.05); border-color: #3d4760; color: #fff; }
+.knop.vol { background: var(--z-accent); border-color: var(--z-accent); color: #fff; font-weight: 700; }
+.knop.vol:hover { background: var(--z-accent2); border-color: var(--z-accent2); }
+.knop.rood { border-color: rgba(255, 107, 107, 0.45); color: #ff9b9b; }
+.knop.rood:hover { background: rgba(255, 107, 107, 0.08); color: #ffb8b8; }
+.knop[aria-pressed=true] { border-color: var(--z-accent); background: var(--z-accent-zacht); color: #fff; }
+.knop:disabled, .knop:disabled:hover { opacity: 0.45; cursor: default; background: transparent; }
+.knop.vol:disabled, .knop.vol:disabled:hover { background: var(--z-accent); }
+.knop .z-ic { width: 16px; height: 16px; }
+.z-pagina input[type=text], .z-pagina select { height: 42px; padding: 0 12px; border-radius: var(--z-hoek-klein); border: 1px solid var(--z-rand); background: var(--z-bg); color: var(--z-tekst); font-size: 15px; min-width: 0; max-width: 100%; transition: border-color 0.15s; }
+.z-pagina input[type=text]::placeholder { color: #5d6680; }
+.z-pagina input[type=text]:focus, .z-pagina select:focus { border-color: var(--z-accent); outline: none; }
+.z-pagina select option { background: var(--z-vlak); color: var(--z-tekst); }
+.rij { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.rij input[type=text] { flex: 1 1 180px; }
+.vlak > .knop { margin-top: 10px; }
+.melding { min-height: 22px; margin-top: 10px; font-size: 14px; color: var(--z-accent2); }
+.melding.fout { color: #ff8a8a; }
+.voet-in { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; }
+.voet-links { display: flex; flex-wrap: wrap; gap: 6px 18px; }
+.voet-links a { white-space: nowrap; }
+/* de vraag van de teller (teller.js zet hem bovenaan; zelfde rustige look als op index.html) */
+#zaptor-tel-vraag { margin: 16px 0 0 !important; max-width: none !important; background: var(--z-vlak) !important; border: 1px solid var(--z-rand) !important; border-radius: var(--z-hoek) !important; font-family: var(--z-letter) !important; color: var(--z-zacht) !important; }
+#zaptor-tel-vraag a { color: var(--z-accent2) !important; }
+#zaptor-tel-vraag button { border-radius: var(--z-hoek-klein) !important; font-family: var(--z-letter) !important; font-weight: 700 !important; min-height: 38px; }
+#zaptor-tel-vraag button:first-child { background: var(--z-accent) !important; color: #fff !important; }
+#zaptor-tel-vraag button:last-child { background: transparent !important; color: #cfd5e2 !important; box-shadow: inset 0 0 0 1px var(--z-rand2); }
+@media (max-width: 700px) { .kop1 { padding-top: 28px; } .kop1 h1 { font-size: 30px; } .vlak { padding: 16px; } .z-pagina .kop2 { margin: 36px 0 12px; font-size: 18px; } }
+
+/* ---------- ruilen */
+:root { --goud: #d6b25e; }
+main section { margin-bottom: 32px; }
+main > .kop1 { margin-bottom: 24px; }
+.z-pagina main section > h2 { font-size: 20px; font-weight: 700; margin-bottom: 14px; }
+.vak { background: var(--z-vlak); border: 1px solid var(--z-vlak2); border-radius: var(--z-hoek); padding: 20px; min-width: 0; }
+.vak p { color: var(--z-zacht); }
+.z-pagina .knop.klein { min-height: 34px; padding: 0 12px; font-size: 13px; }
+.zacht, .vak p.zacht { color: var(--z-stil); font-size: 14px; }
+
+/* de kaartjes: de zeldzaamheid is een klein gekleurd woord, een Limited heeft een dunne gouden rand */
+.k { --z: #8a93a8; position: relative; display: flex; flex-direction: column; justify-content: flex-start; width: 100%; text-align: left; background: var(--z-vlak2); border: 1px solid var(--z-rand); border-radius: var(--z-hoek); overflow: hidden; padding: 0; min-width: 0; font: inherit; color: inherit; }
+.k.z1 { --z: #6fb0ff; } .k.z2 { --z: #a98bff; } .k.z3 { --z: #e0b850; } .k.z4 { --z: var(--goud); border-color: rgba(214, 178, 94, 0.55); }
+.k .b { position: relative; display: block; width: 100%; flex: none; aspect-ratio: 4 / 3; overflow: hidden; background: var(--z-bg); }
+.k img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.k .t { display: block; padding: 8px 10px 10px; }
+.k .t b { display: block; font-size: 14px; font-weight: 700; line-height: 1.25; overflow-wrap: anywhere; }
+.k .t small { display: block; font-size: 12px; line-height: 1.3; color: var(--z); margin-top: 3px; font-weight: 600; }
+.k .t small + small { color: var(--z-stil); margin-top: 0; font-weight: 400; }
+button.k { cursor: pointer; transition: border-color 0.15s; }
+button.k:hover:not(:disabled) { border-color: var(--z-rand2); }
+button.k:disabled { cursor: default; opacity: 0.45; }
+.k.aan, button.k.aan:hover { border-color: var(--z-accent); box-shadow: 0 0 0 1px var(--z-accent); }
+.k.aan .b::before { content: "✓"; position: absolute; z-index: 2; right: 6px; top: 6px; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; background: var(--z-accent); color: #fff; font-size: 14px; font-weight: 700; }
+.k.dicht { border-style: dashed; background: transparent; }
+.k.dicht .b { filter: grayscale(1) brightness(0.4); }
+.k.dicht .t b { color: var(--z-stil); }
+.rooster { display: grid; grid-template-columns: repeat(auto-fill, minmax(124px, 1fr)); gap: 10px; }
+
+/* voorstellen */
+.ruil { display: grid; gap: 14px; margin-bottom: 14px; }
+.ruil.hier { border-left: 3px solid var(--z-accent); }
+.ruil.goed { border-left: 3px solid var(--z-rand2); }
+.wie { display: flex; align-items: center; gap: 12px; min-width: 0; text-align: left; }
+.wie .foto { flex: none; width: 44px; height: 44px; border-radius: var(--z-hoek-klein); overflow: hidden; background: var(--z-vlak2); }
+.wie .foto svg { display: block; width: 100%; height: 100%; }
+.wie b { display: block; font-size: 15px; font-weight: 700; line-height: 1.25; overflow-wrap: anywhere; }
+.wie b small { color: var(--z-stil); font-weight: 600; }
+.wie small { display: block; color: var(--z-stil); font-size: 13px; }
+.kanten { display: grid; grid-template-columns: minmax(0, 1fr) 40px minmax(0, 1fr); gap: 10px; align-items: center; }
+.kant { border-radius: var(--z-hoek); padding: 12px; min-height: 100%; background: var(--z-bg); border: 1px solid var(--z-vlak2); }
+.kant h3 { font-size: 12px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 10px; color: var(--z-stil); }
+.kant.in h3 { color: var(--z-accent2); }
+.kant .rooster { grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 8px; }
+.wisselteken { font-size: 22px; text-align: center; color: var(--z-stil); }
+
+/* met wie */
+.maten { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap: 12px; }
+.maat { width: 100%; cursor: pointer; text-align: left; background: var(--z-vlak); border: 1px solid var(--z-vlak2); border-radius: var(--z-hoek); padding: 12px 14px; font: inherit; color: inherit; transition: border-color 0.15s, background 0.15s; }
+.maat:hover { border-color: var(--z-rand2); background: #181c29; }
+.maat.aan .wie > div > small:first-of-type { color: #7fd8a0; }
+
+/* de ruiltafel */
+.tafel { border-left: 3px solid var(--z-accent); }
+.tafel .kopje { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 16px; }
+.leegvak { border: 1px dashed var(--z-rand2); border-radius: var(--z-hoek-klein); display: grid; place-items: center; text-align: center; padding: 22px 10px; color: var(--z-stil); font-size: 14px; min-height: 120px; }
+.kiezen { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px; margin-top: 18px; padding-top: 18px; border-top: 1px solid var(--z-vlak2); }
+.kiezen h3 { font-size: 16px; font-weight: 700; margin-bottom: 10px; }
+.kiezen .zone { max-height: 560px; overflow: auto; padding: 4px 6px 6px 2px; scrollbar-color: var(--z-rand2) transparent; scrollbar-width: thin; }
+.soort { color: var(--z-stil); font-size: 12px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; margin: 14px 0 8px; }
+.soort:first-child { margin-top: 0; }
+.weeg { display: flex; gap: 10px; align-items: flex-start; border-radius: var(--z-hoek-klein); padding: 10px 14px; margin-top: 14px; background: var(--z-accent-zacht); border: 1px solid rgba(61, 139, 255, 0.4); color: var(--z-tekst); font-size: 14px; }
+.weeg.let { background: rgba(217, 168, 69, 0.1); border-color: rgba(217, 168, 69, 0.5); }
+.weeg .z-ic { margin-top: 1px; color: var(--z-accent2); }
+.weeg.let .z-ic { color: #d9a845; }
+.fout { border-radius: var(--z-hoek-klein); padding: 10px 14px; margin-top: 14px; background: rgba(255, 107, 107, 0.08); border: 1px solid rgba(255, 107, 107, 0.45); color: #ffb8b8; font-size: 14px; }
+.onder { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 10px; }
+.onder .vol { flex: 0 1 auto; min-width: 200px; }
+#tafel .onder .vol, .over .onder .vol { flex: 1 1 240px; }
+.onder .knop { min-height: 44px; }
+.onder .knop.klein { min-height: 34px; }
+
+/* verzameling */
+.filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.filters button { cursor: pointer; height: 34px; padding: 0 14px; border-radius: var(--z-hoek-klein); border: 1px solid var(--z-rand); background: transparent; color: var(--z-zacht); font-size: 14px; font-weight: 600; transition: background 0.15s, color 0.15s, border-color 0.15s; }
+.filters button:hover { color: var(--z-tekst); border-color: var(--z-rand2); }
+.filters button[aria-pressed="true"] { background: var(--z-tekst); border-color: var(--z-tekst); color: var(--z-bg); }
+.meter { height: 6px; border-radius: 3px; background: var(--z-vlak2); overflow: hidden; margin: 4px 0 16px; }
+.meter i { display: block; height: 100%; border-radius: 3px; background: var(--z-accent); transition: width 0.8s; }
+.tip { margin-bottom: 14px; }
+
+/* zeker weten en gelukt */
+.over { position: fixed; inset: 0; z-index: 2000; overflow: auto; display: grid; place-items: center; padding: 16px; background: rgba(5, 7, 10, 0.82); }
+/* hoger dan het scherm (gsm): bovenaan beginnen zodat je alles kan zien en schuiven, anders mooi in het midden */
+.over { place-items: start center; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; touch-action: pan-x pan-y; }
+.over > .vak { margin: auto 0; }
+.over .vak { width: min(680px, 100%); background: var(--z-vlak); border-color: var(--z-rand2); box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55); }
+.z-pagina .over h2 { font-size: 22px; font-weight: 800; margin-bottom: 8px; }
+.over .kanten { margin: 14px 0; }
+.over.feest .vak { text-align: center; position: relative; z-index: 2; border-top: 3px solid var(--z-accent); }
+.z-pagina .over.feest h2 { font-size: 34px; }
+.over.feest .rooster { justify-content: center; grid-template-columns: repeat(auto-fit, minmax(110px, 160px)); margin: 16px 0; }
+.over.feest .k { animation: in 0.4s ease-out backwards; }
+@keyframes in { from { opacity: 0; transform: translateY(10px); } }
+.over canvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 3; }
+.over .onder { justify-content: center; }
+details { margin-top: 8px; }
+summary { cursor: pointer; color: var(--z-zacht); padding: 6px 0; font-weight: 600; }
+.regels { list-style: none; display: grid; gap: 12px; }
+.regels li { display: flex; gap: 12px; align-items: flex-start; color: var(--z-zacht); font-size: 14px; }
+.regels li .z-ic { color: var(--z-accent); margin-top: 1px; }
+@media (max-width: 760px) {
+	.kanten { grid-template-columns: minmax(0, 1fr); } .wisselteken { transform: rotate(90deg); line-height: 1; }
+	.kiezen { grid-template-columns: minmax(0, 1fr); } .kiezen .zone { max-height: 430px; }
+	.vak { padding: 16px; } .rooster { grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); gap: 8px; } .k .t b { font-size: 13px; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body class="z-pagina">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+	<symbol id="i-vrienden" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20v-1a5 5 0 0 1 5-5h3a5 5 0 0 1 5 5v1"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8"/><path d="M18.5 14.2a5 5 0 0 1 3 4.6V20"/></symbol>
+	<symbol id="i-klok" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+	<symbol id="i-let" viewBox="0 0 24 24"><path d="M12 3.5L2.5 20h19z"/><path d="M12 10v4.5"/><path d="M12 17.2v.3"/></symbol>
+	<symbol id="i-weeg" viewBox="0 0 24 24"><path d="M12 3.5v17"/><path d="M7 20.5h10"/><path d="M4 7h16"/><path d="M6.5 7L3.5 14a3 3 0 0 0 6 0z"/><path d="M17.5 7l-3 7a3 3 0 0 0 6 0z"/></symbol>
+	<symbol id="i-ster" viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></symbol>
+	<symbol id="i-schild" viewBox="0 0 24 24"><path d="M12 3l7.5 3v5.5c0 4.5-3.2 8.2-7.5 9.5-4.3-1.3-7.5-5-7.5-9.5V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+	<symbol id="i-gsm" viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18h2"/></symbol>
+</svg>
+
+<header class="balk z-balk">
+	<div class="breed z-breed">
+		<a class="z-logo" href="index.html" aria-label="Zaptor Games, naar het begin">ZAPTOR<i>.</i></a>
+		<nav class="z-nav" aria-label="Menu">
+			<a href="index.html#alle">Games</a>
+			<a href="toernooi.html">Toernooien</a>
+			<a href="profiel.html#mijn-vrienden">Vrienden</a>
+			<a href="ruilen.html" class="nu">Ruilen</a>
+			<a href="code.html">Code</a>
+		</nav>
+		<span class="z-duw" aria-hidden="true"></span>
+	</div>
+</header>
+
+<main class="breed z-breed">
+	<div class="kop1">
+		<span class="z-tag">Altijd gratis</span>
+		<h1>Ruilen</h1>
+		<p>Ruil je skins en spelers met je vrienden en met je groep of klas. Altijd gratis: betaal nooit iemand voor een ruil!</p>
+	</div>
+	<section id="stop" class="vak" role="status"><p>Even laden...</p></section>
+	<section id="tafel" hidden></section>
+	<section id="bij" aria-live="polite" hidden></section>
+	<section id="met" hidden></section>
+	<section id="mijn" hidden></section>
+	<section id="vroeger" hidden></section>
+	<section class="vak">
+		<h2>Zo werkt het</h2>
+		<ul class="regels">
+			<li><svg class="z-ic" aria-hidden="true"><use href="#i-vrienden"/></svg><span>Je ruilt alleen met vrienden en met spelers uit je groep of klas. Met niemand anders.</span></li>
+			<li><svg class="z-ic" aria-hidden="true"><use href="#i-klok"/></svg><span>Om te ruilen moeten jullie allebei op Zaptor Games zijn. Een voorstel blijft 24 uur staan.</span></li>
+			<li><svg class="z-ic" aria-hidden="true"><use href="#i-let"/></svg><span>Wat je weggeeft, ben je echt kwijt. Daarom vragen we altijd twee keer of je het zeker weet.</span></li>
+			<li><svg class="z-ic" aria-hidden="true"><use href="#i-ster"/></svg><span>Een geruilde voetballer begint bij de ander weer op niveau 1.</span></li>
+			<li><svg class="z-ic" aria-hidden="true"><use href="#i-schild"/></svg><span>Nee zeggen mag altijd, ook tegen een vriend. Dringt iemand aan? Meld het en vertel het aan een volwassene.</span></li>
+			<li><svg class="z-ic" aria-hidden="true"><use href="#i-gsm"/></svg><span>Je spullen staan op dit toestel. Wat je krijgt, ligt klaar als je de game hier opent.</span></li>
+		</ul>
+	</section>
+</main>
+
+<footer class="z-voet">
+	<div class="breed z-breed voet-in">
+		<span>© <span id="jaar"></span> Zaptor Games</span>
+		<nav class="voet-links" aria-label="Meer"><a href="index.html">Alle games</a><a href="limited.html">Limited Editions</a><a href="groepen.html">Groepen en klassen</a><a href="profiel.html">Profiel</a><a href="feedback.html">Fout of idee?</a><a href="licenties.html#privacy">Privacy</a></nav>
+	</div>
+</footer>
+
+<script src="instellingen.js"></script><script src="games.js"></script><script src="namen.js"></script><script src="profiel.js"></script><script src="cadeaus.js"></script><script src="beheer_sleutel.js"></script><script src="beheer.js"></script><script src="vrienden.js"></script>
+<script>
+(function () {
+	"use strict";
+	var $ = function (i) { return document.getElementById(i); }, P = window.ZAPTOR_PROFIEL, V = window.ZAPTOR_VRIENDEN, Z = window.ZAPTOR, B = window.ZAPTOR_BEHEER, R = null;
+	var met = "", geef = [], krijg = [], filter = "", fout = "", merk = {}, hash = location.hash.slice(1), vraagVanaf = 0, bezig = false, zin = "", tel = 0;
+	var ZELD = ["Gewoon", "Zeldzaam", "Episch", "Legendarisch", "Limited"], REDEN = { nee: "Niet geruild", weg: "Ingetrokken", op: "Te laat", mis: "Ging niet door", klaar: "Geruild" };
+	$("jaar").textContent = new Date().getFullYear();
+	function el(s, k, t) { var e = document.createElement(s); if (k) e.className = k; if (t !== undefined) e.textContent = t; if (s === "button") e.type = "button"; return e; }
+	function knop(t, f, k) { var b = el("button", "knop" + (k ? " " + k : ""), t); b.addEventListener("click", f); return b; }
+	// een stuk van de pagina opnieuw maken, maar alleen als er iets veranderde (zo blijft je plek in de lijst staan)
+	function vak(id, stand, f) {
+		var e = $(id), m = JSON.stringify(stand); e.hidden = stand === null;
+		if (merk[id] === m) return; merk[id] = m;
+		var st = [].slice.call(e.querySelectorAll(".zone")).map(function (z) { return z.scrollTop; }), a = document.activeElement, n = a && e.contains(a) && a.dataset ? a.dataset.id : "";
+		e.innerHTML = ""; if (stand === null) return; f(e);
+		[].slice.call(e.querySelectorAll(".zone")).forEach(function (z, i) { z.scrollTop = st[i] || 0; });
+		if (n) { var t = e.querySelector('[data-id="' + n + '"]'); if (t) t.focus({ preventScroll: true }); }
+	}
+	function kaart(x, o) {
+		o = o || {};
+		var k = el(o.klik ? "button" : "div", "k z" + x.z + (o.aan ? " aan" : "") + (o.dicht ? " dicht" : "")), b = el("span", "b"), i = el("img"), t = el("span", "t");
+		i.src = x.beeld; i.alt = ""; i.loading = "lazy"; i.width = 320; i.height = 240; b.appendChild(i);
+		t.appendChild(el("b", "", x.naam)); t.appendChild(el("small", "", o.zeg || ZELD[x.z])); t.appendChild(el("small", "", x.spel));
+		k.appendChild(b); k.appendChild(t);
+		if (o.klik) { k.addEventListener("click", o.klik); k.setAttribute("aria-pressed", o.aan ? "true" : "false"); k.dataset.id = (o.kant || "") + x.s + "-" + x.f; k.disabled = !!o.uit; }
+		return k;
+	}
+	function rooster(l, o) { var r = el("div", "rooster"); l.forEach(function (q) { var x = R.ding(q[0], q[1]); if (x) r.appendChild(kaart(x, o)); }); return r; }
+	function kanten(g, k, tekst) {
+		var r = el("div", "kanten"), a = el("div", "kant"), b = el("div", "kant in");
+		a.appendChild(el("h3", "titel", tekst ? tekst[0] : "Jij geeft")); a.appendChild(rooster(g)); b.appendChild(el("h3", "titel", tekst ? tekst[1] : "Jij krijgt")); b.appendChild(rooster(k));
+		r.appendChild(a); r.appendChild(el("div", "wisselteken", "⇄")); r.appendChild(b); return r;
+	}
+	function wie(n, onder, ken) { var w = el("div", "wie"), f = el("div", "foto"), t = el("div"), b = el("b", "", P.naam(n) + " "); f.innerHTML = P.avatar(n); if (ken && P.naam(n).indexOf("#") < 0) b.appendChild(el("small", "", "#" + ken)); t.appendChild(b); t.appendChild(el("small", "", onder)); w.appendChild(f); w.appendChild(t); return w; }
+	function oordeel(g, k) {
+		var w = R.weeg(g, k), e = el("div", "weeg" + (w ? " let" : ""));
+		e.innerHTML = '<svg class="z-ic" aria-hidden="true"><use href="#i-' + (w ? "let" : "weeg") + '"/></svg>';
+		e.appendChild(el("span", "", w < 0 ? "Let op: jij geeft veel meer dan je krijgt!" : w > 0 ? "Jij krijgt veel meer. Is dat wel eerlijk voor de ander?" : "Dit lijkt een eerlijke ruil."));
+		return e;
+	}
+
+	// ---------------------------------------------------------------- zeker weten? (de tweede keer vragen)
+	function zeker(g, k, naam, ja) {
+		var terug = document.activeElement, o = el("div", "over"), v = el("div", "vak"), n = 3, j, t;
+		o.setAttribute("role", "dialog"); o.setAttribute("aria-modal", "true"); o.setAttribute("aria-label", "Weet je het zeker?");
+		v.appendChild(el("h2", "titel", "Weet je het zeker?"));
+		v.appendChild(el("p", "", "Je bent " + R.opsom(g) + " dan echt kwijt. Dat kan je niet terugdraaien."));
+		v.appendChild(kanten(g, k)); v.appendChild(oordeel(g, k));
+		var r = el("div", "onder"), weg = function () { clearInterval(t); document.removeEventListener("keydown", toets); o.remove(); document.body.style.overflow = ""; if (terug && terug.isConnected) terug.focus({ preventScroll: true }); };
+		j = knop("Ja, ruilen (3)", function () { weg(); ja(); }, "vol"); j.disabled = true; r.appendChild(j);
+		var nee = knop("Nee, toch niet", weg); r.appendChild(nee); v.appendChild(r); o.appendChild(v);
+		function toets(e) { if (e.key === "Escape") weg(); else if (e.key === "Tab") { e.preventDefault(); (document.activeElement === nee && !j.disabled ? j : nee).focus(); } }
+		document.addEventListener("keydown", toets); document.body.appendChild(o); document.body.style.overflow = "hidden"; nee.focus();
+		t = setInterval(function () { n--; j.textContent = n > 0 ? "Ja, ruilen (" + n + ")" : "Ja, ruilen"; if (n <= 0) { j.disabled = false; clearInterval(t); } }, 1000);
+	}
+	// ---------------------------------------------------------------- gelukt!
+	var inst = {}; try { inst = JSON.parse(localStorage.getItem("zaptor_instellingen") || "{}") || {}; } catch (e) {}
+	var licht = window.matchMedia("(prefers-reduced-motion: reduce)").matches || inst.grafiek === "licht";
+	function klank() {
+		var nu = {}; try { nu = JSON.parse(localStorage.getItem("zaptor_instellingen") || "{}") || {}; } catch (e) {} if (nu.geluid === false) return;
+		try { var a = new (window.AudioContext || window.webkitAudioContext)(); [[523, 0], [659, 0.1], [784, 0.2], [1047, 0.32]].forEach(function (n) { var o = a.createOscillator(), g = a.createGain(), t = a.currentTime + n[1]; o.type = "triangle"; o.frequency.value = n[0]; g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.12, t + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.6); o.connect(g); g.connect(a.destination); o.start(t); o.stop(t + 0.7); }); } catch (e) {}
+	}
+	function confetti(c) {
+		var x = c.getContext("2d"), K = ["#3d8bff", "#5c9dff", "#ffffff", "#aab2c5", "#d6b25e"], p = [], b = performance.now(), v = b; c.width = innerWidth; c.height = innerHeight;
+		for (var i = 0; i < 140; i++) { var h = Math.random() * 6.283, s = 200 + Math.random() * 750; p.push({ x: c.width / 2, y: c.height * 0.4, vx: Math.cos(h) * s, vy: Math.sin(h) * s - 240, r: 5 + Math.random() * 8, d: Math.random() * 6, w: Math.random() * 12 - 6, k: K[i % 5] }); }
+		requestAnimationFrame(function stap(t) {
+			var d = Math.min(0.05, (t - v) / 1000), oud = (t - b) / 1000; v = t; x.clearRect(0, 0, c.width, c.height); if (oud > 4 || !c.isConnected) return; x.globalAlpha = Math.min(1, 4 - oud);
+			p.forEach(function (q) { q.vx *= 1 - 1.5 * d; q.vy = q.vy * (1 - 1.1 * d) + 600 * d; q.x += q.vx * d; q.y += q.vy * d; q.d += q.w * d; x.save(); x.translate(q.x, q.y); x.rotate(q.d); x.fillStyle = q.k; x.fillRect(-q.r / 2, -q.r / 4, q.r, q.r * 0.5); x.restore(); });
+			requestAnimationFrame(stap);
+		});
+	}
+	function feest(x) {
+		if (document.querySelector(".over")) return;
+		var o = el("div", "over feest"), v = el("div", "vak"), r = el("div", "onder"), c = el("canvas"), g = {};
+		o.setAttribute("role", "dialog"); o.setAttribute("aria-modal", "true"); o.setAttribute("aria-label", "Geruild!");
+		v.appendChild(el("h2", "titel", "Geruild!")); v.appendChild(el("p", "", "Van " + P.naam(x.n) + " kreeg je:")); v.appendChild(rooster(x.krijg)); v.appendChild(el("p", "zacht", "Het ligt klaar als je de game opent."));
+		var weg = function () { document.removeEventListener("keydown", toets); o.remove(); document.body.style.overflow = ""; toon(); }; function toets(e) { if (e.key === "Escape") weg(); }
+		x.krijg.forEach(function (q) { if (g[q[0]]) return; g[q[0]] = 1; var s = Z.game(q[0]), a = el("a", "knop vol", "Open " + s.naam); a.href = Z.speelLink(s); r.appendChild(a); });
+		r.appendChild(knop("Verder ruilen", weg)); v.appendChild(r); o.appendChild(v); o.appendChild(c); document.body.appendChild(o); document.body.style.overflow = "hidden"; document.addEventListener("keydown", toets); r.lastChild.focus({ preventScroll: true });
+		klank(); if (!licht) confetti(c); R.gezien(x.id);
+	}
+
+	// ---------------------------------------------------------------- de ruiltafel
+	function begin(p) { met = p; geef = []; krijg = []; fout = zin = ""; vraagVanaf = Date.now(); merk.tafel = ""; R.kijk(p); toon(); $("tafel").scrollIntoView({ behavior: "smooth", block: "start" }); }
+	function tafel() {
+		var m = met && R.maten().filter(function (x) { return x.p === met; })[0];
+		if (met && !m) met = "";
+		if (!met) { vak("tafel", null); return; }
+		var b = R.beeld(met), mij = R.bezit(), heb = Object.keys(mij.heb), zij = b && !b.uit ? Object.keys(b.heb) : [];
+		geef = geef.filter(function (k) { return mij.heb[k] && !mij.vast[k] && !(b && b.heb[k]); }); krijg = krijg.filter(function (k) { return b && b.heb[k] && !b.bezet[k] && !mij.heb[k]; });
+		var lang = Date.now() - vraagVanaf > 9000;
+		vak("tafel", [met, m.naam, m.online, !!b, b && b.uit, b && b.heb, b && b.bezet, mij, geef, krijg, fout, zin, b ? 0 : lang, R.stil(met), bezig], function (e) {
+			var v = el("div", "vak tafel"), k = el("div", "kopje"), r = el("div", "rij"); e.appendChild(v); v.appendChild(k);
+			k.appendChild(wie(m.n, (m.online ? "Nu online" : "Niet online") + " · " + m.waar.join(", "), m.ken));
+			r.appendChild(knop("Andere speler", function () { met = ""; toon(); }, "klein")); k.appendChild(r);
+			if (zin) { v.appendChild(el("div", "weeg", zin)); var q = el("div", "onder"); q.appendChild(knop("Nog iets ruilen", function () { begin(met); })); v.appendChild(q); return; }
+			if (!b) { v.appendChild(el("p", "", lang ? m.naam + " is nu niet op Zaptor Games. Om te ruilen moeten jullie er allebei zijn. We blijven proberen..." : "Even kijken wat " + m.naam + " heeft...")); return; }
+			if (b.uit) { v.appendChild(el("p", "", m.naam + " wil nu niet ruilen. Dat mag! Probeer het een andere keer.")); return; }
+			var kn = el("div", "kanten"), lg = function (l, kant, t) {
+				var d = el("div", "kant" + (kant === "in" ? " in" : "")); d.appendChild(el("h3", "titel", t));
+				if (!l.length) d.appendChild(el("div", "leegvak", kant === "in" ? "Kies hieronder wat je wil van " + m.naam : "Kies hieronder wat jij wil geven"));
+				else { var ro = el("div", "rooster"); l.forEach(function (x) { ro.appendChild(kaart(R.ding.apply(null, x.split(":")), { aan: 1, kant: "t" + kant, klik: function () { wissel(kant, x); }, zeg: "Tik om weg te nemen" })); }); d.appendChild(ro); } return d;
+			};
+			kn.appendChild(lg(geef, "", "Jij geeft")); kn.appendChild(el("div", "wisselteken", "⇄")); kn.appendChild(lg(krijg, "in", "Jij krijgt")); v.appendChild(kn);
+			var G = geef.map(paar), K = krijg.map(paar);
+			if (G.length && K.length) v.appendChild(oordeel(G, K));
+			if (fout) { var f = el("div", "fout", fout); f.setAttribute("role", "alert"); v.appendChild(f); }
+			var on = el("div", "onder"), stel = knop(bezig ? "Even geduld..." : "Stel deze ruil voor", function () { zeker(G, K, m.naam, function () { bezig = true; fout = ""; toon(); R.stelVoor(met, G, K).catch(function () { return "Je browser laat ons niets bewaren (privévenster?)."; }).then(function (w) { bezig = false; fout = w; if (!w) { zin = "Verstuurd! Nu is het aan " + m.naam + ". Je ziet het hier meteen als er antwoord is."; geef = []; krijg = []; } toon(); }); }); }, "vol");
+			stel.disabled = bezig || !G.length || !K.length; on.appendChild(stel); v.appendChild(on);
+			var ki = el("div", "kiezen"); v.appendChild(ki);
+			ki.appendChild(keuze("Jouw spullen", heb, geef, "g", function (x) { return b.heb[x] ? "Heeft " + m.naam + " al" : mij.vast[x] ? "Ligt in een andere ruil" : ""; }, "Je hebt nog niets om te ruilen. Speel games en koop iets in de winkel! (Een Limited Edition kan je alleen ruilen als je ze als cadeau van Zaptor Games kreeg.)"));
+			ki.appendChild(keuze("Spullen van " + m.naam, zij, krijg, "k", function (x) { return mij.heb[x] ? "Heb je al" : b.bezet[x] ? "Ligt in een andere ruil" : ""; }, m.naam + " heeft nog niets om te ruilen."));
+		});
+	}
+	function paar(k) { return k.split(":"); }
+	function wissel(kant, k) { var l = kant === "in" ? krijg : geef, i = l.indexOf(k); fout = ""; if (i >= 0) l.splice(i, 1); else if (l.length < R.max) l.push(k); else fout = "Je kan aan elke kant hoogstens " + R.max + " dingen leggen."; toon(); }
+	function keuze(t, l, gekozen, kant, waaromNiet, leeg) {
+		var d = el("div"), z = el("div", "zone"), per = {}; d.appendChild(el("h3", "titel", t)); d.appendChild(z);
+		if (!l.length) { z.appendChild(el("p", "zacht", leeg)); return d; }
+		l.forEach(function (k) { var s = k.split(":")[0]; (per[s] = per[s] || []).push(k); });
+		Z.games.forEach(function (g) { var q = per[g.id]; if (!q) return; z.appendChild(el("div", "soort", g.naam)); var r = el("div", "rooster"); z.appendChild(r);
+			q.map(function (k) { return [k, R.ding.apply(null, k.split(":"))]; }).sort(function (a, b) { return b[1].z - a[1].z || b[1].waarde - a[1].waarde; }).forEach(function (x) { var w = waaromNiet(x[0]); r.appendChild(kaart(x[1], { klik: function () { wissel(kant === "k" ? "in" : "", x[0]); }, aan: gekozen.indexOf(x[0]) >= 0, uit: !!w, zeg: w, kant: kant })); }); });
+		return d;
+	}
+
+	// ---------------------------------------------------------------- voorstellen die lopen
+	function bij() {
+		var l = R.lijst().filter(function (x) { return x.st === "vraag" || x.st === "ja" || x.st === "open"; }).sort(function (a, b) { return (b.st === "vraag") - (a.st === "vraag") || b.t - a.t; });
+		vak("bij", l.length ? [l, hash, bezig, l.map(function (x) { return over(x); })] : null, function (e) {
+			e.appendChild(el("h2", "titel", "Voorstellen"));
+			l.forEach(function (x) {
+				var v = el("div", "vak ruil" + (x.st === "vraag" ? " hier" : "")), r = el("div", "rij"), n = P.naam(x.n); v.id = "r-" + x.id;
+				v.appendChild(wie(x.n, x.st === "vraag" ? "wil met jou ruilen · nog " + over(x) : x.st === "ja" ? "Jij zei ja. Even wachten tot " + n + " online is..." : (x.gez ? "Je voorstel is aangekomen. Wachten op antwoord..." : "Wachten tot " + n + " je voorstel krijgt...") + " · nog " + over(x), x.ken));
+				v.appendChild(kanten(x.geef, x.krijg));
+				if (x.st === "vraag") {
+					v.appendChild(oordeel(x.geef, x.krijg));
+					var ja = knop("Ruilen", function () { zeker(x.geef, x.krijg, n, function () { antw(x, true, v); }); }, "vol"); ja.dataset.id = "ja" + x.id; r.appendChild(ja);
+					r.appendChild(knop("Nee, bedankt", function () { antw(x, false, v); }));
+					r.appendChild(knop("Geen vragen meer van " + n, function () { R.stil(x.p, true).then(toon); }, "klein"));
+					if (B && B.kan && x.p) r.appendChild(knop("Meld", function () { var m = R.maten().filter(function (q) { return q.p === x.p; })[0]; B.meld({ pub: x.p, ken: m ? m.ken : x.ken, naam: n }); }, "klein"));
+				} else if (x.st === "open") r.appendChild(knop("Trek voorstel in", function () { R.trekIn(x.id).then(toon); }));
+				else r.appendChild(el("span", "zacht", "De wissel gebeurt vanzelf. Tot dan houd je alles."));
+				v.appendChild(r); e.appendChild(v);
+			});
+			if (hash && document.getElementById("r-" + hash)) { var h = hash; hash = ""; setTimeout(function () { var q = document.getElementById("r-" + h); if (q) q.scrollIntoView({ block: "center" }); }, 60); }
+		});
+	}
+	function antw(x, ja, v) { R.antwoord(x.id, ja).catch(function () { return "Je browser laat ons niets bewaren (privévenster?)."; }).then(function (w) { if (w) { var f = el("div", "fout", w); f.setAttribute("role", "alert"); v.appendChild(f); setTimeout(function () { merk.bij = ""; toon(); }, 5000); } else toon(); }); }
+	function over(x) { var m = Math.max(1, Math.ceil((x.tot - Date.now()) / 60000)); return m > 90 ? Math.round(m / 60) + " uur" : m + " min"; }
+
+	// ---------------------------------------------------------------- met wie?
+	function metWie() {
+		var l = met ? null : R.maten();
+		vak("met", l ? [l, R.aan(), l.map(function (m) { return R.stil(m.p); })] : null, function (e) {
+			e.appendChild(el("h2", "titel", "Met wie wil je ruilen?"));
+			if (!l.length) {
+				var v = el("div", "vak"), r = el("div", "onder"), a = el("a", "knop vol", "Vrienden toevoegen"), b = el("a", "knop", "Groepen en klassen"); a.href = "profiel.html#mijn-vrienden"; b.href = "groepen.html";
+				v.appendChild(el("p", "", "Je hebt nog niemand om mee te ruilen. Voeg eerst een vriend toe, of maak samen een groep of klas.")); r.appendChild(a); r.appendChild(b); v.appendChild(r); e.appendChild(v); return;
+			}
+			var w = el("div", "maten"); e.appendChild(w);
+			l.forEach(function (m) { var b = el("button", "maat" + (m.online ? " aan" : "")); b.appendChild(wie(m.n, m.online ? "Nu online" : "Niet online", m.ken)); b.querySelector(".wie div:last-child").appendChild(el("small", "", m.waar.join(", "))); b.dataset.id = m.ken; b.addEventListener("click", function () { begin(m.p); }); w.appendChild(b); });
+			var o = el("div", "onder"), st = l.filter(function (m) { return R.stil(m.p); }); e.appendChild(o);
+			o.appendChild(knop(R.aan() ? "Ik wil nu geen ruilvragen" : "Ruilvragen weer aanzetten", function () { R.aan(!R.aan()).then(toon); }, "klein"));
+			st.forEach(function (m) { o.appendChild(knop("Weer vragen krijgen van " + m.naam, function () { R.stil(m.p, false).then(toon); }, "klein")); });
+			if (!R.aan()) e.appendChild(el("p", "zacht", "Niemand kan jou nu een ruil voorstellen of zien wat je hebt."));
+		});
+	}
+
+	// ---------------------------------------------------------------- mijn verzameling
+	function mijn() {
+		var b = R.bezit(), al = R.alles(), n = al.filter(function (x) { return b.heb[x.s + ":" + x.f]; }).length;
+		vak("mijn", [b, filter], function (e) {
+			e.appendChild(el("h2", "titel", "Jouw verzameling: " + n + " van " + al.length));
+			var m = el("div", "meter"), i = el("i"); i.style.width = n / al.length * 100 + "%"; m.appendChild(i); e.appendChild(m);
+			var on = Z.games.filter(function (g) { return al.some(function (x) { return x.s === g.id; }) && !b.kent[g.id]; });
+			if (on.length) { var t = el("div", "vak tip"), r = el("div", "onder"); t.appendChild(el("p", "", "Heb je al iets in " + (on.length === 1 ? "deze game" : "een van deze games") + "? Open ze één keer op dit toestel, dan komt het hier vanzelf bij.")); on.forEach(function (g) { var a = el("a", "knop klein", g.naam); a.href = Z.speelLink(g); r.appendChild(a); }); t.appendChild(r); e.appendChild(t); }
+			var f = el("div", "filters"), kies = function (id, nm) { var k = el("button", "", nm); k.setAttribute("aria-pressed", filter === id ? "true" : "false"); k.dataset.id = "f" + id; k.addEventListener("click", function () { filter = id; toon(); }); f.appendChild(k); };
+			kies("", "Alles wat ik heb"); kies("ltd", "Limited"); Z.games.forEach(function (g) { if (al.some(function (x) { return x.s === g.id; })) kies(g.id, g.naam); }); e.appendChild(f);
+			var l = al.filter(function (x) { return filter === "" ? b.heb[x.s + ":" + x.f] : filter === "ltd" ? x.ltd : x.s === filter; }).sort(function (p, q) { return !!b.heb[q.s + ":" + q.f] - !!b.heb[p.s + ":" + p.f] || q.z - p.z || q.waarde - p.waarde; });
+			if (!l.length) { e.appendChild(el("p", "zacht", "Nog niets. Speel games en koop iets in de winkel, of pak een Limited Edition!")); return; }
+			var ro = el("div", "rooster"); l.forEach(function (x) { var h = b.heb[x.s + ":" + x.f]; ro.appendChild(kaart(x, { dicht: !h, zeg: h && b.vast[x.s + ":" + x.f] ? "Ligt in een ruil" : "" })); }); e.appendChild(ro);
+		});
+	}
+	function vroeger() {
+		var l = R.lijst().filter(function (x) { return REDEN[x.st]; }).sort(function (a, b) { return b.eind - a.eind; }).slice(0, 20);
+		vak("vroeger", l.length ? l : null, function (e) {
+			var d = el("details"); d.appendChild(el("summary", "", "Vorige ruilen (" + l.length + ")")); e.appendChild(d);
+			l.forEach(function (x) { var v = el("div", "vak ruil" + (x.st === "klaar" ? " goed" : "")); v.appendChild(wie(x.n, REDEN[x.st] + " · " + new Date(x.eind).toLocaleDateString("nl-BE"), x.ken)); v.appendChild(el("p", "zacht", x.st === "klaar" ? "Jij gaf " + R.opsom(x.geef) + " en kreeg " + R.opsom(x.krijg) + "." : R.opsom(x.geef) + " voor " + R.opsom(x.krijg) + ". Je hield alles.")); d.appendChild(v); });
+		});
+	}
+
+	// ---------------------------------------------------------------- alles samen
+	function stop(tekst, knopTekst, link) { var s = $("stop"); s.hidden = !tekst; s.innerHTML = ""; if (!tekst) return; s.appendChild(el("p", "", tekst)); if (link) { var r = el("div", "onder"), a = el("a", "knop vol", knopTekst); a.href = link; r.appendChild(a); s.appendChild(r); } }
+	var laatst = null;
+	function toon() {
+		if (!R) return;
+		R.waarom().then(function (w) {
+			if (w !== laatst) { laatst = w; if (w === "Maak eerst je profiel.") stop("Om te ruilen heb je een profiel nodig. Dat is gratis en je gebruikt een verzonnen naam.", "Maak je profiel", "profiel.html"); else stop(w); }
+			if (w) { met = ""; ["tafel", "met"].forEach(function (i) { vak(i, null); }); } else { tafel(); metWie(); }
+			bij(); mijn(); vroeger();
+			if (!w && /^met=/.test(hash)) { var m = R.maten().filter(function (x) { return x.ken === hash.slice(4); })[0]; if (m) { hash = ""; begin(m.p); } }
+			var k = R.lijst().filter(function (x) { return x.st === "klaar" && x.nieuw; })[0]; if (k) feest(k);
+			else { var f = R.lijst().filter(function (x) { return x.nieuw && x.st !== "klaar" && REDEN[x.st]; })[0]; if (f && !document.querySelector(".over")) { zin = ""; R.gezien(f.id); V.net.venster(f.st === "nee" ? "Geen ruil deze keer" : f.st === "op" ? "Geen antwoord" : "De ruil gaat niet door", (f.st === "nee" ? P.naam(f.n) + " wil deze ruil niet doen. " : f.st === "op" ? P.naam(f.n) + " antwoordde niet op tijd. " : "Iemand had iets niet meer. ") + "Je houdt alles.", [["OK", null]], P.avatar(f.n)); } }
+		});
+	}
+	function klaar() { if (R || !window.ZAPTOR_RUIL) return; R = window.ZAPTOR_RUIL; R.op(toon); toon(); }
+	window.addEventListener("zaptor-ruil", klaar); klaar();
+	window.addEventListener("hashchange", function () { hash = location.hash.slice(1); toon(); });
+	setInterval(function () { if (!R || document.hidden) return; tel++; if (met && !document.querySelector(".over") && (R.beeld(met) || tel % 3 === 0 || Date.now() - vraagVanaf < 12000)) R.kijk(met); toon(); }, 4000);
+	// zonder profiel (of in een te oude browser) laadt het ruildeel niet
+	setTimeout(function () { if (R) return; if (!P.lees()) stop("Om te ruilen heb je een profiel nodig. Dat is gratis en je gebruikt een verzonnen naam.", "Maak je profiel", "profiel.html"); else if (!navigator.locks || !V.kan) stop("Ruilen werkt niet in deze browser. Probeer het op een ander toestel of vernieuw je browser."); }, 1500);
+})();
+</script>
+</body>
+</html>

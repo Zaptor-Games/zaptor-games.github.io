@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' data: blob:; connect-src 'self' https://zaptor-games.github.io data: blob: wss://0.peerjs.com wss://broker.hivemq.com:8884 wss://test.mosquitto.org:8081 wss://relay.primal.net wss://nostr.data.haus wss://relay.ditto.pub; worker-src 'self' blob:; frame-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<script>if(top!==self){var z=0;try{z=top.location.host===location.host}catch(e){}if(!z)document.documentElement.style.display='none'}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Code invullen · Zaptor Games</title>
+<meta name="description" content="Heb je een Zaptor-code? Vul ze in en krijg munten, een speler, een schip of een held.">
+<!-- seo (gemaakt door tools/website_seo.ps1, niet met de hand aanpassen) -->
+<link rel="canonical" href="https://zaptorgames.netlify.app/code.html">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Zaptor Games">
+<meta property="og:locale" content="nl_BE">
+<meta property="og:url" content="https://zaptorgames.netlify.app/code.html">
+<meta property="og:title" content="Code invullen · Zaptor Games">
+<meta property="og:description" content="Heb je een Zaptor-code? Vul ze in en krijg munten, een speler, een schip of een held.">
+<meta property="og:image" content="https://zaptorgames.netlify.app/beelden/zaptor_delen.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="/app.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Zaptor">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<script src="app.js"></script>
+<!-- /seo -->
+<meta name="theme-color" content="#0b0d12">
+<link rel="icon" type="image/png" href="beelden/zaptor_logo.png">
+<link rel="stylesheet" href="zaptor.css">
+<style>
+/* Code invullen en aanvragen, in de stijl "Strak" (basis in zaptor.css). */
+.z-logo i { margin-left: -2px; }
+.smal { --z-breed: 760px; }
+.p-kop { margin: 40px 0 24px; }
+.p-kop h1 { font-size: 40px; font-weight: 800; line-height: 1.1; letter-spacing: -0.5px; margin-top: 8px; }
+.p-kop p { color: var(--z-zacht); font-size: 16px; margin-top: 10px; }
+.vlak { display: grid; gap: 16px; padding: 24px; margin-bottom: 18px; }
+.vlak h2 { font-size: 18px; font-weight: 700; }
+.vlak h2 label { cursor: pointer; }
+.zacht { color: var(--z-zacht); font-size: 14px; }
+.zacht a, .uit a { color: var(--z-accent2); }
+label.vraag { display: block; font-size: 12px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--z-stil); margin-bottom: 8px; }
+input[type=text] { width: 100%; height: 60px; font-size: 26px; font-weight: 700; letter-spacing: 3px; text-align: center; text-transform: uppercase; font-variant-numeric: tabular-nums; color: var(--z-tekst); background: var(--z-bg); border: 1px solid var(--z-rand2); border-radius: var(--z-hoek-klein); padding: 0 10px; outline: none; transition: border-color 0.15s; }
+input[type=text]::placeholder { color: #3d465c; }
+input[type=text]:focus { border-color: var(--z-accent); }
+select { width: 100%; height: 44px; font: inherit; font-size: 15px; color: var(--z-tekst); background: var(--z-bg); border: 1px solid var(--z-rand2); border-radius: var(--z-hoek-klein); padding: 0 12px; outline: none; }
+select:focus { border-color: var(--z-accent); }
+select option { background: var(--z-vlak); }
+#doe { justify-self: start; }
+button:disabled { opacity: 0.5; cursor: default; }
+.uit { border-radius: var(--z-hoek-klein); padding: 14px 16px; background: rgba(255, 90, 90, 0.08); border: 1px solid rgba(255, 90, 90, 0.3); color: #ffc9c9; font-size: 15px; overflow-wrap: anywhere; }
+.uit.goed { background: var(--z-accent-zacht); border-color: rgba(61, 139, 255, 0.4); color: var(--z-tekst); }
+.uit[hidden] { display: none; }
+.twee { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+@media (max-width: 560px) { .twee { grid-template-columns: 1fr; } }
+#formvraag .z-knop { margin-top: 16px; }
+#formvraag[hidden] { display: none; }
+#vragen:empty { display: none; }
+#vragen { display: grid; }
+.vraagrij { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; justify-content: space-between; border-top: 1px solid var(--z-vlak2); padding: 12px 0 0; margin-top: 12px; }
+.vraagrij:first-child { margin-top: 0; }
+.vraagrij b { font-weight: 600; overflow-wrap: anywhere; }
+.vraagrij .zacht { font-variant-numeric: tabular-nums; }
+.vraagrij .klein { min-height: 36px; padding: 0 14px; font-size: 14px; }
+.voet-in { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; }
+.voet-links { display: flex; flex-wrap: wrap; gap: 6px 18px; }
+@media (max-width: 700px) {
+	.p-kop { margin: 28px 0 18px; }
+	.p-kop h1 { font-size: 32px; }
+	.vlak { padding: 18px 16px; }
+	input[type=text] { font-size: clamp(17px, 5.4vw, 24px); letter-spacing: 1.5px; height: 56px; }
+	#doe { justify-self: stretch; }
+}
+/* (zaptor.css: .z-pagina button { font: inherit } wint van .z-knop; voor knoppen die een <button> zijn) */
+.z-pagina button.z-knop { font-size: 15px; font-weight: 700; }
+.z-pagina button.z-knop.tweede { font-weight: 600; }
+.z-pagina button.z-knop.klein { font-size: 14px; }
+/* de vraag van de teller (teller.js zet hem bovenaan; zelfde als op index.html) */
+#zaptor-tel-vraag { margin: 16px 0 0 !important; max-width: none !important; background: var(--z-vlak) !important; border: 1px solid var(--z-rand) !important; border-radius: var(--z-hoek) !important; font-family: var(--z-letter) !important; color: var(--z-zacht) !important; }
+#zaptor-tel-vraag a { color: var(--z-accent2) !important; }
+#zaptor-tel-vraag button { border-radius: var(--z-hoek-klein) !important; font-family: var(--z-letter) !important; font-weight: 700 !important; min-height: 38px; }
+#zaptor-tel-vraag button:first-child { background: var(--z-accent) !important; color: #fff !important; }
+#zaptor-tel-vraag button:last-child { background: transparent !important; color: #cfd5e2 !important; box-shadow: inset 0 0 0 1px var(--z-rand2); }
+</style></head>
+<body class="z-pagina">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+	<symbol id="i-zoek" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></symbol>
+	<symbol id="i-code" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M10.9 12.1L20 3"/><path d="M16 7l3 3"/><path d="M18 5l2 2"/></symbol>
+	<symbol id="i-cadeau" viewBox="0 0 24 24"><rect x="3.5" y="8" width="17" height="4" rx="1"/><path d="M5 12v8.5h14V12"/><path d="M12 8v12.5"/><path d="M12 8c-1.5-3.5-5.5-4-5.5-1.5S9.5 8 12 8z"/><path d="M12 8c1.5-3.5 5.5-4 5.5-1.5S14.5 8 12 8z"/></symbol>
+</svg>
+
+<header class="balk z-balk">
+	<div class="breed z-breed">
+		<a class="z-logo" href="index.html" aria-label="Zaptor Games, naar het begin">ZAPTOR<i>.</i></a>
+		<nav class="z-nav" aria-label="Menu">
+			<a href="index.html#alle">Games</a>
+			<a href="toernooi.html">Toernooien</a>
+			<a href="profiel.html#mijn-vrienden">Vrienden</a>
+			<a href="ruilen.html">Ruilen</a>
+			<a href="code.html" class="nu" aria-current="page">Code</a>
+		</nav>
+		<form class="z-zoek" action="index.html" method="get" role="search">
+			<svg class="z-ic" aria-hidden="true"><use href="#i-zoek"/></svg>
+			<input name="zoek" type="search" placeholder="Zoek een game" autocomplete="off" aria-label="Zoek een game">
+		</form>
+	</div>
+</header>
+
+<main class="breed z-breed smal">
+	<div class="p-kop">
+		<span class="z-tag"><svg class="z-ic" aria-hidden="true"><use href="#i-code"/></svg>Altijd gratis</span>
+		<h1>Heb je een code?</h1>
+		<p>Vul je code in en krijg een cadeau in een game. Codes zijn altijd gratis. Betaal nooit iemand voor een code!</p>
+	</div>
+
+	<form id="vak" class="vlak z-blok" autocomplete="off">
+		<h2><label for="code">Vul je code in</label></h2>
+		<input type="text" id="code" maxlength="24" placeholder="ZAP-ABCD-EFGH-JKLM" autocapitalize="characters" spellcheck="false">
+		<button type="submit" id="doe" class="z-knop"><svg class="z-ic" aria-hidden="true"><use href="#i-cadeau"/></svg>Haal mijn cadeau</button>
+		<div class="uit" id="uit" role="status" hidden></div>
+	</form>
+
+	<section class="vlak z-blok" id="aanvraag">
+		<h2>Een code aanvragen</h2>
+		<p class="zacht" id="uitlegvraag">Wil je iets speciaals? Vraag het aan de maker van Zaptor Games. Die zegt ja of nee. Je kan één aanvraag per dag versturen.</p>
+		<div id="formvraag">
+			<div class="twee">
+				<div><label class="vraag" for="spel">Welke game?</label><select id="spel"></select></div>
+				<div><label class="vraag" for="wat">Wat wil je graag?</label><select id="wat"></select></div>
+			</div>
+			<button class="z-knop tweede" type="button" id="vraag">Vraag het aan</button>
+		</div>
+		<div class="uit" id="uit2" role="status" hidden></div>
+		<div id="vragen"></div>
+	</section>
+</main>
+
+<footer class="z-voet">
+	<div class="breed z-breed voet-in">
+		<span>© <span id="jaar"></span> Zaptor Games</span>
+		<nav class="voet-links" aria-label="Meer"><a href="index.html">Alle games</a><a href="limited.html">Limited Editions</a><a href="toernooi.html">Toernooien</a><a href="feedback.html">Fout of idee?</a><a href="licenties.html#privacy">Privacy</a></nav>
+	</div>
+</footer>
+
+<script src="instellingen.js"></script><script src="games.js"></script><script src="namen.js"></script><script src="profiel.js"></script><script src="cadeaus.js"></script><script src="beheer_sleutel.js"></script><script src="beheer.js"></script><script src="vrienden.js"></script>
+<script>
+(function () {
+	var B = window.ZAPTOR_BEHEER, V = window.ZAPTOR_VRIENDEN, G = window.ZAPTOR_CADEAUS, Z = window.ZAPTOR;
+	function $(i) { return document.getElementById(i); }
+	function zeg(id, tekst, goed, spel) {
+		var e = $(id); e.hidden = !tekst; e.className = "uit" + (goed ? " goed" : ""); e.textContent = tekst;
+		if (spel && Z.game(spel)) { var a = document.createElement("a"); a.href = Z.speelLink(Z.game(spel)); a.textContent = " Speel nu " + Z.game(spel).naam; e.appendChild(document.createElement("br")); e.appendChild(a); }
+	}
+	$("jaar").textContent = new Date().getFullYear();
+	$("vak").addEventListener("submit", function (e) {
+		e.preventDefault();
+		if ($("doe").disabled) return;
+		$("doe").disabled = true; zeg("uit", "Even nakijken...", true);
+		B.gebruik($("code").value).catch(function () { return { fout: "Er ging iets mis. Probeer het nog eens." }; }).then(function (r) {
+			$("doe").disabled = false;
+			if (r.fout) { zeg("uit", r.fout); return; }
+			if (r.speel) { $("code").value = ""; zeg("uit", "Gelukt! " + r.tekst + " staat open voor jou.", true); var ll = document.createElement("a"); ll.href = "limited.html"; ll.textContent = " Speel op de pagina Limited Editions"; $("uit").appendChild(document.createElement("br")); $("uit").appendChild(ll); return; }
+			$("code").value = ""; zeg("uit", "Gelukt! Je krijgt " + r.tekst + ". Open de game op dit toestel, dan ligt het klaar.", true, r.spel); toonVragen();
+		});
+	});
+	Object.keys(G).forEach(function (s) { $("spel").add(new Option(G[s].naam, s)); });
+	function watNu() {
+		var g = G[$("spel").value], w = $("wat"); w.length = 0;
+		[0.1, 0.25, 0.5].forEach(function (d) { var n = Math.round(g.max * d); w.add(new Option(n + " " + g.munt, "m" + n)); });
+		Object.keys(g.fig).forEach(function (f) { w.add(new Option(g.wat.charAt(0).toUpperCase() + g.wat.slice(1) + ": " + g.fig[f], "f" + f)); });
+	}
+	$("spel").addEventListener("change", watNu); watNu();
+	$("vraag").addEventListener("click", function () {
+		var w = $("wat").value, k = $("vraag");
+		k.disabled = true; zeg("uit2", "Even versturen...", true);
+		B.vraagAan($("spel").value, w[0] === "m" ? Number(w.slice(1)) : 0, w[0] === "f" ? w.slice(1) : "").catch(function () { return "Er ging iets mis. Probeer het nog eens."; }).then(function (f) {
+			k.disabled = false; zeg("uit2", f || "Verstuurd! Kom later nog eens kijken. Het antwoord komt hier en op de andere pagina's.", !f); toonVragen();
+		});
+	});
+	function toonVragen() {
+		var l = B.vragen(), el = $("vragen"); el.innerHTML = "";
+		l.forEach(function (v) {
+			var g = G[v.s], r = document.createElement("div"), b = document.createElement("b"), s = document.createElement("span");
+			if (!g) return;
+			r.className = "vraagrij"; b.textContent = B.wat(v.s, v.m, v.f) + " (" + g.naam + ")"; r.appendChild(b);
+			s.className = "zacht"; s.textContent = v.st === 1 && !v.code ? "Ligt klaar in de game" : v.st === 1 ? v.code : v.st === 2 ? "Deze keer niet" : Date.now() - v.t > 15 * 86400000 ? "Geen antwoord gekregen" : "Wacht op antwoord"; r.appendChild(s); el.appendChild(r);
+			if (v.st === 1 && v.code) B.gebruikt(v.code).then(function (op) {
+				if (op) { s.textContent = "Gebruikt"; return; }
+				var k = document.createElement("button"); k.type = "button"; k.className = "klein z-knop"; k.textContent = "Gebruik deze code"; k.addEventListener("click", function () { $("code").value = v.code; $("doe").click(); window.scrollTo(0, 0); }); r.appendChild(k);
+			});
+		});
+	}
+	function kijk() {
+		var ok = B.kan && !!(V && V.ik());
+		$("formvraag").hidden = !ok;
+		if (!ok) { $("uitlegvraag").textContent = "Maak eerst je profiel (een verzonnen naam), dan kan je een code aanvragen. "; var a = document.createElement("a"); a.href = "profiel.html"; a.textContent = "Maak je profiel"; $("uitlegvraag").appendChild(a); }
+		else $("uitlegvraag").textContent = "Wil je iets speciaals? Vraag het aan de maker van Zaptor Games. Die zegt ja of nee. Je kan één aanvraag per dag versturen.";
+		toonVragen();
+	}
+	if (V) V.op(kijk); B.op(toonVragen); kijk();
+})();
+</script>
+</body>
+</html>

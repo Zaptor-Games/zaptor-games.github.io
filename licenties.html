@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' data: blob:; connect-src 'self' https://zaptor-games.github.io data: blob: wss://0.peerjs.com wss://broker.hivemq.com:8884 wss://test.mosquitto.org:8081 wss://relay.primal.net wss://nostr.data.haus wss://relay.ditto.pub; worker-src 'self' blob:; frame-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<script>if(top!==self){var z=0;try{z=top.location.host===location.host}catch(e){}if(!z)document.documentElement.style.display='none'}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Licenties en privacy · Zaptor Games</title>
+<meta name="description" content="Licenties van de onderdelen die Zaptor Games gebruikt (Godot Engine, lettertypes) en hoe we met je gegevens omgaan.">
+<!-- seo (gemaakt door tools/website_seo.ps1, niet met de hand aanpassen) -->
+<link rel="canonical" href="https://zaptorgames.netlify.app/licenties.html">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Zaptor Games">
+<meta property="og:locale" content="nl_BE">
+<meta property="og:url" content="https://zaptorgames.netlify.app/licenties.html">
+<meta property="og:title" content="Licenties en privacy · Zaptor Games">
+<meta property="og:description" content="Licenties van de onderdelen die Zaptor Games gebruikt (Godot Engine, lettertypes) en hoe we met je gegevens omgaan.">
+<meta property="og:image" content="https://zaptorgames.netlify.app/beelden/zaptor_delen.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="/app.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Zaptor">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<script src="app.js"></script>
+<!-- /seo -->
+<meta name="theme-color" content="#0b0d12">
+<link rel="icon" type="image/png" href="beelden/zaptor_logo.png">
+<link rel="stylesheet" href="zaptor.css">
+<style>
+/* Licenties en privacy in de stijl "Strak" (basis in zaptor.css). Alleen de opmaak: de tekst blijft gelijk met wat er echt verstuurd wordt. */
+.z-logo i { margin-left: -2px; }
+.smal { --z-breed: 860px; }
+main.smal { line-height: 1.65; }
+main.smal a { color: var(--z-accent2); }
+main.smal h1 { font-size: 40px; font-weight: 800; line-height: 1.1; letter-spacing: -0.5px; margin: 40px 0 10px; }
+main.smal h1 span { color: var(--z-stil); }
+main.smal .inleiding { color: var(--z-zacht); font-size: 16px; margin-bottom: 18px; max-width: 720px; }
+.inhoud { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
+.inhoud a { color: var(--z-zacht) !important; text-decoration: none; }
+main.smal section { background: var(--z-vlak); border: 1px solid var(--z-vlak2); border-radius: var(--z-hoek); padding: 24px; margin-bottom: 14px; scroll-margin-top: calc(var(--z-balk-h) + 16px); }
+main.smal section#privacy { border-left: 3px solid var(--z-accent); border-radius: 0 var(--z-hoek) var(--z-hoek) 0; }
+main.smal h2 { font-size: 20px; font-weight: 700; color: var(--z-tekst); margin-bottom: 10px; }
+main.smal p, main.smal li { color: var(--z-zacht); font-size: 15px; }
+main.smal p b, main.smal li b { color: var(--z-tekst); font-weight: 600; }
+main.smal p + p { margin-top: 12px; }
+main.smal ul { margin: 8px 0 0 20px; }
+main.smal li + li { margin-top: 4px; }
+#meetellen { scroll-margin-top: calc(var(--z-balk-h) + 16px); }
+pre { margin-top: 12px; padding: 16px; background: var(--z-bg); border: 1px solid var(--z-vlak2); border-radius: var(--z-hoek-klein); color: var(--z-zacht); font-size: 13px; line-height: 1.5; white-space: pre-wrap; word-break: break-word; font-family: ui-monospace, Consolas, monospace; }
+.knoppen { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+.knoppen a { display: inline-flex; align-items: center; min-height: 36px; padding: 0 14px; border-radius: var(--z-hoek-klein); border: 1px solid var(--z-rand2); color: #cfd5e2 !important; font-size: 14px; font-weight: 600; text-decoration: none; transition: background 0.15s, border-color 0.15s; }
+.knoppen a:hover { background: rgba(255, 255, 255, 0.05); border-color: #3d4760; color: #fff !important; }
+@media (max-width: 700px) {
+	main.smal h1 { font-size: 32px; margin-top: 28px; }
+	main.smal section { padding: 18px 16px; }
+}
+/* de vraag van de teller (teller.js zet hem bovenaan; zelfde als op index.html) */
+#zaptor-tel-vraag { margin: 16px 0 0 !important; max-width: none !important; background: var(--z-vlak) !important; border: 1px solid var(--z-rand) !important; border-radius: var(--z-hoek) !important; font-family: var(--z-letter) !important; color: var(--z-zacht) !important; }
+#zaptor-tel-vraag a { color: var(--z-accent2) !important; }
+#zaptor-tel-vraag button { border-radius: var(--z-hoek-klein) !important; font-family: var(--z-letter) !important; font-weight: 700 !important; min-height: 38px; }
+#zaptor-tel-vraag button:first-child { background: var(--z-accent) !important; color: #fff !important; }
+#zaptor-tel-vraag button:last-child { background: transparent !important; color: #cfd5e2 !important; box-shadow: inset 0 0 0 1px var(--z-rand2); }
+</style>
+</head>
+<body class="z-pagina">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+	<symbol id="i-zoek" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></symbol>
+</svg>
+
+<header class="balk z-balk">
+	<div class="breed z-breed">
+		<a class="z-logo" href="index.html" aria-label="Zaptor Games, naar het begin">ZAPTOR<i>.</i></a>
+		<nav class="z-nav" aria-label="Menu">
+			<a href="index.html#alle">Games</a>
+			<a href="toernooi.html">Toernooien</a>
+			<a href="profiel.html#mijn-vrienden">Vrienden</a>
+			<a href="ruilen.html">Ruilen</a>
+			<a href="code.html">Code</a>
+		</nav>
+		<form class="z-zoek" action="index.html" method="get" role="search">
+			<svg class="z-ic" aria-hidden="true"><use href="#i-zoek"/></svg>
+			<input name="zoek" type="search" placeholder="Zoek een game" autocomplete="off" aria-label="Zoek een game">
+		</form>
+	</div>
+</header>
+
+<main class="breed z-breed smal">
+	<h1>Licenties <span>&amp; privacy</span></h1>
+	<p class="inleiding">Alle games van Zaptor Games zijn gemaakt met gratis software van anderen. Hier staat wat we gebruiken, van wie het is en onder welke licentie. Daaronder lees je hoe we met je gegevens omgaan (kort gezegd: we verzamelen niets).</p>
+	<nav class="inhoud" aria-label="Op deze pagina"><a class="z-chip" href="#godot">Godot</a><a class="z-chip" href="#lettertypes">Lettertypes</a><a class="z-chip" href="#privacy">Privacy</a></nav>
+
+	<section id="godot">
+		<h2>Godot Engine</h2>
+		<p>Alle games zijn gemaakt met <a href="https://godotengine.org" target="_blank" rel="noopener">Godot Engine</a> 4.7.2, onder de MIT-licentie:</p>
+		<pre>Copyright (c) 2014-present Godot Engine contributors (see AUTHORS.md).
+Copyright (c) 2007-2014 Juan Linietsky, Ariel Manzur.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.</pre>
+		<p>Godot gebruikt zelf ook onderdelen van anderen (bijvoorbeeld voor lettertypes, afbeeldingen en geluid). De volledige lijst met hun licenties komt rechtstreeks uit Godot:</p>
+		<div class="knoppen">
+			<a href="licenties/godot-licentie.txt">Godot-licentie (tekst)</a>
+			<a href="licenties/derde-partijen.txt">Onderdelen van derden in Godot</a>
+		</div>
+		<p style="margin-top:14px">Het Godot-logo in het begin van Zombiewoud is © 2017 Andrea Calabró, onder de licentie <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Zaptor Games is niet verbonden aan en niet goedgekeurd door de Godot Foundation.</p>
+	</section>
+
+	<section id="lettertypes">
+		<h2>Lettertypes</h2>
+		<ul>
+			<li><b>Lilita One</b> · © 2011 Juan Montoreano · SIL Open Font License 1.1 · <a href="fonts/OFL-LilitaOne.txt">licentie</a></li>
+			<li><b>Nunito</b> · © 2014 The Nunito Project Authors · SIL Open Font License 1.1 · <a href="fonts/OFL-Nunito.txt">licentie</a></li>
+			<li><b>Barlow Condensed</b> · © 2017 The Barlow Project Authors · SIL Open Font License 1.1 · <a href="fonts/OFL-BarlowCondensed.txt">licentie</a></li>
+			<li><b>Inter</b> · © 2020 The Inter Project Authors · SIL Open Font License 1.1 · <a href="fonts/OFL-Inter.txt">licentie</a></li>
+		</ul>
+	</section>
+
+	<section id="modellen">
+		<h2>3D-modellen</h2>
+		<p>In Zap Racing zijn de loofbomen, rotsen en bessenstruiken gebaseerd op gratis modellen van <a href="https://quaternius.com" target="_blank" rel="noopener">Quaternius</a> (via <a href="https://poly.pizza" target="_blank" rel="noopener">poly.pizza</a>), vrijgegeven als publiek domein (<a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0 1.0</a>). Zaptor Games heeft ze omgezet en opnieuw ingekleurd. De volledige lijst: <a href="licenties/modellen.txt">licenties/modellen.txt</a>.</p>
+	</section>
+
+	<section id="polyhaven">
+		<h2>Poly Haven</h2>
+		<p>In Stormkust komen een aantal bomen, struiken, rotsen, kratten, tonnen, een picknicktafel, een vuurplaats, een reddingsboei, graspollen, de grondtexturen, het verfpistool (Service Pistol), het scherpschuttersgeweer (Bolt Action Rifle), het fort (Modular Fort), twee zeilschepen (Dutch Ship), kanonnen, kliffen en kustrotsen van <a href="https://polyhaven.com" target="_blank" rel="noopener">Poly Haven</a>. Die zijn gratis en vrij te gebruiken onder <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0</a>. Bedankt aan de makers van Poly Haven!</p>
+	</section>
+
+	<section id="quaternius">
+		<h2>Quaternius</h2>
+		<p>Een deel van de bewegingen in Stormkust (sprinten, glijden, neerkomen na een sprong, weggeduwd worden, opstaan en een manier van neervallen) komt uit de Universal Animation Library 1 en 2 van <a href="https://quaternius.com" target="_blank" rel="noopener">Quaternius</a>. Die zijn gratis en vrij te gebruiken onder <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0</a>. Bedankt, Quaternius!</p>
+	</section>
+
+	<section>
+		<h2>Eigen werk</h2>
+		<p>Alle tekeningen, 3D-figuren (behalve de modellen en bewegingen hierboven), geluiden, muziek, de mascotte Ziggy en de namen van spelers en ploegen zijn gemaakt door Zaptor Games. De geluiden worden in het spel zelf berekend. Alle spelers en ploegen zijn verzonnen: ze hebben niets te maken met echte clubs of voetballers.</p>
+	</section>
+
+	<section id="privacy">
+		<h2>Privacy</h2>
+		<p><b>We vragen nooit je echte naam, adres, e-mail of telefoonnummer.</b> Je hoeft geen account te maken (ook niet om online te spelen), en we gebruiken geen volgcookies, geen reclame en geen statistiekendiensten van andere bedrijven. Alleen als jij er <b>ja</b> op zegt, tellen we zelf, anoniem, hoe vaak de games gespeeld worden (zie <a href="#meetellen">Anoniem meetellen</a>).</p>
+		<p><b>Fout of idee melden:</b> als je zelf het formulier <a href="feedback.html">Fout of idee?</a> invult, sturen we je bericht (met de game en je soort toestel) <b>versleuteld en zonder je naam</b> naar de maker van Zaptor Games. Dat gaat via relay.primal.net, relay.ditto.pub en nostr.data.haus. Die kunnen het niet lezen, maar zien wel technische gegevens zoals je IP-adres. Alleen de maker kan het lezen, op één computer. Zet zelf geen persoonlijke gegevens in je bericht. Berichten dienen enkel om de games te verbeteren. Na 14 dagen vragen we de servers ze te wissen, en na hoogstens 90 dagen zijn ze ook bij ons weg.</p>
+		<p id="meetellen"><b>Anoniem meetellen (alleen als je ja zegt):</b> op de site krijg je één keer de vraag "Mag Zaptor anoniem meetellen hoe vaak je speelt?". <b>Zolang je geen ja zegt, telt en verstuurt je browser hiervoor niets.</b> Zeg je ja, dan telt je browser per game hoe vaak je hem start, of hij helemaal laadt, hoelang je speelt (alleen als het tabblad openstaat), hoelang elk potje duurt en bij welk scherm van de game je stopt (bijvoorbeeld "menu" of "laden"). Er gaat <b>geen naam, geen profiel, geen vriendcode en geen vaste code van je toestel</b> mee. Er gaan alleen getallen mee en een toevalsgetal dat <b>elke dag nieuw</b> is, zodat niemand kan zien dat het twee dagen hetzelfde toestel was. Hoogstens een paar keer per dag stuurt je browser dat <b>versleuteld</b> naar de maker van Zaptor Games, nooit tijdens het spelen. Dat gaat via relay.primal.net, relay.ditto.pub en nostr.data.haus. Die kunnen het niet lezen, maar zien wel technische gegevens zoals je IP-adres. Na 9 dagen vragen we de servers om het te wissen. Bij de maker worden de cijfers na 8 dagen samengeteld per game en per dag (dan is ook het toevalsgetal weg), en na ongeveer een jaar gewist. <b>Van gedacht veranderd?</b> Zet <b>Anoniem meetellen</b> aan of uit bij Instellingen (het tandwiel bovenaan). Bij uit telt je browser niets meer en wist hij wat nog klaarlag. Staat "Global Privacy Control" aan in je browser, dan tellen we nooit en vragen we het ook niet.</p>
+		<p><b>Spelersprofiel:</b> maak je een <a href="profiel.html">profiel</a>, dan staan je verzonnen naam, je Ziggy, je vriendcode met geheime sleutel, je vriendenlijst, je groepen en klassen en hoe vaak je speelt <b>in je eigen browser</b>. Je vriendenlijst, je geheime sleutel en wat er in je groepen gebeurt, krijgen wij nooit te zien. Wat de maker wel ziet staat hieronder bij Spelerslijst. Op de profielpagina kan je alles wissen.</p>
+		<p><b>Vrienden:</b> voeg je iemand toe met een vriendcode en doet die dat ook met jouw code, dan zien jullie van elkaar de naam, Ziggy, badges, hoe vaak jullie speelden, of jullie online zijn en welke game open staat. Dat gaat <b>versleuteld</b> via de openbare doorgeefservers relay.primal.net, relay.ditto.pub en nostr.data.haus. Die kunnen het niet lezen, maar zien wel technische gegevens zoals je IP-adres en dat er berichten zijn. De berichten zijn vluchtig: we vragen om ze niet te bewaren. Ook als jullie samen spelen, krijgt je vriend je IP-adres niet. Er is geen chat. Verwijder je een vriend, dan krijgt die niets nieuws meer te zien; heb je geen profiel en speel je niet online, dan wordt er niets over jou verstuurd.</p>
+<p><b>Zoeken op Zaptor-naam:</b> er bestaat geen lijst van spelers. Wie je <b>volledige</b> naam met kenmerk kent (bv. ZiggyKing #AB12C), kan je een verzoek sturen, en jij moet altijd eerst ja zeggen. Dit staat <b>standaard uit</b>. Zet je het zelf aan op je profielpagina, dan is je browser verbonden met de drie doorgeefservers hierboven, en die zien dan je IP-adres. Je kan het altijd weer uitzetten. Dezelfde verbinding is er ook als je vrienden, een groep of een klas hebt of zelf iemand zoekt.</p>
+<p><b>Groepen en klassen:</b> de leden van je groep of klas zien je naam met kenmerk, je Ziggy, of je online bent en hoe vaak je speelt. In een groep zien ze ook welke game je nu speelt. De leider van een klas laat iedereen zelf binnen en kan spelers verwijderen. Alles is versleuteld met een sleutel die alleen de leden hebben, en staat alleen in hun browsers. Er is geen chat, alleen vaste stickers. Niemand van je groep of klas krijgt je IP-adres. Gebruik geen echte namen en schrijf de naam van je school er niet bij.</p>
+		<p>Je instellingen (grafiek, geluid) en je voortgang in de games (munten, spelers, records) worden alleen <b>in je eigen browser</b> bewaard. Dat is nodig om de games te laten werken en je voortgang komt nooit bij ons terecht. Wis je de gegevens van je browser, dan begin je opnieuw.</p>
+		<p><b>Ruilen:</b> je kan skins en spelers ruilen met je vrienden en met spelers uit je groep of klas, en met niemand anders. Wie van hen de ruilpagina met jou opent terwijl jij op de site bent, ziet <b>welke skins en spelers je hebt</b> (geen munten en geen scores). Een voorstel bevat je verzonnen naam, je Ziggy en wat er geruild wordt. Alles is versleuteld: alleen jullie twee kunnen het lezen, ook de maker van Zaptor Games niet. Je voorstellen en vorige ruilen staan enkel in jullie eigen browsers. Ruilen is altijd gratis en er is geen chat bij. Op de ruilpagina kan je het uitzetten, voor iedereen of voor één speler; dan ziet die ook niet meer wat je hebt.</p>
+<p><b>Codes, Limited Editions, aanvragen en melden:</b> een code of limited edition is altijd gratis. Vul je een code in of open je de pagina Limited Editions, dan haalt de site een lijst op bij relay.primal.net, relay.ditto.pub en nostr.data.haus (die zien dan technische gegevens zoals je IP-adres). In die lijst staan geen namen. Vraag je een code aan of meld je een speler of groep, dan sturen we je verzonnen naam met kenmerk, wat je vraagt of meldt, en over wie het gaat. Dat is versleuteld: <b>alleen de maker van Zaptor Games kan het lezen</b>, op één computer. Na 14 dagen vragen we de servers het te wissen, en na 30 dagen is het ook bij ons weg. Is iemand niet vriendelijk, dan kan de maker die speler of groep waarschuwen of blokkeren. Dan werkt online spelen niet meer, maar alleen spelen nog wel. Een blokkering staat op de geheime sleutel van je profiel (niet alleen op je kenmerk) en wordt in je browser onthouden.</p>
+
+	<p><b>Spelerslijst:</b> er spelen veel kinderen. Daarom kijkt de maker van Zaptor Games <b>elke naam</b> na. Pas als die ja zegt, zien anderen je naam; tot dan zien ze alleen Speler met je kenmerk (bv. Speler #AB12C). Verander je je naam, dan wordt ze opnieuw nagekeken. Maak je een profiel, dan sturen we die je <b>verzonnen naam</b> met kenmerk en de kleur van je Ziggy, hoogstens één keer per dag. Speel je online, of heb je een vriend, groep of klas, dan sturen we ook welke game open staat, wanneer je er was, hoe vaak je speelde en je meest gespeelde game. Van een <b>groep of klas</b> krijgt de maker het ondertekende blad van de leider (naam en leden), zodat niemand zich als leider van een andere klas kan voordoen. De klascode zit in dat blad, maar het programma bewaart en toont ze niet. Jullie stickers krijgt de maker nooit. Alles is versleuteld: alleen de maker kan het lezen, op één computer, en die kan er een notitie bij zetten. Het dient om te helpen, cadeaus te geven en pesten te stoppen, nooit voor reclame. Je echte naam en je IP-adres staan er niet in. Horen we 30 dagen niets van je, dan wissen we het. Wis je je profiel, dan verdwijn je ook uit de lijst. <b>Wil je dit niet?</b> Je kan alle games ook zonder profiel spelen, dan sta je er niet in.</p>
+
+	<p><b>Online spelen:</b> je kan spelen met een code (met een vriend) of op SPEEL ZONDER CODE drukken (dan kan je ook gekoppeld worden aan iemand die je niet kent). Er is geen chat en je hoeft geen naam te typen. Vinden we zonder code niemand, of valt de andere speler weg, dan speel je met <b>Robo Ziggy</b>: een robot in het spel zelf, die niets over jou verstuurt of bewaart.<br><b>Nooit rechtstreeks:</b> spelers worden nooit rechtstreeks met elkaar verbonden, ook niet met een code of met een vriend. Alles loopt via een doorgeefserver. <b>Een andere speler kan je IP-adres dus niet zien.</b><br><b>Versleuteld:</b> alles wat jullie spelen naar elkaar sturen, is versleuteld met een sleutel die voor elk potje nieuw is. De doorgeefservers geven het door zonder dat ze de inhoud zien.<br>Om elkaar te vinden en te spelen gebruiken we gratis openbare doorgeefservers (broker.hivemq.com, test.mosquitto.org, relay.primal.net, relay.ditto.pub en nostr.data.haus). Met een code gebruiken we ook de gratis koppelserver van PeerJS (0.peerjs.com). Die servers zien wel technische gegevens (zoals je IP-adres) en spelgegevens (posities, score), maar geen echte namen of persoonlijke berichten. Speel je niet online, dan is er geen verbinding met die servers (behalve als je een profiel hebt: zie Spelerslijst).</p>
+		<p><b>Daag een vriend uit:</b> een uitdagingslink bevat alleen je score, de game en de rit of het level, eventueel je spookauto (waar je auto reed), je #kenmerk, je publieke sleutel en een handtekening (zo kan niemand de score veranderen). Een naam staat er alleen in als je naam uit onze woorden komt, en anderen zien hem alleen als Zaptor hem goedkeurde. Er gaat nooit een bericht of vrije tekst mee. De link maken stuurt niets naar ons: jij kiest zelf met wie je hem deelt. Speelt een nieuwe vriend via jouw link, dan stuurt zijn browser één versleuteld, ondertekend bericht via relay.primal.net, relay.ditto.pub en nostr.data.haus, zodat jullie allebei het gratis cadeau krijgen.</p>
+		<p><b>Toernooien:</b> een toernooi start alleen als de maker van Zaptor Games het aankondigt. Doe je mee, dan zet je browser je score op de doorgeefservers (relay.primal.net, relay.ditto.pub en nostr.data.haus), samen met de publieke sleutel van je profiel en een handtekening (zo kan niemand anders in jouw naam meedoen). Er staat geen naam, geen tekst en geen e-mail in. Bij Zap Rally gaat het spoor van je rit mee (waar je auto reed). Bij online zeges gaan de uitslagen mee die jij en je tegenstander al ondertekenden. Anderen zien je naam pas als de maker van Zaptor Games die goedkeurde. Na het toernooi vervalt het bericht (na 30 dagen). Bij klas of groep tegen klas of groep staat in de lijst van het toernooi alleen een korte afdruk per lid, nooit een sleutel of naam.</p>
+		<p><b>Evenementen (zoals kerst):</b> de maker van Zaptor Games kan een evenement plannen. Dan krijgen de site en de games even een feestlook en is er elke dag een kleine opdracht in één game; de beloning zie je altijd vooraf. Of er een evenement loopt, staat in dezelfde lijst als bij Codes. Loopt er een, dan haalt de site die lijst hoogstens om het halfuur opnieuw op bij relay.primal.net, relay.ditto.pub en nostr.data.haus (die zien dan technische gegevens zoals je IP-adres). Er gaat niets over jou mee. Of je de opdracht van vandaag al deed, staat alleen in de game op je eigen toestel.</p>
+		<p><b>Zaptor Winterweken:</b> tijdens de Winterweken verdien je sneeuwkristallen in de games. Je kristallen, op welke dagen je speelde (welke games), welke dag- en weekopdrachten je haalde en wat je op het Winterpad en in de cadeaurij al ophaalde, staan alleen in je eigen browser (in "zaptor_winter"). Munten en winterlooks die je ophaalt, liggen klaar voor de game zoals bij een code. Daarvan wordt niets verstuurd, niet naar ons en niet naar iemand anders.</p>
+		<p><b>Als app:</b> zet je Zaptor Games op je beginscherm, dan bewaart je browser een kopie van de site en van de games die je speelde, zodat alles sneller start en ook met slechte wifi werkt. Die kopie blijft op je toestel; er gaat niets naar ons.</p>
+		<p>De website draait bij GitHub Pages en Netlify. Zoals bij elke website zien die servers technische gegevens (zoals je IP-adres) om de pagina naar je toe te sturen. Wij gebruiken die niet.</p>
+		<p><b>Zaptor Launcher:</b> het programma voor Windows haalt de games en updates alleen bij GitHub Pages (zaptor-games.github.io), en GitHub ziet dan technische gegevens zoals je IP-adres. Alles wat je in de launcher speelt, staat <b>op die pc</b>, apart van je browser. Heb je in de launcher een profiel, dan sturen we bij de spelerslijst ook het <b>versienummer</b> van de launcher mee, verder niets. Gaat er iets mis, dan kan je zelf op een knop drukken om het te melden; dan gaat het zoals bij Fout of idee (de launcher haalt de mappen van je pc er eerst uit).</p>
+	</section>
+</main>
+
+<footer class="z-voet">
+	<div class="breed z-breed">© <span id="jaar"></span> Zaptor Games · <a href="index.html">Terug naar alle games</a></div>
+</footer>
+<script>document.getElementById("jaar").textContent = new Date().getFullYear();</script>
+<script src="instellingen.js"></script><script src="games.js"></script><script src="namen.js"></script><script src="profiel.js"></script><script src="beheer_sleutel.js"></script><script src="beheer.js"></script><script src="vrienden.js"></script>
+</body>
+</html>

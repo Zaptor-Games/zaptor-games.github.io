@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' data: blob:; connect-src 'self' https://zaptor-games.github.io data: blob: wss://0.peerjs.com wss://broker.hivemq.com:8884 wss://test.mosquitto.org:8081 wss://relay.primal.net wss://nostr.data.haus wss://relay.ditto.pub; worker-src 'self' blob:; frame-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<script>if(top!==self){var z=0;try{z=top.location.host===location.host}catch(e){}if(!z)document.documentElement.style.display='none'}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spelen · Zaptor Games</title>
+<meta name="description" content="Speel gratis games van Zaptor Games meteen in je browser.">
+<!-- seo (gemaakt door tools/website_seo.ps1, niet met de hand aanpassen) -->
+<meta name="robots" content="noindex, follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Zaptor Games">
+<meta property="og:locale" content="nl_BE">
+<meta property="og:url" content="https://zaptorgames.netlify.app/speel.html">
+<meta property="og:title" content="Spelen · Zaptor Games">
+<meta property="og:description" content="Speel gratis games van Zaptor Games meteen in je browser.">
+<meta property="og:image" content="https://zaptorgames.netlify.app/beelden/zaptor_delen.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="/app.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Zaptor">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<script src="app.js"></script>
+<!-- /seo -->
+<meta name="theme-color" content="#0b0d12">
+<link rel="icon" type="image/png" href="beelden/zaptor_logo.png">
+<link rel="stylesheet" href="zaptor.css">
+<style>
+/* De speelpagina in de stijl "Strak": de game in een rustige lijst, met de bovenbalk van index.html (rest in zaptor.css). */
+
+/* zoeken in de balk: een lijstje met games */
+.zoek-lijst { position: absolute; left: 0; right: 0; top: calc(100% + 6px); z-index: 40; min-width: 240px; padding: 6px; border-radius: var(--z-hoek); background: var(--z-vlak2); border: 1px solid var(--z-rand2); box-shadow: 0 16px 40px rgba(0,0,0,0.55); }
+.zoek-lijst[hidden] { display: none; }
+.zoek-lijst a { display: flex; align-items: center; gap: 10px; padding: 6px 8px; border-radius: var(--z-hoek-klein); text-decoration: none; }
+.zoek-lijst a:hover, .zoek-lijst a.aan { background: var(--z-accent-zacht); }
+.zoek-lijst img { width: 32px; height: 32px; border-radius: var(--z-hoek-klein); flex: none; }
+.zoek-lijst b { display: block; font-size: 14px; font-weight: 700; line-height: 1.25; }
+.zoek-lijst small { display: block; color: var(--z-stil); font-size: 12px; }
+.zoek-lijst p { padding: 8px; color: var(--z-stil); font-size: 13px; }
+
+/* het speelvak met "speel ook" ernaast */
+.speelveld { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 24px; margin-top: 20px; align-items: start; }
+@media (max-width: 1000px) { .speelveld { grid-template-columns: minmax(0, 1fr); } }
+.speel-links { min-width: 0; }
+.scherm-houder { width: min(100%, calc((100vh - 190px) * 16 / 9)); margin-inline: auto; }
+.scherm { position: relative; aspect-ratio: 16 / 9; border-radius: var(--z-hoek); overflow: hidden; background: #000; border: 1px solid var(--z-vlak2); }
+.scherm:fullscreen { border: 0; border-radius: 0; }
+.scherm iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.scherm .laden { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; color: var(--z-zacht); font-size: 14px; font-weight: 600; }
+.scherm .laden img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: brightness(0.3); }
+.scherm .laden img:not([src]) { display: none; }
+.scherm .laden div { position: relative; }
+.draai { width: 40px; height: 40px; border-radius: 50%; border: 3px solid rgba(255,255,255,0.15); border-top-color: var(--z-accent); animation: draai 0.9s linear infinite; margin: 0 auto 12px; }
+@keyframes draai { to { transform: rotate(360deg); } }
+
+/* onder de game: icoon, naam en knoppen */
+.onder { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 14px; margin-top: 16px; }
+.onder .ic { width: 52px; height: 52px; border-radius: var(--z-hoek); flex: none; background: var(--z-vlak); }
+.onder .ic:not([src]) { visibility: hidden; }
+.kop-t { min-width: 0; }
+.kop-t .z-tag { font-size: 11px; letter-spacing: 1.5px; }
+.onder h1 { font-size: 26px; font-weight: 800; line-height: 1.15; letter-spacing: -0.3px; }
+.acties { margin-left: auto; display: flex; flex-wrap: wrap; gap: 8px; }
+#hart.aan { border-color: var(--z-accent); color: #fff; }
+#hart.aan .z-ic { fill: var(--z-accent); stroke: var(--z-accent); }
+.speel-links > .delen { margin: 14px 0 0; }
+
+/* uitleg en toetsen */
+.uitleg { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 14px; margin-top: 18px; }
+@media (max-width: 760px) { .uitleg { grid-template-columns: minmax(0, 1fr); } }
+.vak h3 { margin-bottom: 8px; }
+.vak p { color: var(--z-zacht); font-size: 14px; }
+#toetsen { list-style: none; display: grid; gap: 6px; color: var(--z-zacht); font-size: 14px; }
+#toetsen li { padding-left: 14px; position: relative; }
+#toetsen li::before { content: ""; position: absolute; left: 0; top: 0.6em; width: 5px; height: 5px; border-radius: 50%; background: var(--z-accent); }
+
+/* speel ook */
+.zij { min-width: 0; }
+.zij .z-kop { margin: 0 0 12px; }
+.mini { display: flex; gap: 12px; align-items: center; min-width: 0; padding: 6px; margin: 0 -6px 2px; border-radius: var(--z-hoek); text-decoration: none; transition: background 0.15s; }
+.mini:hover { background: var(--z-vlak); }
+.mini:hover img { outline: 2px solid var(--z-accent); }
+.mini img { width: 112px; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--z-hoek-klein); flex: none; background: var(--z-vlak); }
+.mini > div { min-width: 0; }
+.mini b { display: block; font-size: 14px; font-weight: 700; line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mini small { color: var(--z-stil); font-size: 12px; }
+.mini .nieuw, .mini .upd { color: var(--z-accent2); font-weight: 700; }
+@media (max-width: 1000px) { .zij { margin-top: 24px; } .zij-lijst { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 6px 16px; } .mini { margin: 0; } }
+
+.z-logo i { margin-left: -2px; }
+
+/* voet */
+.voet-in { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; }
+.voet-links { display: flex; flex-wrap: wrap; gap: 6px 18px; }
+.voet-links a { white-space: nowrap; }
+
+@media (max-width: 700px) {
+	.onder h1 { font-size: 22px; }
+	.acties { margin-left: 0; width: 100%; }
+}
+</style>
+</head>
+<body class="z-pagina">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+	<symbol id="i-zoek" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></symbol>
+	<symbol id="i-hart" viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-9.5-9.1C1 8 3 4.5 6.6 4.5c2.2 0 3.6 1.2 4.4 2.5.4.6.8.6 1.2 0 .8-1.3 2.2-2.5 4.4-2.5 3.6 0 5.6 3.5 4.1 6.9-2 4.5-8.7 9.1-8.7 9.1z"/></symbol>
+	<symbol id="i-vol" viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></symbol>
+	<symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6"/><path d="M12 7.5v.5"/></symbol>
+	<symbol id="i-bericht" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></symbol>
+</svg>
+
+<header class="balk z-balk">
+	<div class="breed z-breed">
+		<a class="z-logo" href="index.html" aria-label="Zaptor Games, naar het begin">ZAPTOR<i>.</i></a>
+		<nav class="z-nav" aria-label="Menu">
+			<a href="index.html#alle" class="nu">Games</a>
+			<a href="toernooi.html">Toernooien</a>
+			<a href="profiel.html#mijn-vrienden">Vrienden</a>
+			<a href="ruilen.html">Ruilen</a>
+			<a href="code.html">Code</a>
+		</nav>
+		<div class="z-zoek" role="search">
+			<svg class="z-ic" aria-hidden="true"><use href="#i-zoek"/></svg>
+			<input id="zoek" type="search" placeholder="Zoek een game" autocomplete="off" aria-label="Zoek een game" aria-controls="zoek-lijst">
+			<div class="zoek-lijst" id="zoek-lijst" hidden></div>
+		</div>
+	</div>
+</header>
+
+<main class="breed z-breed">
+	<div class="speelveld">
+		<div class="speel-links">
+			<div class="scherm-houder">
+				<div class="scherm" id="scherm">
+					<div class="laden" id="laden"><img id="laden-beeld" alt=""><div><div class="draai"></div>Het spel laadt...</div></div>
+				</div>
+			</div>
+			<div class="onder">
+				<img class="ic" id="ic" alt="">
+				<div class="kop-t"><small class="z-tag" id="cat"></small><h1 id="naam"></h1></div>
+				<div class="acties">
+					<button class="z-knop tweede klein hart" id="hart" type="button"><svg class="z-ic" aria-hidden="true"><use href="#i-hart"/></svg><span>Favoriet</span></button>
+					<button class="z-knop tweede klein" id="vol" type="button"><svg class="z-ic" aria-hidden="true"><use href="#i-vol"/></svg>Volledig scherm</button>
+					<a class="z-knop tweede klein" id="info" href="#"><svg class="z-ic" aria-hidden="true"><use href="#i-info"/></svg>Meer info</a>
+					<a class="z-knop tweede klein" id="meld" href="feedback.html"><svg class="z-ic" aria-hidden="true"><use href="#i-bericht"/></svg>Fout of idee?</a>
+				</div>
+			</div>
+			<div class="uitleg">
+				<div class="vak z-blok"><h3>Over deze game</h3><p id="lang"></p></div>
+				<div class="vak z-blok"><h3>Toetsen</h3><ul id="toetsen"></ul></div>
+			</div>
+		</div>
+		<aside class="zij" aria-label="Speel ook">
+			<div class="z-kop"><h2>Speel ook</h2></div>
+			<div class="zij-lijst" id="ook"></div>
+		</aside>
+	</div>
+</main>
+
+<footer class="z-voet">
+	<div class="breed z-breed voet-in">
+		<span>© <span id="jaar"></span> Zaptor Games · Gratis games in je browser · Gemaakt met <a href="https://godotengine.org" target="_blank" rel="noopener">Godot</a></span>
+		<nav class="voet-links" aria-label="Meer"><a href="index.html#alle">Alle games</a><a href="toernooi.html">Toernooien</a><a href="feedback.html">Fout of idee?</a><a href="licenties.html">Licenties &amp; privacy</a></nav>
+	</div>
+</footer>
+
+<script src="games.js"></script>
+<script>
+document.getElementById("jaar").textContent = new Date().getFullYear();
+var Z = window.ZAPTOR;
+var id = new URLSearchParams(location.search).get("game");
+var g = Z.game(id);
+if (!g) {
+	location.replace("index.html");
+} else {
+	Z.gespeeld(g.id);
+	var spelUrl = g.map + "/index.html", ltd = "";
+	// een speciale game van de pagina Limited Editions? Die pagina zette ze klaar in dit tabblad. Anders altijd de gewone game
+	// testen op de eigen computer: ?evenement=kerst gaat mee naar de game (scripts/evenement.gd leest het alleen op localhost)
+	var evTest = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) && location.port !== "47615" && !window.zaptorLauncher ?new URLSearchParams(location.search).get("evenement") || "" : "";
+	if (/^[a-z]{1,20}$/.test(evTest)) {
+		spelUrl += "?evenement=" + evTest;
+		// ?evdag=N (blad Testen van Beheer): vandaag is dag N van het nep-evenement, ook in de game
+		var evDag = new URLSearchParams(location.search).get("evdag") || "";
+		if (/^\d{1,2}$/.test(evDag)) spelUrl += "&evdag=" + evDag;
+	}
+	try { var l = JSON.parse(sessionStorage.getItem("zaptor_ltd") || "null"); if (l && new URLSearchParams(location.search).get("ltd") === l.m && l.s === g.id && (!l.e || Date.now() < l.e)) ltd = l.m; else sessionStorage.removeItem("zaptor_ltd"); } catch (e) {}
+	if (Z.isGsm()) {
+		// op een gsm: het spel op een eigen pagina, op het hele scherm
+		location.replace(spelUrl);
+	} else {
+		document.title = g.naam + " · Zaptor Games";
+		document.documentElement.style.setProperty("--kleur", g.kleur);
+		document.getElementById("naam").textContent = g.naam;
+		var cat = Z.categorieen.filter(function (c) { return c.id === g.cat; })[0];
+		document.getElementById("cat").textContent = (ltd ? "LIMITED EDITION · " : g.update ? "UPDATE " + g.update + " · " : g.nieuw ? "NIEUW · " : "") + (cat ? cat.naam.toUpperCase() : "");
+		document.getElementById("ic").src = g.icoon;
+		document.getElementById("laden-beeld").src = g.beeld;
+		document.getElementById("lang").textContent = g.lang;
+		// de toetsen als lijstje (in games.js staan ze achter elkaar, met " · " ertussen)
+		var tl = document.getElementById("toetsen");
+		g.toetsen.split(" · ").forEach(function (t) { var li = document.createElement("li"); li.textContent = t; tl.appendChild(li); });
+		document.getElementById("info").href = g.info;
+		document.getElementById("meld").href = "feedback.html?game=" + g.id;
+		// het spel meteen starten
+		var scherm = document.getElementById("scherm");
+		var f = document.createElement("iframe");
+		f.src = spelUrl;
+		f.title = g.naam;
+		f.allow = "autoplay; fullscreen; gamepad";
+		f.addEventListener("load", function () {
+			var l = document.getElementById("laden");
+			if (l) l.remove();
+			f.focus();
+		});
+		scherm.appendChild(f);
+		// favoriet
+		var hart = document.getElementById("hart");
+		var toonHart = function (aan) { hart.classList.toggle("aan", aan); hart.querySelector("span").textContent = aan ? "In je favorieten" : "Favoriet"; };
+		toonHart(Z.favoriet(g.id));
+		hart.addEventListener("click", function () { toonHart(Z.wisselFavoriet(g.id)); });
+		// volledig scherm
+		document.getElementById("vol").addEventListener("click", function () {
+			(scherm.requestFullscreen || scherm.webkitRequestFullscreen || function () {}).call(scherm);
+			f.focus();
+		});
+		// speel ook: eerst nieuwe games die je nog niet speelde, dan de rest
+		var ook = Z.games.filter(function (x) { return x.id !== g.id; });
+		ook.sort(function (a, b) { return (Z.keer(a.id) - Z.keer(b.id)) || ((b.nieuw ? 1 : 0) - (a.nieuw ? 1 : 0)); });
+		var lijst = document.getElementById("ook");
+		ook.forEach(function (x) {
+			var a = document.createElement("a");
+			a.className = "mini";
+			a.href = Z.speelLink(x);
+			a.style.setProperty("--k", x.kleur);
+			a.innerHTML = '<img src="' + x.beeld + '" alt="" loading="lazy"><div><b></b><small></small></div>';
+			a.querySelector("b").textContent = x.naam;
+			a.querySelector("small").innerHTML = x.update ? '<span class="upd">UPDATE</span> · ' : x.nieuw ? '<span class="nieuw">NIEUW</span> · ' : "";
+			a.querySelector("small").appendChild(document.createTextNode(Z.keer(x.id) ? "Speel opnieuw" : "Nog niet gespeeld"));
+			lijst.appendChild(a);
+		});
+	}
+}
+
+// zoeken in de balk: een lijstje met games uit games.js
+(function () {
+	var q = document.getElementById("zoek"), zl = document.getElementById("zoek-lijst");
+	if (!Z || !q || !zl) return;
+	var cn = {};
+	Z.categorieen.forEach(function (c) { cn[c.id] = c.naam; });
+	function toon() {
+		var t = q.value.trim().toLowerCase();
+		zl.innerHTML = "";
+		if (!t) { zl.hidden = true; return; }
+		var r = Z.games.filter(function (x) { return (x.naam + " " + x.kort + " " + (cn[x.cat] || "") + " " + x.tags.join(" ")).toLowerCase().indexOf(t) >= 0; }).slice(0, 6);
+		if (!r.length) { var p = document.createElement("p"); p.textContent = "Geen game gevonden. Probeer een ander woord."; zl.appendChild(p); }
+		r.forEach(function (x, i) {
+			var a = document.createElement("a");
+			a.href = Z.speelLink(x); if (i === 0) a.className = "aan";
+			a.innerHTML = '<img alt="" width="32" height="32"><span><b></b><small></small></span>';
+			a.querySelector("img").src = x.icoon;
+			a.querySelector("b").textContent = x.naam;
+			a.querySelector("small").textContent = cn[x.cat] || "";
+			zl.appendChild(a);
+		});
+		zl.hidden = false;
+	}
+	q.addEventListener("input", toon);
+	q.addEventListener("focus", toon);
+	q.addEventListener("keydown", function (e) {
+		if (e.key === "Enter") { var a = zl.querySelector("a"); if (a) location.href = a.href; }
+		if (e.key === "Escape") { zl.hidden = true; }
+	});
+	document.addEventListener("click", function (e) { if (!e.target.closest(".z-zoek")) zl.hidden = true; });
+})();
+</script>
+<script src="instellingen.js"></script><script src="namen.js"></script><script src="profiel.js"></script><script src="beheer_sleutel.js"></script><script src="beheer.js"></script><script src="vrienden.js"></script><script src="cadeaus.js"></script><script src="toernooi.js"></script><script src="uitdaag.js" defer></script>
+<script src="delen.js"></script>
+</body>
+</html>

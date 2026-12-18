@@ -1,0 +1,137 @@
+/* Zaptor Games: gedeelde stijl "Strak" (sinds december 2026).
+   Eerst op index.html; andere pagina's kunnen dit bestand later ook laden: <link rel="stylesheet" href="zaptor.css">.
+   Regels: bijna zwart, EEN accentkleur (blauw), de letter van het toestel zelf (geen fonts downloaden),
+   hoeken 6-8px, lijniconen als inline SVG (geen emoji als icoon), grote screenshots doen het werk. */
+
+:root {
+	--z-bg: #0b0d12;
+	--z-vlak: #151925;
+	--z-vlak2: #1c2030;
+	--z-rand: #232a3b;
+	--z-rand2: #2c3448;
+	--z-tekst: #ffffff;
+	--z-zacht: #aab2c5;
+	--z-stil: #6b748a;
+	--z-accent: #3d8bff;
+	--z-accent2: #5c9dff;
+	--z-accent-zacht: rgba(61, 139, 255, 0.14);
+	--z-letter: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+	--z-hoek: 8px;
+	--z-hoek-klein: 6px;
+	--z-breed: 1280px;
+	--z-balk-h: 64px;
+}
+
+/* ---------- basis */
+.z-pagina, .z-pagina * { box-sizing: border-box; }
+.z-pagina { margin: 0; background: var(--z-bg); color: var(--z-tekst); font-family: var(--z-letter); font-size: 15px; line-height: 1.5; -webkit-font-smoothing: antialiased; -webkit-text-size-adjust: 100%; overflow-x: hidden; }
+:where(.z-pagina) :where(h1, h2, h3, h4, p, ul, ol) { margin: 0; padding: 0; }
+.z-pagina a { color: inherit; }
+.z-pagina img { display: block; max-width: 100%; }
+:where(.z-pagina) :where(button, input) { font: inherit; color: inherit; }
+.z-breed { width: min(var(--z-breed), 100% - 80px); margin-inline: auto; }
+@media (max-width: 700px) { .z-breed { width: calc(100% - 32px); } }
+
+/* ---------- focus: altijd goed zichtbaar met toetsenbord of controller */
+.z-pagina :focus { outline: none; }
+.z-pagina :focus-visible { outline: 2px solid var(--z-accent); outline-offset: 2px; border-radius: var(--z-hoek-klein); }
+
+/* ---------- lijniconen (inline SVG met <use href="#i-...">) */
+.z-ic { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; vertical-align: middle; }
+.z-ic.vol { fill: currentColor; stroke: none; }
+
+/* ---------- bovenbalk (header.balk blijft: instellingen.js en profiel.js zetten er hun knop in) */
+.z-balk { position: sticky; top: 0; z-index: 30; background: rgba(11, 13, 18, 0.92); border-bottom: 1px solid var(--z-vlak2); }
+@supports (backdrop-filter: blur(1px)) { .z-balk { background: rgba(11, 13, 18, 0.8); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); } }
+.z-balk > .z-breed { display: flex; align-items: center; gap: 14px; min-height: var(--z-balk-h); }
+.z-logo { order: 0; flex: none; display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--z-tekst); font-weight: 800; font-size: 20px; letter-spacing: 3px; white-space: nowrap; }
+.z-logo i { font-style: normal; color: var(--z-accent); }
+.z-nav { order: 1; display: flex; align-items: center; gap: 4px; margin-left: 14px; min-width: 0; }
+.z-nav a { display: inline-flex; align-items: center; gap: 7px; padding: 8px 12px; border-radius: var(--z-hoek-klein); color: #8a93a8; font-size: 14px; font-weight: 600; text-decoration: none; white-space: nowrap; transition: color 0.15s, background 0.15s; }
+.z-nav a:hover { color: var(--z-tekst); background: rgba(255, 255, 255, 0.04); }
+.z-nav a.nu { color: var(--z-tekst); }
+.z-live { width: 7px; height: 7px; border-radius: 50%; background: var(--z-accent); box-shadow: 0 0 0 3px var(--z-accent-zacht); }
+.z-live[hidden] { display: none; }
+.z-zoek { order: 2; position: relative; flex: 0 1 260px; min-width: 0; margin-left: auto; }
+.z-zoek input { width: 100%; height: 38px; padding: 0 12px 0 38px; border-radius: var(--z-hoek-klein); border: 1px solid var(--z-rand); background: var(--z-vlak); color: var(--z-tekst); font-size: 14px; transition: border-color 0.15s; -webkit-appearance: none; appearance: none; }
+.z-zoek input::placeholder { color: #5d6680; }
+.z-zoek input:focus { border-color: var(--z-accent); outline: none; }
+.z-zoek .z-ic { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: #5d6680; pointer-events: none; }
+
+/* de knoppen die instellingen.js en profiel.js in de balk zetten: in dezelfde strakke stijl */
+header.z-balk .zi-knop { order: 3; border-radius: var(--z-hoek-klein); border: 1px solid var(--z-rand); background: transparent; font-weight: 600; color: var(--z-zacht); height: 38px; }
+header.z-balk .zi-knop:hover { background: var(--z-vlak); color: var(--z-tekst); transform: none; }
+header.z-balk .zi-knop:hover svg { transform: none; }
+header.z-balk .zp-knop { order: 4; border-radius: var(--z-hoek-klein); border: 1px solid var(--z-rand); background: transparent; font-weight: 600; height: 38px; padding: 3px 12px 3px 3px; }
+header.z-balk .zp-knop:hover { background: var(--z-vlak); transform: none; }
+header.z-balk .zp-knop .zp-foto { border-radius: 4px; }
+header.z-balk .zp-knop.leeg { border-color: var(--z-accent); }
+@media (max-width: 1080px) { header.z-balk .zp-knop { padding: 3px; } }
+
+/* ---------- knoppen: hoofd = blauw, tweede = rand */
+.z-knop { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 24px; border-radius: var(--z-hoek-klein); border: 1px solid var(--z-accent); background: var(--z-accent); color: #fff; font-size: 15px; font-weight: 700; text-decoration: none; cursor: pointer; white-space: nowrap; transition: background 0.15s, border-color 0.15s; }
+.z-knop:hover { background: var(--z-accent2); border-color: var(--z-accent2); }
+.z-knop.tweede { background: transparent; border-color: var(--z-rand2); color: #cfd5e2; font-weight: 600; }
+.z-knop.tweede:hover { background: rgba(255, 255, 255, 0.05); border-color: #3d4760; color: #fff; }
+.z-knop.klein { min-height: 36px; padding: 0 14px; font-size: 14px; }
+.z-knop .z-ic { width: 16px; height: 16px; }
+
+/* ---------- kleine tekst boven een titel */
+.z-tag { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--z-accent); }
+.z-label { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; padding: 3px 8px; border-radius: 4px; background: rgba(11, 13, 18, 0.85); color: #fff; }
+.z-label.blauw { background: var(--z-accent); }
+
+/* ---------- vlakken en kaarten */
+.z-blok { background: var(--z-vlak); border: 1px solid var(--z-vlak2); border-radius: var(--z-hoek); padding: 20px; min-width: 0; }
+.z-blok h3 { font-size: 12px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--z-stil); }
+.z-kop { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 40px 0 16px; }
+.z-kop h2 { font-size: 20px; font-weight: 700; }
+.z-kop small, .z-kop a { color: var(--z-stil); font-size: 13px; text-decoration: none; }
+.z-kop a:hover { color: var(--z-tekst); }
+
+.z-kaart { position: relative; display: block; min-width: 0; text-decoration: none; color: var(--z-tekst); }
+.z-kaart .z-foto { position: relative; aspect-ratio: 16 / 9; border-radius: var(--z-hoek-klein); overflow: hidden; background: var(--z-vlak); }
+.z-kaart .z-foto img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s; }
+.z-kaart:hover .z-foto, .z-kaart:focus-visible .z-foto { outline: 2px solid var(--z-accent); outline-offset: 0; }
+.z-kaart:hover .z-foto img { transform: scale(1.03); }
+.z-kaart:focus-visible { outline: none; }
+.z-kaart b { display: block; margin-top: 10px; font-size: 15px; font-weight: 700; line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.z-kaart small { display: block; color: var(--z-stil); font-size: 13px; }
+.z-raster { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px 18px; }
+@media (max-width: 1000px) { .z-raster { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 700px) { .z-raster { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 12px; } }
+
+/* ---------- categorieknoppen */
+.z-chip { flex: none; display: inline-flex; align-items: center; gap: 7px; height: 34px; padding: 0 14px; border-radius: var(--z-hoek-klein); border: 1px solid var(--z-rand); background: transparent; color: var(--z-zacht); font-size: 14px; font-weight: 600; cursor: pointer; white-space: nowrap; transition: background 0.15s, color 0.15s, border-color 0.15s; }
+.z-chip:hover { color: var(--z-tekst); border-color: var(--z-rand2); }
+.z-chip.aan { background: var(--z-tekst); border-color: var(--z-tekst); color: var(--z-bg); }
+
+/* ---------- voet */
+.z-voet { margin-top: 64px; border-top: 1px solid var(--z-vlak2); padding: 28px 0 40px; color: var(--z-stil); font-size: 13px; }
+.z-voet a { color: var(--z-zacht); text-decoration: none; }
+.z-voet a:hover { color: var(--z-tekst); }
+
+/* ---------- minder beweging als het toestel dat vraagt */
+@media (prefers-reduced-motion: reduce) { .z-pagina *, .z-pagina *::before, .z-pagina *::after { animation: none !important; transition: none !important; } }
+
+/* ---------- smallere schermen: de woorden van het menu op een eigen rij eronder (schuiven als het niet past) */
+@media (max-width: 1000px) {
+	.z-balk > .z-breed { flex-wrap: wrap; row-gap: 0; padding-top: 10px; }
+	.z-nav { order: 9; flex: 1 0 100%; margin: 4px 0 0 -12px; padding-bottom: 6px; overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; }
+	.z-nav::-webkit-scrollbar { display: none; }
+	.z-zoek { flex: 1 1 0; max-width: 420px; }
+	.z-balk > .z-breed { min-height: 0; }
+}
+
+/* ---------- gsm */
+@media (max-width: 700px) {
+	:root { --z-balk-h: 56px; }
+	.z-balk > .z-breed { gap: 8px; }
+	.z-logo { font-size: 17px; letter-spacing: 2px; }
+	.z-zoek { flex: 1 1 0; }
+	.z-kop { margin: 32px 0 12px; }
+	.z-kop h2 { font-size: 18px; }
+	.z-knop { min-height: 44px; padding: 0 18px; }
+	header.z-balk .zi-knop { height: 36px; }
+	header.z-balk .zp-knop { height: 36px; }
+}

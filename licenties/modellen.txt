@@ -1,0 +1,32 @@
+3D-modellen in Zap Racing (race/modellen)
+========================================
+
+Alle modellen hieronder zijn vrijgegeven als publiek domein:
+Creative Commons Zero 1.0 (CC0), https://creativecommons.org/publicdomain/zero/1.0/
+Je mag ze gratis gebruiken, ook in games, zonder vermelding. We vermelden de maker toch, uit respect.
+
+Maker: Quaternius (https://quaternius.com), gedownload via Poly Pizza (https://poly.pizza)
+Gedownload op 14 december 2026, na een ja van de eigenaar. Op elke pagina stond "Public Domain (CC0)".
+
+| Bestand hier            | Origineel op Poly Pizza                       | Bron-bestand  |
+|-------------------------|-----------------------------------------------|---------------|
+| boom, boom_licht,       | "Tree" by Quaternius                          | boom_a.glb    |
+|   boom_ver              |   https://poly.pizza/m/b0boebSV1r             |               |
+| rots_a, rots_a_licht    | "Rock" by Quaternius                          | rots_a.glb    |
+|                         |   https://poly.pizza/m/4MUaQTcDdc             |               |
+| rots_b, rots_b_licht    | "Rock" by Quaternius                          | rots_b.glb    |
+|                         |   https://poly.pizza/m/RtLRqYjfMs             |               |
+| steentjes, _licht       | "Rocks" by Quaternius                         | rotsen.glb    |
+|                         |   https://poly.pizza/m/OQvi8PIZ40             |               |
+| struik, struik_licht    | "Bush with Berries" by Quaternius             | struik_bes.glb|
+|                         |   https://poly.pizza/m/TSbIxkDtxF             |               |
+
+Ook gedownload maar (nog) niet gebruikt (CC0, Quaternius): ahBEW2RRgq (Tree), 1BkD9JnKrE (Tree),
+oYtDty0fR6 (Pine Trees), ooG6CkLyE8 (Bush), e02PFKKhbr (Fence).
+
+Wat we eraan veranderd hebben (tools/modellen_omzetten.gd):
+- omgezet naar één mesh met kleuren per hoekpunt, zonder textures;
+- opnieuw ingekleurd in de kleuren van Zap Racing (donker onder, licht boven);
+- geschaald naar onze maten, en een lichte versie (en voor de boom een verre versie) met minder driehoekjes.
+
+Geen modellen van bestaande games, merken of herkenbare figuren.

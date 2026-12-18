@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' data: blob:; connect-src 'self' https://zaptor-games.github.io data: blob: wss://0.peerjs.com wss://broker.hivemq.com:8884 wss://test.mosquitto.org:8081 wss://relay.primal.net wss://nostr.data.haus wss://relay.ditto.pub; worker-src 'self' blob:; frame-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<script>if(top!==self){var z=0;try{z=top.location.host===location.host}catch(e){}if(!z)document.documentElement.style.display='none'}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Voorbeeld: topgame in de kijker en de app · Zaptor Games</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0b0d12">
+<link rel="manifest" href="app.webmanifest">
+<link rel="icon" type="image/png" href="beelden/zaptor_logo.png">
+<link rel="apple-touch-icon" href="beelden/app/app_icoon_180.png">
+<script src="app.js"></script>
+<link rel="stylesheet" href="zaptor.css">
+<style>
+/* (zelfde basis als index.html, zodat dit voorbeeld er net zo uitziet; de strook en de kijker tekent app.js) */
+.z-logo i { margin-left: -2px; }
+.uitleg { color: var(--z-stil); font-size: 13px; margin: 16px 0 0; overflow-wrap: anywhere; }
+.uitleg code { color: var(--z-accent2); font-family: ui-monospace, Consolas, monospace; }
+#app-kijker.app-kijker { height: 440px; min-height: 440px; margin-top: 24px; }
+.rest { margin-top: 18px; height: 220px; border-radius: var(--z-hoek); border: 1px dashed var(--z-rand2); display: grid; place-items: center; color: var(--z-stil); text-align: center; padding: 0 16px; }
+@media (max-width: 700px) { #app-kijker.app-kijker { height: 400px; min-height: 400px; margin-top: 16px; } }
+</style>
+</head>
+<body class="z-pagina">
+<header class="balk z-balk"><div class="breed z-breed"><span class="z-logo">ZAPTOR<i>.</i></span></div></header>
+<main class="breed z-breed">
+	<p class="uitleg">Voorbeeld voor de eigenaar (niet voor spelers). Opties: <code>?game=ziggyrit&amp;zin=update&amp;strook=installeer</code> · strook: installeer, ios, verder · zonder <code>game</code>: wat in uitgelicht.json staat.</p>
+	<div id="app-strook" hidden></div>
+	<section id="app-kijker" hidden></section>
+	<div class="rest">hier komt de rest van de startpagina</div>
+</main>
+<script src="games.js"></script>
+<script>
+// (na app.js: die zet bij het laden de echte toestand)
+addEventListener("DOMContentLoaded", function () {
+	var q = new URLSearchParams(location.search), A = window.ZAPTOR_APP;
+	var nep = q.get("strook"); if (/^(installeer|ios|verder)$/.test(nep || "")) {
+		A.strook(nep, q.get("laatst") || "zapkart");
+	}
+	if (q.get("game")) { A.vast = true; setTimeout(function () { A.kijker({ game: q.get("game"), zin: A.zinnen.hasOwnProperty(q.get("zin")) ? q.get("zin") : "" }); }, 50); }
+});
+</script>
+</body>
+</html>
