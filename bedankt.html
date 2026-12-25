@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' data: blob:; connect-src 'self' https://zaptor-games.github.io data: blob: wss://0.peerjs.com wss://broker.hivemq.com:8884 wss://test.mosquitto.org:8081 wss://relay.primal.net wss://nostr.data.haus wss://relay.ditto.pub; worker-src 'self' blob:; frame-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<script>if(top!==self){var z=0;try{z=top.location.host===location.host}catch(e){}if(!z)document.documentElement.style.display='none'}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bedankt! · Zaptor Games</title>
+<!-- seo (gemaakt door tools/website_seo.ps1, niet met de hand aanpassen) -->
+<meta name="robots" content="noindex, follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Zaptor Games">
+<meta property="og:locale" content="nl_BE">
+<meta property="og:url" content="https://zaptorgames.netlify.app/bedankt.html">
+<meta property="og:title" content="Bedankt! · Zaptor Games">
+<meta property="og:description" content="">
+<meta property="og:image" content="https://zaptorgames.netlify.app/beelden/zaptor_delen.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="/app.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Zaptor">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<script src="app.js"></script>
+<!-- /seo -->
+<meta name="theme-color" content="#0b0d12">
+<link rel="icon" type="image/png" href="beelden/zaptor_logo.png">
+<link rel="stylesheet" href="zaptor.css">
+<style>
+/* Bedankt na Fout of idee, in de stijl "Strak" (basis in zaptor.css). */
+.z-logo i { margin-left: -2px; }
+.z-pagina { min-height: 100vh; display: flex; flex-direction: column; }
+.midden { flex: 1; display: grid; place-items: center; padding: 56px 0; }
+.vak { width: min(520px, 100%); text-align: center; }
+.ziggy { width: 96px; height: 96px; margin: 0 auto 20px; display: block; border-radius: var(--z-hoek); background: var(--z-vlak2); }
+.vak .z-tag { justify-content: center; }
+.vak h1 { font-size: 40px; font-weight: 800; line-height: 1.1; letter-spacing: -0.5px; margin-top: 8px; }
+.vak p { color: var(--z-zacht); font-size: 16px; margin: 12px auto 28px; max-width: 440px; }
+.knoppen { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+.z-voet { margin-top: 0; }
+@media (max-width: 700px) { .vak h1 { font-size: 32px; } .knoppen .z-knop { flex: 1 1 auto; } }
+</style>
+</head>
+<body class="z-pagina">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+	<symbol id="i-zoek" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></symbol>
+	<symbol id="i-speel" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor" stroke="none"/></symbol>
+	<symbol id="i-vink" viewBox="0 0 24 24"><path d="M4.5 12.5l5 5L19.5 7"/></symbol>
+</svg>
+
+<header class="balk z-balk">
+	<div class="breed z-breed">
+		<a class="z-logo" href="index.html" aria-label="Zaptor Games, naar het begin">ZAPTOR<i>.</i></a>
+		<nav class="z-nav" aria-label="Menu">
+			<a href="index.html#alle">Games</a>
+			<a href="toernooi.html">Toernooien</a>
+			<a href="profiel.html#mijn-vrienden">Vrienden</a>
+			<a href="ruilen.html">Ruilen</a>
+			<a href="code.html">Code</a>
+		</nav>
+		<form class="z-zoek" action="index.html" method="get" role="search">
+			<svg class="z-ic" aria-hidden="true"><use href="#i-zoek"/></svg>
+			<input name="zoek" type="search" placeholder="Zoek een game" autocomplete="off" aria-label="Zoek een game">
+		</form>
+	</div>
+</header>
+
+<main class="breed z-breed midden">
+	<div class="vak">
+		<svg class="ziggy" viewBox="110 0 200 200" role="img" aria-label="Ziggy is blij">
+			<path d="M170 150 L178 200 L226 200 L232 150 Z" fill="#e0b13c"/>
+			<rect x="176" y="18" width="12" height="44" rx="6" fill="#9a5a24"/><circle cx="182" cy="18" r="12" fill="#6e4520"/>
+			<rect x="206" y="14" width="12" height="46" rx="6" fill="#9a5a24"/><circle cx="212" cy="14" r="12" fill="#6e4520"/>
+			<path d="M150 110 Q150 60 205 58 L250 62 Q296 70 294 110 Q292 146 250 150 L196 152 Q150 150 150 110 Z" fill="#e0b13c"/>
+			<path d="M240 70 Q300 76 298 112 Q296 146 248 148 Q230 120 240 70 Z" fill="#f0d08a"/>
+			<path d="M248 126 Q272 146 292 124" fill="none" stroke="#6e4520" stroke-width="6" stroke-linecap="round"/>
+			<path d="M160 76 Q122 56 118 82 Q126 100 162 96 Z" fill="#c9952c"/>
+			<path d="M200 96 Q214 80 230 96" fill="none" stroke="#0b0d12" stroke-width="6" stroke-linecap="round"/>
+			<path d="M168 120 q10 -8 20 0 q2 12 -10 14 q-12 -2 -10 -14z" fill="#b8762c"/>
+		</svg>
+		<span class="z-tag"><svg class="z-ic" aria-hidden="true"><use href="#i-vink"/></svg>Verstuurd</span>
+		<h1>Bedankt!</h1>
+		<p>Je bericht is goed aangekomen. Ziggy leest alles en we gebruiken je tip om de games nog beter te maken.</p>
+		<div class="knoppen"><a class="z-knop" href="index.html"><svg class="z-ic" aria-hidden="true"><use href="#i-speel"/></svg>Verder spelen</a><a class="z-knop tweede" href="feedback.html">Nog iets melden</a></div>
+	</div>
+</main>
+
+<footer class="z-voet">
+	<div class="breed z-breed">© <span id="jaar"></span> Zaptor Games</div>
+</footer>
+<script>document.getElementById("jaar").textContent = new Date().getFullYear();</script>
+</body>
+</html>

@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' data: blob:; connect-src 'self' https://zaptor-games.github.io data: blob: wss://0.peerjs.com wss://broker.hivemq.com:8884 wss://test.mosquitto.org:8081 wss://relay.primal.net wss://nostr.data.haus wss://relay.ditto.pub; worker-src 'self' blob:; frame-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<script>if(top!==self){var z=0;try{z=top.location.host===location.host}catch(e){}if(!z)document.documentElement.style.display='none'}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zaptor Launcher · Zaptor Games</title>
+<meta name="description" content="De Zaptor Launcher: speel alle games van Zaptor Games op je Windows-pc en installeer grote games die te groot zijn voor de browser. Gratis.">
+<meta name="theme-color" content="#0b0d12">
+<link rel="icon" type="image/png" href="beelden/zaptor_logo.png">
+<link rel="stylesheet" href="zaptor.css">
+<style>
+/* Uitleg over de Zaptor Launcher, in de stijl "Strak" (basis in zaptor.css). */
+.z-logo i { margin-left: -2px; }
+.smal { --z-breed: 860px; }
+.p-kop { display: flex; align-items: center; gap: 24px; margin: 40px 0 24px; }
+.p-kop > div { min-width: 0; }
+.p-kop h1 { font-size: 40px; font-weight: 800; line-height: 1.1; letter-spacing: -0.5px; margin-top: 8px; }
+.p-kop p { color: var(--z-zacht); font-size: 16px; margin-top: 10px; }
+.p-kop p b { color: var(--z-tekst); }
+.beeld { flex: none; display: grid; place-items: center; width: 112px; height: 112px; border-radius: var(--z-hoek); background: var(--z-vlak); border: 1px solid var(--z-vlak2); color: var(--z-accent); }
+.beeld .z-ic { width: 52px; height: 52px; stroke-width: 1.3; }
+.vak h2 { font-size: 18px; font-weight: 700; margin-bottom: 10px; }
+.vak { padding: 24px; margin-bottom: 14px; }
+.vak p, .vak li { color: var(--z-zacht); font-size: 15px; }
+.vak p b, .vak li b { color: var(--z-tekst); font-weight: 600; }
+.vak a:not(.z-knop) { color: var(--z-accent2); }
+.vak ol, .vak ul { padding-left: 22px; display: grid; gap: 8px; margin-top: 8px; }
+.vak li::marker { color: var(--z-stil); }
+.drie { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-bottom: 14px; }
+.drie > div { min-width: 0; }
+.drie .z-ic { width: 22px; height: 22px; color: var(--z-accent); }
+.drie b { display: block; font-size: 15px; font-weight: 700; margin: 10px 0 4px; }
+.drie small { display: block; color: var(--z-stil); font-size: 13px; line-height: 1.45; }
+#download { border-left: 3px solid var(--z-accent); border-radius: 0 var(--z-hoek) var(--z-hoek) 0; }
+.vak .z-knop { margin-top: 16px; }
+.let-op { display: flex; gap: 10px; align-items: flex-start; padding: 12px 14px; border-radius: var(--z-hoek-klein); background: var(--z-vlak2); color: var(--z-zacht); font-size: 14px; margin-top: 14px; }
+.let-op b { color: var(--z-tekst); }
+.let-op .z-ic { color: var(--z-accent); margin-top: 2px; }
+.vak .klein { color: var(--z-stil) !important; font-size: 13px !important; margin-top: 10px; }
+[hidden] { display: none !important; }
+.voet-in { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; }
+.voet-links { display: flex; flex-wrap: wrap; gap: 6px 18px; }
+@media (max-width: 760px) { .drie { grid-template-columns: 1fr; } .vak { padding: 18px 16px; } }
+@media (max-width: 700px) {
+	.p-kop { margin: 28px 0 18px; gap: 16px; }
+	.p-kop h1 { font-size: 32px; }
+	.beeld { width: 64px; height: 64px; }
+	.beeld .z-ic { width: 30px; height: 30px; }
+	.vak .z-knop { width: 100%; }
+}
+@media (max-width: 420px) { .beeld { display: none; } }
+/* de vraag van de teller (teller.js zet hem bovenaan; zelfde als op index.html) */
+#zaptor-tel-vraag { margin: 16px 0 0 !important; max-width: none !important; background: var(--z-vlak) !important; border: 1px solid var(--z-rand) !important; border-radius: var(--z-hoek) !important; font-family: var(--z-letter) !important; color: var(--z-zacht) !important; }
+#zaptor-tel-vraag a { color: var(--z-accent2) !important; }
+#zaptor-tel-vraag button { border-radius: var(--z-hoek-klein) !important; font-family: var(--z-letter) !important; font-weight: 700 !important; min-height: 38px; }
+#zaptor-tel-vraag button:first-child { background: var(--z-accent) !important; color: #fff !important; }
+#zaptor-tel-vraag button:last-child { background: transparent !important; color: #cfd5e2 !important; box-shadow: inset 0 0 0 1px var(--z-rand2); }
+</style>
+</head>
+<body class="z-pagina">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+	<symbol id="i-zoek" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></symbol>
+	<symbol id="i-pc" viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="12.5" rx="1.5"/><path d="M8 21h8"/><path d="M12 16.5V21"/></symbol>
+	<symbol id="i-pad" viewBox="0 0 24 24"><rect x="2" y="6.5" width="20" height="11" rx="4"/><path d="M7 10v4"/><path d="M5 12h4"/><circle cx="15.5" cy="12.5" r=".6" fill="currentColor"/><circle cx="18" cy="10.5" r=".6" fill="currentColor"/></symbol>
+	<symbol id="i-groot" viewBox="0 0 24 24"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 17v2.5A1.5 1.5 0 0 0 5.5 21h13a1.5 1.5 0 0 0 1.5-1.5V17"/></symbol>
+	<symbol id="i-schild" viewBox="0 0 24 24"><path d="M12 2.5l7.5 3v6c0 4.6-3.2 8.4-7.5 10-4.3-1.6-7.5-5.4-7.5-10v-6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></symbol>
+	<symbol id="i-gezin" viewBox="0 0 24 24"><circle cx="8" cy="6.5" r="2.5"/><circle cx="16" cy="6.5" r="2.5"/><circle cx="12" cy="13" r="2"/><path d="M3.5 20v-4a4.5 4.5 0 0 1 8-2.8"/><path d="M20.5 20v-4a4.5 4.5 0 0 0-8-2.8"/><path d="M9 21v-1.5a3 3 0 0 1 6 0V21"/></symbol>
+	<symbol id="i-pijl" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></symbol>
+</svg>
+
+<header class="balk z-balk">
+	<div class="breed z-breed">
+		<a class="z-logo" href="index.html" aria-label="Zaptor Games, naar het begin">ZAPTOR<i>.</i></a>
+		<nav class="z-nav" aria-label="Menu">
+			<a href="index.html#alle">Games</a>
+			<a href="toernooi.html">Toernooien</a>
+			<a href="profiel.html#mijn-vrienden">Vrienden</a>
+			<a href="ruilen.html">Ruilen</a>
+			<a href="code.html">Code</a>
+		</nav>
+		<form class="z-zoek" action="index.html" method="get" role="search">
+			<svg class="z-ic" aria-hidden="true"><use href="#i-zoek"/></svg>
+			<input name="zoek" type="search" placeholder="Zoek een game" autocomplete="off" aria-label="Zoek een game">
+		</form>
+	</div>
+</header>
+
+<main class="breed z-breed smal">
+	<div class="p-kop">
+		<div>
+			<span class="z-tag">Voor Windows · gratis</span>
+			<h1>Zaptor Launcher</h1>
+			<p>Een gratis programma voor je Windows-pc. Je speelt er alle games van Zaptor Games mee in een eigen venster, en je kan er <b>grote games</b> mee installeren die te groot zijn voor de browser.</p>
+		</div>
+		<span class="beeld" aria-hidden="true"><svg class="z-ic"><use href="#i-pc"/></svg></span>
+	</div>
+
+	<div class="drie z-blok">
+		<div><svg class="z-ic" aria-hidden="true"><use href="#i-pad"/></svg><b>Alle games</b><small>Dezelfde games als op de site, in je eigen venster. Online spelen met vrienden werkt gewoon.</small></div>
+		<div><svg class="z-ic" aria-hidden="true"><use href="#i-groot"/></svg><b>Grote games</b><small>Games die te zwaar zijn voor de browser installeer je in de launcher. Updates komen vanzelf.</small></div>
+		<div><svg class="z-ic" aria-hidden="true"><use href="#i-schild"/></svg><b>Veilig</b><small>Elke update is ondertekend door Zaptor Games en wordt eerst nagekeken voor ze op je pc komt.</small></div>
+	</div>
+
+	<div class="vak z-blok" id="download">
+		<h2>Downloaden</h2>
+		<div id="metProfiel" hidden>
+			<p>De launcher staat op de GitHub-pagina van Zaptor Games. Klik op de knop: je gaat naar die pagina en daar staat de downloadknop.</p>
+			<a class="z-knop" id="naarGithub" href="https://zaptor-games.github.io/launcher/#profiel" rel="noopener">Naar de download<svg class="z-ic" aria-hidden="true"><use href="#i-pijl"/></svg></a>
+			<p class="klein">Je hebt geen GitHub-account nodig. Gratis, zonder reclame en zonder betalen.</p>
+		</div>
+		<div id="zonderProfiel">
+			<p>Om de launcher te downloaden heb je een <b>Zaptor-profiel</b> nodig. Het is gratis, je hebt geen e-mail en geen wachtwoord nodig, en het duurt maar een minuutje.</p>
+			<a class="z-knop" href="profiel.html">Maak eerst je profiel</a>
+			<p class="klein">Daarna kom je hier terug en kan je de launcher downloaden. In de launcher maak je ook een profiel: dat blijft op die pc.</p>
+		</div>
+		<div class="let-op" id="geenWindows" hidden><svg class="z-ic" aria-hidden="true"><use href="#i-pc"/></svg><span>De launcher werkt <b>alleen op een Windows-pc</b> (Windows 10 of 11). Op een gsm, tablet of Mac speel je gewoon op deze site.</span></div>
+		<div class="let-op"><svg class="z-ic" aria-hidden="true"><use href="#i-gezin"/></svg><span><b>Vraag het eerst aan je ouders</b> voor je iets op je computer installeert.</span></div>
+	</div>
+
+	<div class="vak z-blok">
+		<h2>Zo installeer je hem</h2>
+		<ol>
+			<li>Klik op de GitHub-pagina op <b>Download de Zaptor Launcher</b>. Je krijgt het bestand <b>ZaptorLauncher.exe</b>.</li>
+			<li>Open het bestand (dubbelklik). De launcher zet zichzelf op je pc en maakt een snelkoppeling op je bureaublad.</li>
+			<li>Zegt Windows <b>"Windows heeft uw pc beschermd"</b>? Klik dan op <b>Meer info</b> en daarna op <b>Toch uitvoeren</b>.</li>
+			<li>Zegt je antivirus (bijvoorbeeld Norton) dat hij het bestand <b>eerst nakijkt</b>? Wacht dan tot hij klaar is (meestal een paar minuten) en open het bestand daarna opnieuw. Blijft het venster leeg of zie je "niet bereikbaar"? Dan is hij nog bezig.</li>
+			<li>De launcher downloadt de games (één keer, ongeveer 60 MB). Maak je profiel en speel!</li>
+		</ol>
+		<p class="klein">Waarom die blauwe waarschuwing? Windows kent nieuwe programma's nog niet. Grote bedrijven betalen elk jaar voor een speciaal certificaat; Zaptor Games is gratis en doet dat niet. Wil je zeker zijn dat je het echte bestand hebt? Op de GitHub-pagina staat een controlecode (SHA-256) die je kan nakijken.</p>
+	</div>
+
+	<div class="vak z-blok">
+		<h2>Goed om te weten</h2>
+		<ul>
+			<li>De launcher kijkt elk half uur of er iets nieuws is en installeert updates vanzelf. Hij downloadt alleen van de GitHub-pagina van Zaptor Games.</li>
+			<li>Je profiel, munten en spullen in de launcher staan apart van die in je browser, net zoals op een ander toestel.</li>
+			<li>Er wordt niets over jou verzameld. Heb je een profiel, dan ziet Zaptor Games alleen dat je de launcher gebruikt (net zoals bij de site). <a href="licenties.html#privacy">Privacy</a></li>
+			<li>Verwijderen: in Windows bij <b>Instellingen &rarr; Apps</b> kies je <b>Zaptor Launcher</b> en dan <b>Verwijderen</b>.</li>
+			<li>Gaat er iets mis? In de launcher staat een knop om het te melden. Of gebruik <a href="feedback.html?game=launcher">Fout of idee?</a></li>
+		</ul>
+	</div>
+</main>
+
+<footer class="z-voet">
+	<div class="breed z-breed voet-in">
+		<span>© <span id="jaar"></span> Zaptor Games</span>
+		<nav class="voet-links" aria-label="Meer"><a href="index.html">Alle games</a><a href="feedback.html?game=launcher">Fout of idee?</a><a href="licenties.html#privacy">Privacy</a></nav>
+	</div>
+</footer>
+
+<script>
+document.getElementById("jaar").textContent = new Date().getFullYear();
+// alleen met een Zaptor-profiel (dat staat in deze browser) gaat de knop naar de download
+var heeft = false; try { var p = JSON.parse(localStorage.getItem("zaptor_profiel")); heeft = !!(p && typeof p === "object"); } catch (e) {}
+document.getElementById("metProfiel").hidden = !heeft; document.getElementById("zonderProfiel").hidden = heeft;
+if (!/Windows/i.test(navigator.userAgent) || /Windows Phone/i.test(navigator.userAgent)) document.getElementById("geenWindows").hidden = false;
+// in de launcher zelf: geen download nodig
+if (window.zaptorLauncher) { document.getElementById("download").innerHTML = "<h2>Je speelt al in de launcher!</h2><p>Updates komen vanzelf. <a href=\"/zl/\">Terug naar de launcher</a></p>"; }
+</script>
+<script src="instellingen.js"></script>
+</body>
+</html>

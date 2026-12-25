@@ -1,0 +1,804 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' data: blob:; connect-src 'self' https://zaptor-games.github.io data: blob: wss://0.peerjs.com wss://broker.hivemq.com:8884 wss://test.mosquitto.org:8081 wss://relay.primal.net wss://nostr.data.haus wss://relay.ditto.pub; worker-src 'self' blob:; frame-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<script>if(top!==self){var z=0;try{z=top.location.host===location.host}catch(e){}if(!z)document.documentElement.style.display='none'}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zaptor Games: gratis games in je browser</title>
+<meta name="description" content="Zaptor Games: gratis browsergames die je meteen speelt. Voetbal, zombies, karts, springen, rennen, ruimteschieten en torenverdediging. Geen download, werkt op je schoollaptop en je gsm.">
+<!-- seo (gemaakt door tools/website_seo.ps1, niet met de hand aanpassen) -->
+<link rel="canonical" href="https://zaptorgames.netlify.app/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Zaptor Games">
+<meta property="og:locale" content="nl_BE">
+<meta property="og:url" content="https://zaptorgames.netlify.app/">
+<meta property="og:title" content="Zaptor Games: gratis games in je browser">
+<meta property="og:description" content="Zaptor Games: gratis browsergames die je meteen speelt. Voetbal, zombies, karts, springen, rennen, ruimteschieten en torenverdediging. Geen download, werkt op je schoollaptop en je gsm.">
+<meta property="og:image" content="https://zaptorgames.netlify.app/beelden/zaptor_delen.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="/app.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Zaptor">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<script src="app.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"Zaptor Games","url":"https://zaptorgames.netlify.app/","inLanguage":"nl"},{"@type":"Organization","name":"Zaptor Games","url":"https://zaptorgames.netlify.app/","logo":"https://zaptorgames.netlify.app/beelden/zaptor_512.png"}]}</script>
+<!-- /seo -->
+<meta name="theme-color" content="#0b0d12">
+<link rel="icon" type="image/png" href="beelden/zaptor_logo.png">
+<link rel="apple-touch-icon" href="beelden/app/app_icoon_180.png">
+<!-- het Godot-programma (6 MB, dat alle games gebruiken) pas binnenhalen als iemand naar een game wijst of tikt,
+     niet bij elk bezoek: anders downloadt elke bezoeker 6 MB, ook wie niet speelt (te veel verkeer voor de site) -->
+<script>
+(function () {
+	var klaar = false;
+	function haal(e) {
+		if (klaar) return;
+		var a = e.target && e.target.closest ? e.target.closest("a[href]") : null;
+		if (!a || a.getAttribute("href").indexOf("speel") < 0) return;
+		klaar = true;
+		try { if (navigator.connection && navigator.connection.saveData) return; } catch (x) {}
+		["spel/index.wasm.gz", "spel/index.js"].forEach(function (h) { var l = document.createElement("link"); l.rel = "prefetch"; l.href = h; document.head.appendChild(l); });
+	}
+	["pointerover", "touchstart", "focusin"].forEach(function (t) { document.addEventListener(t, haal, { passive: true, capture: true }); });
+})();
+</script>
+<link rel="stylesheet" href="zaptor.css">
+<style>
+/* De startpagina in de stijl "Strak" (kleuren, letter, knoppen en kaarten staan in zaptor.css). */
+
+/* ---------- de grote held + het toernooiblok ernaast */
+.held-rij { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 18px; margin-top: 24px; }
+@media (max-width: 1000px) { .held-rij { grid-template-columns: minmax(0, 1fr); } }
+.held-links { position: relative; min-width: 0; }
+.held-links #app-kijker:not([hidden]) ~ #groot { display: none; }
+#groot { position: relative; height: 440px; border-radius: var(--z-hoek); overflow: hidden; background: var(--z-vlak); isolation: isolate; }
+#groot .dia { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity 0.5s, visibility 0.5s; }
+#groot .dia.aan { opacity: 1; visibility: visible; }
+#groot .dia > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+#groot .dia::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, #0b0d12 0%, rgba(11,13,18,0.78) 38%, rgba(11,13,18,0) 72%), linear-gradient(0deg, rgba(11,13,18,0.55), transparent 35%); }
+#groot .tekst { position: absolute; z-index: 2; left: 48px; bottom: 52px; max-width: 460px; }
+#groot h2 { font-size: 52px; font-weight: 800; line-height: 1; letter-spacing: -1px; margin: 12px 0 14px; }
+#groot p { color: var(--z-zacht); font-size: 16px; line-height: 1.5; }
+#groot .wanneer { margin-top: 8px; color: var(--z-tekst); font-size: 14px; font-weight: 600; display: flex; align-items: center; gap: 8px; }
+#groot .knoppen { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+.stippen { position: absolute; z-index: 3; right: 24px; bottom: 24px; display: flex; gap: 6px; }
+.stippen button { width: 18px; height: 4px; padding: 0; border: 0; border-radius: 2px; background: rgba(255,255,255,0.3); cursor: pointer; transition: width 0.3s, background 0.3s; }
+.stippen button.aan { width: 34px; background: var(--z-tekst); }
+.stippen button:focus-visible { outline-offset: 4px; }
+
+/* de topgame die de eigenaar in Beheer uitlicht (app.js tekent hem; hier alleen de vormgeving) */
+#app-kijker.app-kijker { min-height: 440px; height: 440px; margin: 0; padding: 0 48px 52px; align-items: flex-end; border-radius: var(--z-hoek); background: var(--z-vlak); box-shadow: none; }
+#app-kijker.app-kijker::before { background: linear-gradient(90deg, #0b0d12 0%, rgba(11,13,18,0.78) 38%, rgba(11,13,18,0) 72%), linear-gradient(0deg, rgba(11,13,18,0.55), transparent 35%); }
+#app-kijker .app-kijker-icoon, #app-kijker h2 img, #app-kijker .pijl { display: none; }
+#app-kijker .app-kijker-t { max-width: 460px; }
+#app-kijker .app-kijker-badge { padding: 0; border-radius: 0; background: none; box-shadow: none; color: var(--z-accent); font: 700 12px var(--z-letter); letter-spacing: 2px; }
+#app-kijker h2 { font: 800 52px/1 var(--z-letter); letter-spacing: -1px; text-shadow: none; margin: 12px 0 14px; }
+#app-kijker p { color: var(--z-zacht); font-size: 16px; line-height: 1.5; }
+#app-kijker .app-kijker-knoppen { gap: 10px; margin-top: 24px; }
+#app-kijker .knop { min-height: 44px; padding: 0 24px; border-radius: var(--z-hoek-klein); background: var(--z-accent); color: #fff; box-shadow: none; font: 700 15px var(--z-letter); justify-content: center; }
+#app-kijker .knop.zacht { background: transparent; border: 1px solid var(--z-rand2); color: #cfd5e2; font-weight: 600; font-size: 15px; }
+
+/* ---------- het toernooiblok (alleen met een echt toernooi van de eigenaar; anders iets anders nuttigs) */
+#toernooi-bordje { display: none !important; }      /* (het oude bordje van toernooi.js: dit blok neemt het over) */
+.tblok { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.tblok .z-blok { border-left: 3px solid var(--z-accent); border-radius: 0 var(--z-hoek) var(--z-hoek) 0; }
+.tb-klokblok { flex: none; }
+.tb-klokblok .z-tag { letter-spacing: 1.5px; }
+.tb-naam { display: block; margin-top: 10px; font-size: 18px; font-weight: 700; line-height: 1.25; text-decoration: none; overflow-wrap: anywhere; }
+.tb-naam:hover { color: var(--z-accent2); }
+.tb-sub { color: var(--z-stil); font-size: 13px; margin-top: 2px; overflow-wrap: anywhere; }
+.tb-klok { margin-top: 14px; font-size: 38px; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; letter-spacing: -0.5px; }
+.tb-klok small { display: block; margin-top: 6px; font-size: 13px; font-weight: 400; letter-spacing: 0; color: var(--z-stil); }
+.tb-topblok { flex: 1; display: flex; flex-direction: column; }
+.tb-top { list-style: none; margin-top: 8px; }
+.tb-top li { display: flex; justify-content: space-between; gap: 12px; padding: 7px 0; border-bottom: 1px solid var(--z-vlak2); font-size: 15px; }
+.tb-top li span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tb-top li b { flex: none; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--z-zacht); }
+.tb-top li.ik span { color: var(--z-accent2); }
+.tb-leeg-tekst { color: var(--z-stil); font-size: 14px; margin-top: 8px; }
+.tb-prijs { color: var(--z-zacht); font-size: 13px; margin-top: 10px; overflow-wrap: anywhere; }
+.tb-knoppen { display: flex; gap: 8px; margin-top: auto; padding-top: 14px; }
+.tb-knoppen .z-knop { flex: 1; padding: 0 12px; }
+/* zonder toernooi: de game van de dag en samen spelen */
+.tb-dag .z-foto .z-label { position: absolute; left: 10px; top: 10px; }
+.tb-dag small { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tb-samen { flex: 1; display: flex; flex-direction: column; }
+.tb-samen p { color: var(--z-zacht); font-size: 14px; margin-top: 8px; }
+.tb-links { display: grid; gap: 2px; margin-top: 10px; }
+.tb-links a { display: flex; align-items: center; gap: 10px; padding: 7px 8px; margin: 0 -8px; border-radius: var(--z-hoek-klein); text-decoration: none; font-size: 14px; font-weight: 600; color: var(--z-tekst); }
+.tb-links a:hover { background: var(--z-vlak2); }
+.tb-links a .z-ic { color: var(--z-accent); }
+.tb-links a .z-ic:last-child { margin-left: auto; color: var(--z-stil); width: 16px; }
+@media (max-width: 1000px) and (min-width: 701px) {
+	.tblok { display: grid; grid-template-columns: 1fr 1fr; }
+	.tblok .tb-dag { grid-row: span 1; }
+}
+
+/* ---------- snel naar: vrienden, groepen, ruilen, code */
+.snel { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 18px; }
+.snel a { position: relative; display: flex; align-items: center; gap: 12px; min-width: 0; padding: 12px 14px; border-radius: var(--z-hoek); background: var(--z-vlak); border: 1px solid var(--z-vlak2); text-decoration: none; transition: border-color 0.15s, background 0.15s; }
+.snel a:hover { border-color: var(--z-rand2); background: #181c29; }
+.snel .ic { flex: none; display: grid; place-items: center; width: 38px; height: 38px; border-radius: var(--z-hoek-klein); background: var(--z-vlak2); color: var(--z-accent); }
+.snel .ic .z-ic { width: 20px; height: 20px; }
+.snel span { min-width: 0; }
+.snel b { display: block; font-size: 15px; font-weight: 700; line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.snel small { display: block; color: var(--z-stil); font-size: 13px; line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.snel a[data-n]::after { content: attr(data-n); position: absolute; right: 10px; top: 50%; margin-top: -11px; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 11px; background: var(--z-accent); color: #fff; font-size: 12px; font-weight: 700; line-height: 22px; text-align: center; }
+@media (max-width: 1000px) { .snel { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .snel { gap: 8px; } .snel a { padding: 10px; gap: 10px; } .snel .ic { width: 34px; height: 34px; } .snel small { display: none; } .snel b { font-size: 14px; white-space: normal; } }
+
+/* ---------- rijen met games */
+.verder { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(220px, 280px); gap: 18px; overflow-x: auto; padding-bottom: 6px; scrollbar-width: thin; overscroll-behavior-x: contain; }
+@media (max-width: 700px) { .verder { grid-auto-columns: 62%; gap: 12px; } }
+.tegel .z-foto .z-label { position: absolute; left: 10px; top: 10px; z-index: 2; max-width: calc(100% - 62px); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hart { position: absolute; top: 8px; right: 8px; z-index: 3; display: grid; place-items: center; width: 34px; height: 34px; padding: 0; border: 0; border-radius: var(--z-hoek-klein); background: rgba(11,13,18,0.7); color: #fff; cursor: pointer; opacity: 0.85; transition: opacity 0.15s, background 0.15s; }
+.hart:hover { opacity: 1; background: rgba(11,13,18,0.9); }
+.hart .z-ic { width: 18px; height: 18px; fill: none; stroke: currentColor; }
+.hart.aan .z-ic { fill: var(--z-accent); stroke: var(--z-accent); }
+.leeg { grid-column: 1 / -1; color: var(--z-stil); padding: 32px; text-align: center; border: 1px dashed var(--z-rand); border-radius: var(--z-hoek); }
+
+/* ---------- categorieën */
+.chips { display: flex; gap: 8px; overflow-x: auto; padding: 2px 2px 16px; scrollbar-width: none; overscroll-behavior-x: contain; scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch; touch-action: pan-x pan-y; }
+.chips::-webkit-scrollbar { display: none; }
+.chips .chip { scroll-snap-align: start; }
+.chips.meer { -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 44px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 44px), transparent); }
+.chip.dobbel { color: var(--z-tekst); }
+.chip.dobbel .z-ic { color: var(--z-accent); width: 16px; height: 16px; }
+
+/* ---------- Limited Editions en de Zaptor Launcher */
+.meer-rij { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 18px; }
+.ltd, .zl-lint { position: relative; display: flex; align-items: center; gap: 20px; min-width: 0; min-height: 168px; padding: 22px 24px; border-radius: var(--z-hoek); background: var(--z-vlak); border: 1px solid var(--z-vlak2); text-decoration: none; overflow: hidden; transition: border-color 0.15s; }
+.ltd:hover, .zl-lint:hover { border-color: var(--z-rand2); }
+.zl-lint[hidden] { display: none; }
+.ltd-t, .zl-t { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; }
+.ltd-t b, .zl-t b { font-size: 22px; font-weight: 800; line-height: 1.15; margin-top: 8px; }
+.ltd-t small, .zl-t small { color: var(--z-zacht); font-size: 14px; margin-top: 6px; overflow-wrap: anywhere; }
+.ltd-t em, .zl-t em { font-style: normal; margin-top: 14px; font-size: 14px; font-weight: 700; color: var(--z-accent2); font-variant-numeric: tabular-nums; display: inline-flex; align-items: center; gap: 6px; }
+.ltd-w { flex: none; display: flex; gap: 8px; }
+.ltd-w img { width: 84px; height: 112px; object-fit: cover; border-radius: var(--z-hoek-klein); }
+.zl-beeld { flex: none; display: grid; place-items: center; width: 96px; height: 96px; border-radius: var(--z-hoek); background: var(--z-vlak2); color: var(--z-accent); }
+.zl-beeld .z-ic { width: 44px; height: 44px; stroke-width: 1.4; }
+@media (max-width: 1100px) { .ltd-w img:first-child { display: none; } }
+@media (max-width: 520px) { .ltd, .zl-lint { padding: 18px; gap: 14px; min-height: 0; } .ltd-w img { width: 64px; height: 86px; } .ltd-w img:nth-child(2) { display: none; } .zl-beeld { width: 64px; height: 64px; } .zl-beeld .z-ic { width: 30px; height: 30px; } .ltd-t b, .zl-t b { font-size: 19px; } }
+
+/* ---------- Ziggy's tip en waarom Zaptor (kort) */
+.onder-rij { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 2fr); gap: 18px; margin-top: 56px; }
+@media (max-width: 1000px) { .onder-rij { grid-template-columns: minmax(0, 1fr); } }
+.ziggy-vak { display: flex; gap: 16px; align-items: flex-start; }
+.ziggy-vak svg { flex: none; width: 64px; height: 64px; border-radius: var(--z-hoek-klein); background: var(--z-vlak2); cursor: pointer; }
+.ziggy-vak .klein { font-size: 12px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--z-accent); }
+.ziggy-vak h3 { font-size: 16px; font-weight: 700; letter-spacing: 0; text-transform: none; color: var(--z-tekst); margin: 2px 0 6px; }
+.ziggy-vak p { color: var(--z-zacht); font-size: 14px; min-height: 3em; }
+.ziggy-vak .delen { margin: 10px 0 0; }
+.ziggy-vak .delen .dknop { min-height: 36px; padding: 0 14px; gap: 8px; border-radius: var(--z-hoek-klein); background: transparent; color: #cfd5e2; border: 1px solid var(--z-rand2); box-shadow: none; font: 600 14px var(--z-letter); }
+.ziggy-vak .delen .dknop:hover { transform: none; background: rgba(255,255,255,0.05); color: #fff; }
+.ziggy-vak .delen .dknop:active { transform: none; box-shadow: none; }
+.ziggy-vak .delen .dknop .z-ic { color: var(--z-accent); width: 16px; height: 16px; }
+.ziggy-vak .delen .menu { left: 0; transform: none; border-radius: var(--z-hoek); background: var(--z-vlak2); border-color: var(--z-rand2); }
+.ziggy-vak .delen .menu a, .ziggy-vak .delen .menu button { border-radius: var(--z-hoek-klein); font: 600 14px var(--z-letter); }
+.ziggy-vak .delen .menu a:hover, .ziggy-vak .delen .menu button:hover { background: var(--z-accent-zacht); }
+.ziggy-vak .delen .ok { font: 600 13px var(--z-letter); color: var(--z-accent2); }
+.z-logo i { margin-left: -2px; }
+.voordelen { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; padding: 0; }
+.voordeel { padding: 20px; border-left: 1px solid var(--z-vlak2); min-width: 0; }
+.voordeel:first-child { border-left: 0; }
+.voordeel .z-ic { color: var(--z-accent); width: 22px; height: 22px; }
+.voordeel h4 { font-size: 15px; font-weight: 700; margin: 10px 0 4px; }
+.voordeel h4 b { font-variant-numeric: tabular-nums; }
+.voordeel p { color: var(--z-stil); font-size: 13px; line-height: 1.45; }
+.voordeel a { color: var(--z-accent2); }
+@media (max-width: 700px) { .voordelen { grid-template-columns: 1fr 1fr; } .voordeel { padding: 16px; } .voordeel:nth-child(3) { border-left: 0; } .voordeel:nth-child(n+3) { border-top: 1px solid var(--z-vlak2); } }
+
+/* ---------- de vraag van de teller (teller.js zet hem bovenaan; hier rustiger gemaakt) */
+#zaptor-tel-vraag { margin: 16px 0 0 !important; max-width: none !important; background: var(--z-vlak) !important; border: 1px solid var(--z-rand) !important; border-radius: var(--z-hoek) !important; font-family: var(--z-letter) !important; color: var(--z-zacht) !important; }
+#zaptor-tel-vraag a { color: var(--z-accent2) !important; }
+#zaptor-tel-vraag button { border-radius: var(--z-hoek-klein) !important; font-family: var(--z-letter) !important; font-weight: 700 !important; min-height: 38px; }
+#zaptor-tel-vraag button:first-child { background: var(--z-accent) !important; color: #fff !important; }
+#zaptor-tel-vraag button:last-child { background: transparent !important; color: #cfd5e2 !important; box-shadow: inset 0 0 0 1px var(--z-rand2); }
+
+/* ---------- de installeerstrook en "verder spelen" van de app (app.js) */
+#app-strook.app-strook { margin-top: 16px; border-radius: var(--z-hoek); background: var(--z-vlak); border: 1px solid var(--z-rand); }
+#app-strook .app-strook-t > b, #app-strook .app-strook-k b { font-family: var(--z-letter); font-weight: 700; font-size: 16px; }
+#app-strook .app-strook-t small b { color: var(--z-tekst); }
+#app-strook .app-knop { border-radius: var(--z-hoek-klein); background: var(--z-accent); color: #fff; box-shadow: none; font: 700 14px var(--z-letter); min-height: 38px; }
+#app-strook .app-knop.zacht { background: transparent; color: #cfd5e2; box-shadow: inset 0 0 0 1px var(--z-rand2); }
+#app-strook.app-verder { background: var(--z-vlak); border-color: var(--z-rand); }
+#app-strook .app-strook-k em { border-radius: var(--z-hoek-klein); background: var(--z-accent); color: #fff; box-shadow: none; font: 700 14px var(--z-letter); }
+#app-strook img { border-radius: var(--z-hoek-klein); }
+
+/* ---------- melding voor wie al eerder kwam: The Football Game heeft een grote update (1 keer, blokkeert niets) */
+.s1-pop { position: fixed; left: 16px; bottom: 16px; z-index: 1100; width: min(360px, calc(100vw - 32px)); display: grid; grid-template-columns: 48px 1fr auto; gap: 4px 12px; align-items: center; padding: 14px; border-radius: var(--z-hoek); background: var(--z-vlak); color: var(--z-tekst); border: 1px solid var(--z-rand2); box-shadow: 0 16px 40px rgba(0,0,0,0.55); transform: translateY(16px); opacity: 0; transition: transform 0.3s, opacity 0.3s; font-family: var(--z-letter); }
+.s1-pop.toon { transform: none; opacity: 1; }
+@media (max-width: 640px) { .s1-pop { bottom: auto; top: 76px; transform: translateY(-16px); } }
+.s1-pop[hidden] { display: none; }
+.s1-pop img { grid-row: 1 / 3; width: 48px; height: 48px; border-radius: var(--z-hoek-klein); }
+.s1-pop b { font-size: 15px; line-height: 1.3; }
+.s1-pop p { grid-column: 2 / 4; font-size: 13px; color: var(--z-zacht); line-height: 1.4; }
+.s1-pop .s1-weg { grid-row: 1; grid-column: 3; align-self: start; width: 30px; height: 30px; border: 0; border-radius: var(--z-hoek-klein); background: var(--z-vlak2); color: var(--z-zacht); cursor: pointer; font-size: 18px; line-height: 1; }
+.s1-pop .s1-ga { grid-column: 1 / 4; margin-top: 8px; }
+
+/* ---------- voet */
+.voet-in { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; }
+.voet-links { display: flex; flex-wrap: wrap; gap: 6px 18px; }
+.voet-links a { white-space: nowrap; }
+
+/* ---------- gsm */
+@media (max-width: 700px) {
+	.held-rij { margin-top: 16px; gap: 14px; }
+	#groot, #app-kijker.app-kijker { height: 400px; min-height: 400px; }
+	#groot .dia::after, #app-kijker.app-kijker::before { background: linear-gradient(180deg, rgba(11,13,18,0) 20%, rgba(11,13,18,0.8) 55%, #0b0d12 100%); }
+	#groot .tekst { left: 18px; right: 18px; bottom: 40px; max-width: none; }
+	#app-kijker.app-kijker { padding: 0 18px 40px; }
+	#groot h2, #app-kijker h2 { font-size: 34px; margin: 8px 0 8px; }
+	#groot p, #app-kijker p { font-size: 15px; }
+	#groot .knoppen, #app-kijker .app-kijker-knoppen { margin-top: 16px; }
+	#groot .knoppen .z-knop, #app-kijker .knop { flex: 1 1 auto; padding: 0 14px; }
+	.stippen { right: auto; left: 18px; bottom: 16px; }
+	.ltd-t b, .zl-t b { font-size: 19px; }
+}
+@media (max-width: 360px) { #groot h2, #app-kijker h2 { font-size: 30px; } }
+</style>
+</head>
+<body class="z-pagina">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+	<symbol id="i-zoek" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></symbol>
+	<symbol id="i-vrienden" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20v-1a5 5 0 0 1 5-5h3a5 5 0 0 1 5 5v1"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8"/><path d="M18.5 14.2a5 5 0 0 1 3 4.6V20"/></symbol>
+	<symbol id="i-groep" viewBox="0 0 24 24"><path d="M3 21h18"/><path d="M5 21V9l7-5 7 5v12"/><path d="M10 21v-5h4v5"/><path d="M10 11h4"/></symbol>
+	<symbol id="i-ruil" viewBox="0 0 24 24"><path d="M17 3l4 4-4 4"/><path d="M21 7H7"/><path d="M7 21l-4-4 4-4"/><path d="M3 17h14"/></symbol>
+	<symbol id="i-code" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M10.9 12.1L20 3"/><path d="M16 7l3 3"/><path d="M18 5l2 2"/></symbol>
+	<symbol id="i-beker" viewBox="0 0 24 24"><path d="M8 21h8"/><path d="M12 16v5"/><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 6h3v1.5A3.5 3.5 0 0 1 16.6 11"/><path d="M7 6H4v1.5A3.5 3.5 0 0 0 7.4 11"/></symbol>
+	<symbol id="i-pc" viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="12.5" rx="1.5"/><path d="M8 21h8"/><path d="M12 16.5V21"/></symbol>
+	<symbol id="i-schud" viewBox="0 0 24 24"><path d="M16 3h5v5"/><path d="M4 20L21 3"/><path d="M21 16v5h-5"/><path d="M15 15l6 6"/><path d="M4 4l5 5"/></symbol>
+	<symbol id="i-hart" viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-9.5-9.1C1 8 3 4.5 6.6 4.5c2.2 0 3.6 1.2 4.4 2.5.4.6.8.6 1.2 0 .8-1.3 2.2-2.5 4.4-2.5 3.6 0 5.6 3.5 4.1 6.9-2 4.5-8.7 9.1-8.7 9.1z"/></symbol>
+	<symbol id="i-speel" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor" stroke="none"/></symbol>
+	<symbol id="i-bliksem" viewBox="0 0 24 24"><path d="M13 2.5L4.5 13.5H11l-1 8 8.5-11H12z"/></symbol>
+	<symbol id="i-laptop" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19.5h20"/></symbol>
+	<symbol id="i-gsm" viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18h2"/></symbol>
+	<symbol id="i-idee" viewBox="0 0 24 24"><path d="M9 18h6"/><path d="M10 21.5h4"/><path d="M12 2.5a6.5 6.5 0 0 0-3.8 11.8c.5.4.8 1 .8 1.6V16h6v-.1c0-.6.3-1.2.8-1.6A6.5 6.5 0 0 0 12 2.5z"/></symbol>
+	<symbol id="i-pijl" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></symbol>
+	<symbol id="i-klok" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+	<symbol id="i-ltd" viewBox="0 0 24 24"><path d="M6.5 3.5h11l4 5.5L12 20.5 2.5 9z"/><path d="M2.5 9h19"/><path d="M9.5 3.5L8 9l4 11.5L16 9l-1.5-5.5"/></symbol>
+	<symbol id="i-pad" viewBox="0 0 24 24"><rect x="2" y="6.5" width="20" height="11" rx="4"/><path d="M7 10v4"/><path d="M5 12h4"/><circle cx="15.5" cy="12.5" r=".6" fill="currentColor"/><circle cx="18" cy="10.5" r=".6" fill="currentColor"/></symbol>
+</svg>
+
+<header class="balk z-balk">
+	<div class="breed z-breed">
+		<a class="z-logo" href="index.html" aria-label="Zaptor Games, naar het begin">ZAPTOR<i>.</i></a>
+		<nav class="z-nav" aria-label="Menu">
+			<a href="#alle" class="nu">Games</a>
+			<a href="toernooi.html" id="nav-toernooi">Toernooien<span class="z-live" id="nav-live" hidden title="Er is een toernooi bezig"></span></a>
+			<a href="profiel.html#mijn-vrienden">Vrienden</a>
+			<a href="ruilen.html">Ruilen</a>
+			<a href="code.html">Code</a>
+		</nav>
+		<label class="z-zoek">
+			<svg class="z-ic" aria-hidden="true"><use href="#i-zoek"/></svg>
+			<input id="zoek" type="search" placeholder="Zoek een game" autocomplete="off" aria-label="Zoek een game">
+		</label>
+	</div>
+</header>
+
+<main class="breed z-breed">
+	<div id="ev-strook" hidden></div>
+	<div id="app-strook" hidden></div>
+
+	<!-- de grote held (de topgame van Beheer, anders de wisselende foto's) met het toernooiblok ernaast -->
+	<div class="held-rij">
+		<div class="held-links">
+			<section id="app-kijker" hidden></section>
+			<section class="groot" id="groot" aria-label="In de kijker" aria-roledescription="carrousel">
+				<div class="stippen" id="stippen"></div>
+			</section>
+		</div>
+		<aside class="tblok" id="toernooiblok" aria-label="Toernooi" aria-live="polite"></aside>
+	</div>
+	<div id="toernooi-bordje" hidden></div>
+
+	<nav class="snel" aria-label="Samen spelen en codes">
+		<a href="profiel.html#mijn-vrienden"><span class="ic"><svg class="z-ic" aria-hidden="true"><use href="#i-vrienden"/></svg></span><span><b>Vrienden</b><small>Voeg je vrienden toe</small></span></a>
+		<a href="groepen.html"><span class="ic"><svg class="z-ic" aria-hidden="true"><use href="#i-groep"/></svg></span><span><b>Groepen en klassen</b><small>Samen met je ploeg of klas</small></span></a>
+		<a href="ruilen.html" id="k-ruil"><span class="ic"><svg class="z-ic" aria-hidden="true"><use href="#i-ruil"/></svg></span><span><b>Ruilen</b><small>Ruil skins en spelers</small></span></a>
+		<a href="code.html"><span class="ic"><svg class="z-ic" aria-hidden="true"><use href="#i-code"/></svg></span><span><b>Code invullen</b><small>Heb je een code gekregen?</small></span></a>
+	</nav>
+
+	<section id="verder-vak" hidden>
+		<div class="z-kop"><h2>Verder spelen</h2><small>Je laatste games</small></div>
+		<div class="verder" id="verder"></div>
+	</section>
+
+	<section id="nieuw-vak">
+		<div class="z-kop"><h2>Nieuw en vernieuwd</h2><a href="#alle">Alle games</a></div>
+		<div class="z-raster" id="nieuw"></div>
+	</section>
+
+	<section id="alle">
+		<div class="z-kop"><h2 id="raster-titel">Alle games</h2><small id="raster-sub"></small></div>
+		<div class="chips" id="chips" role="tablist" aria-label="Categorieën"></div>
+		<div class="z-raster" id="raster"></div>
+	</section>
+
+	<section aria-label="Meer van Zaptor">
+		<div class="z-kop"><h2>Meer van Zaptor</h2></div>
+		<div class="meer-rij">
+			<a class="ltd" id="ltd" href="limited.html"><span class="ltd-t"><span class="z-tag"><svg class="z-ic" aria-hidden="true"><use href="#i-ltd"/></svg>Gratis, nooit te koop</span><b>Limited Editions</b><small>Exclusieve skins en speciale games. Vul je album!</small><em>Ga kijken</em></span><span class="ltd-w" aria-hidden="true"><img src="beelden/ltd/zapjump_tover.jpg" alt="" loading="lazy"><img src="beelden/ltd/zombiewoud_vlam.jpg" alt="" loading="lazy"><img src="beelden/ltd/zapjump_melkweg.jpg" alt="" loading="lazy"></span></a>
+			<a class="zl-lint" id="zl-lint" href="launcher.html"><span class="zl-t"><span class="z-tag">Voor Windows</span><b>Zaptor Launcher</b><small>Speel op je Windows-pc en installeer grote games. Gratis.</small><em>Meer weten <svg class="z-ic" aria-hidden="true"><use href="#i-pijl"/></svg></em></span><span class="zl-beeld" aria-hidden="true"><svg class="z-ic"><use href="#i-pc"/></svg></span></a>
+		</div>
+		<script>if (window.zaptorLauncher) document.getElementById("zl-lint").hidden = true;</script>
+	</section>
+
+	<div class="onder-rij">
+		<section class="ziggy-vak z-blok">
+			<svg viewBox="110 0 200 200" id="ziggy" role="img" aria-label="Ziggy de giraf, klik voor een nieuwe tip">
+				<path d="M170 150 L178 200 L226 200 L232 150 Z" fill="#e0b13c"/>
+				<rect x="176" y="18" width="12" height="44" rx="6" fill="#9a5a24"/><circle cx="182" cy="18" r="12" fill="#6e4520"/>
+				<rect x="206" y="14" width="12" height="46" rx="6" fill="#9a5a24"/><circle cx="212" cy="14" r="12" fill="#6e4520"/>
+				<path d="M150 110 Q150 60 205 58 L250 62 Q296 70 294 110 Q292 146 250 150 L196 152 Q150 150 150 110 Z" fill="#e0b13c"/>
+				<path d="M240 70 Q300 76 298 112 Q296 146 248 148 Q230 120 240 70 Z" fill="#f0d08a"/>
+				<circle cx="276" cy="100" r="5" fill="#6e4520"/><circle cx="284" cy="118" r="4" fill="#6e4520"/>
+				<path d="M160 76 Q122 56 118 82 Q126 100 162 96 Z" fill="#c9952c"/>
+				<ellipse cx="214" cy="92" rx="15" ry="17" fill="#fff"/><circle cx="219" cy="94" r="9" fill="#0b0d12"/><circle cx="222" cy="90" r="3" fill="#fff"/>
+				<path d="M168 120 q10 -8 20 0 q2 12 -10 14 q-12 -2 -10 -14z" fill="#b8762c"/>
+			</svg>
+			<div>
+				<div class="klein">Tip van Ziggy</div>
+				<h3 data-groet>Hoi, ik ben Ziggy!</h3>
+				<p id="tip"></p>
+				<div data-delen></div>
+			</div>
+		</section>
+
+		<section class="voordelen z-blok" id="waarom" aria-label="Waarom Zaptor Games">
+			<div class="voordeel"><svg class="z-ic" aria-hidden="true"><use href="#i-pad"/></svg><h4><b data-tel id="tel-games">0</b> games</h4><p>Gratis, altijd. Geen download en geen account.</p></div>
+			<div class="voordeel"><svg class="z-ic" aria-hidden="true"><use href="#i-laptop"/></svg><h4>Licht en snel</h4><p>Werkt op een schoollaptop. Hapert het? Kies <a href="#" data-instellingen>Licht</a> bij Instellingen.</p></div>
+			<div class="voordeel"><svg class="z-ic" aria-hidden="true"><use href="#i-gsm"/></svg><h4>Ook op je gsm</h4><p>Duimknoppen op het scherm. Draai je gsm in de breedte.</p></div>
+			<div class="voordeel"><svg class="z-ic" aria-hidden="true"><use href="#i-idee"/></svg><h4>Jouw idee telt</h4><p>Een fout gezien of een idee? <a href="feedback.html">Laat het weten</a>, we lezen alles.</p></div>
+		</section>
+	</div>
+</main>
+
+<footer class="z-voet">
+	<div class="breed z-breed voet-in">
+		<span>© <span id="jaar"></span> Zaptor Games · Gemaakt met <a href="https://godotengine.org" target="_blank" rel="noopener">Godot</a></span>
+		<nav class="voet-links" aria-label="Meer"><a href="groepen.html">Groepen en klassen</a><a href="limited.html">Limited Editions</a><a href="ruilen.html">Ruilen</a><a href="toernooi.html">Toernooien</a><a href="code.html">Code invullen</a><a href="feedback.html">Fout of idee?</a><a href="launcher.html">Zaptor Launcher</a><a href="licenties.html">Licenties &amp; privacy</a></nav>
+	</div>
+</footer>
+
+<script src="games.js"></script>
+<script>
+document.getElementById("jaar").textContent = new Date().getFullYear();
+var Z = window.ZAPTOR;
+var CAT_NAAM = {};
+Z.categorieen.forEach(function (c) { CAT_NAAM[c.id] = c.naam; });
+function ic(naam, kl) { return '<svg class="z-ic' + (kl ? " " + kl : "") + '" aria-hidden="true"><use href="#i-' + naam + '"/></svg>'; }
+var huidigeCat = "alles";
+
+function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+
+// ---------- game van de dag (elke dag een andere, voor iedereen dezelfde)
+var dagGame = Z.games[Math.floor(Date.now() / 86400000) % Z.games.length];
+
+// ---------- een tegel (grote foto, naam, hartje)
+function tegel(g, extra) {
+	var a = document.createElement("a");
+	a.className = "tegel z-kaart";
+	a.href = Z.speelLink(g);
+	var label = g.update ? '<span class="z-label blauw">Update</span>' : g.nieuw ? '<span class="z-label blauw">Nieuw</span>' : g.id === dagGame.id ? '<span class="z-label">Game van de dag</span>' : "";
+	a.innerHTML =
+		'<div class="z-foto"><img src="' + g.beeld + '" alt="" loading="lazy">' + label +
+		'<button class="hart' + (Z.favoriet(g.id) ? " aan" : "") + '" type="button" aria-pressed="' + (Z.favoriet(g.id) ? "true" : "false") + '" aria-label="Favoriet: ' + esc(g.naam) + '">' + ic("hart") + "</button></div>" +
+		"<b>" + esc(g.naam) + "</b><small>" + esc(extra || CAT_NAAM[g.cat]) + "</small>";
+	a.querySelector(".hart").addEventListener("click", function (e) {
+		e.preventDefault();
+		e.stopPropagation();
+		var aan = Z.wisselFavoriet(g.id);
+		this.classList.toggle("aan", aan);
+		this.setAttribute("aria-pressed", aan ? "true" : "false");
+		if (huidigeCat === "favoriet") vulRaster();
+	});
+	return a;
+}
+
+// ---------- categorieën
+var chips = document.getElementById("chips");
+Z.categorieen.forEach(function (c) {
+	var b = document.createElement("button");
+	b.className = "chip z-chip" + (c.id === "alles" ? " aan" : "");
+	b.type = "button";
+	b.dataset.cat = c.id;
+	b.textContent = c.naam;
+	b.addEventListener("click", function () { kiesCat(c.id); });
+	chips.appendChild(b);
+});
+// verras me: een willekeurige game (liefst niet die je net speelde)
+(function () {
+	var b = document.createElement("button");
+	b.className = "chip z-chip dobbel";
+	b.type = "button";
+	b.innerHTML = ic("schud") + "Verras me";
+	b.addEventListener("click", function () {
+		var laatst = (Z.recent()[0] || {}).id;
+		var keuze = Z.games.filter(function (g) { return g.id !== laatst; });
+		var g = keuze[Math.floor(Math.random() * keuze.length)] || Z.games[0];
+		location.href = Z.speelLink(g);
+	});
+	chips.appendChild(b);
+})();
+// schuiven in de rij: vervagen als er nog meer is, het muiswieltje schuift opzij, en slepen met de muis
+(function () {
+	function kijk() { chips.classList.toggle("meer", chips.scrollLeft + chips.clientWidth < chips.scrollWidth - 4); }
+	chips.addEventListener("scroll", kijk, { passive: true });
+	window.addEventListener("resize", kijk);
+	setTimeout(kijk, 0);
+	chips.addEventListener("wheel", function (e) {
+		if (chips.scrollWidth <= chips.clientWidth + 2 || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+		var voor = chips.scrollLeft;
+		chips.scrollLeft += e.deltaY;
+		if (chips.scrollLeft !== voor) e.preventDefault();      // (aan het einde schuift de pagina gewoon verder)
+	}, { passive: false });
+	var sleep = null;
+	chips.addEventListener("pointerdown", function (e) { if (e.pointerType === "mouse" && e.button === 0) sleep = { x: e.clientX, s: chips.scrollLeft, weg: false }; });
+	window.addEventListener("pointermove", function (e) {
+		if (!sleep) return;
+		if (Math.abs(e.clientX - sleep.x) > 8) sleep.weg = true;
+		if (sleep.weg) chips.scrollLeft = sleep.s - (e.clientX - sleep.x);
+	});
+	window.addEventListener("pointerup", function () { if (sleep && sleep.weg) { var g = true; chips.addEventListener("click", function (e) { if (g) { e.stopPropagation(); e.preventDefault(); } g = false; }, { capture: true, once: true }); setTimeout(function () { g = false; }, 50); } sleep = null; });
+})();
+document.querySelectorAll("nav [data-cat]").forEach(function (a) {
+	a.addEventListener("click", function () { kiesCat(a.dataset.cat); });
+});
+function kiesCat(id) {
+	huidigeCat = id;
+	chips.querySelectorAll(".chip").forEach(function (b) { b.classList.toggle("aan", b.dataset.cat === id); });
+	vulRaster();
+}
+
+// ---------- het raster met alle games (met zoeken en categorie)
+var zoek = document.getElementById("zoek");
+zoek.addEventListener("input", function () {
+	vulRaster();
+	if (zoek.value) document.getElementById("alle").scrollIntoView({ block: "start" });
+});
+// zoekbalk op andere pagina's stuurt naar index.html?zoek=...
+try { var zq = new URLSearchParams(location.search).get("zoek"); if (zq) { zoek.value = zq.slice(0, 40); setTimeout(function () { zoek.dispatchEvent(new Event("input")); }, 0); } } catch (e) {}
+function vulRaster() {
+	var raster = document.getElementById("raster");
+	var q = zoek.value.trim().toLowerCase();
+	var lijst = Z.games.filter(function (g) {
+		if (huidigeCat === "favoriet" && !Z.favoriet(g.id)) return false;
+		if (huidigeCat !== "alles" && huidigeCat !== "favoriet" && g.cat !== huidigeCat) return false;
+		if (q && (g.naam + " " + g.kort + " " + CAT_NAAM[g.cat] + " " + g.tags.join(" ")).toLowerCase().indexOf(q) < 0) return false;
+		return true;
+	});
+	raster.innerHTML = "";
+	lijst.forEach(function (g) { raster.appendChild(tegel(g)); });
+	document.getElementById("raster-titel").textContent = huidigeCat === "alles" ? "Alle games" : CAT_NAAM[huidigeCat];
+	document.getElementById("raster-sub").textContent = lijst.length + (lijst.length === 1 ? " game" : " games");
+	if (!lijst.length) {
+		raster.innerHTML = '<div class="leeg">' + (huidigeCat === "favoriet" && !q ? "Nog geen favorieten. Klik op het hartje van een game." : "Geen game gevonden. Probeer een ander woord.") + "</div>";
+	}
+}
+
+// ---------- nieuw en vernieuwd (games met het bordje UPDATE of NIEUW; de grote updates eerst)
+(function () {
+	var r = document.getElementById("nieuw");
+	var l = Z.games.filter(function (g) { return g.update || g.nieuw; }).sort(function (a, b) { return (b.update ? 1 : 0) - (a.update ? 1 : 0); }).slice(0, 4);
+	if (!l.length) { document.getElementById("nieuw-vak").hidden = true; return; }
+	l.forEach(function (g) { r.appendChild(tegel(g, g.update ? "Update: " + g.update.charAt(0) + g.update.slice(1).toLowerCase() : "Nieuw · " + CAT_NAAM[g.cat])); });
+})();
+
+// ---------- verder spelen (wat je laatst speelde)
+function vulVerder() {
+	var r = Z.recent();
+	var vak = document.getElementById("verder-vak");
+	vak.hidden = !r.length;
+	var v = document.getElementById("verder");
+	v.innerHTML = "";
+	r.forEach(function (g) {
+		var n = Z.keer(g.id);
+		v.appendChild(tegel(g, n > 1 ? n + " keer gespeeld" : "1 keer gespeeld"));
+	});
+}
+
+// ---------- in de kijker: wisselt elke 7 seconden (de nieuwste games eerst)
+var dias = Z.games.slice().sort(function (a, b) { return (b.nieuw ? 1 : 0) - (a.nieuw ? 1 : 0); });
+// de grote update van The Football Game staat als eerste (haal dit blokje weg als Seizoen 1 geen nieuws meer is)
+var S1_START = new Date(2026, 11, 7), S1_EIND = new Date(2027, 0, 4);   // maandag 7 december 2026, 4 weken lang
+(function () {
+	var v = Z.game("voetbal");
+	if (!v || !v.update) return;
+	dias.splice(dias.indexOf(v), 1);
+	dias.unshift({ s1: true, id: v.id, naam: v.naam, banner: v.banner, info: "voetbal.html#seizoen1", cat: v.cat, speel: Z.speelLink(v) });
+})();
+function s1Wanneer() {
+	var nu = new Date();
+	if (nu < S1_START) return "Seizoen 1 start maandag 7 december";
+	if (nu < S1_EIND) { var d = Math.ceil((S1_EIND - nu) / 86400000); return "Seizoen 1 is bezig: nog " + d + (d === 1 ? " dag" : " dagen"); }
+	return "";
+}
+var groot = document.getElementById("groot");
+var stippen = document.getElementById("stippen");
+var dia = 0, diaTimer = null;
+dias.forEach(function (g, i) {
+	var d = document.createElement("div");
+	d.className = "dia" + (g.s1 ? " s1" : "");
+	d.setAttribute("role", "group");
+	d.setAttribute("aria-label", (i + 1) + " van " + dias.length + ": " + g.naam);
+	if (g.s1) {
+		var w = s1Wanneer();
+		d.innerHTML = '<img src="' + g.banner + '" alt="">' +
+			'<div class="tekst"><span class="z-tag">Grote update · Seizoen 1</span>' +
+			"<h2>" + esc(g.naam) + "</h2><p>150 nieuwe spelers, 10 divisies, events en een gratis seizoenspad.</p>" +
+			(w ? '<p class="wanneer">' + ic("klok") + esc(w) + "</p>" : "") +
+			'<div class="knoppen"><a class="z-knop" href="' + g.speel + '">' + ic("speel") + 'Speel nu</a><a class="z-knop tweede" href="' + g.info + '">Wat is nieuw</a></div></div>';
+	} else
+	d.innerHTML = '<img src="' + g.banner + '" alt="" ' + (i ? 'loading="lazy"' : "") + '>' +
+		'<div class="tekst"><span class="z-tag">' + (g.update ? "Update · " : g.nieuw ? "Nieuw · " : "") + esc(CAT_NAAM[g.cat]) + "</span>" +
+		"<h2>" + esc(g.naam) + "</h2><p>" + esc(g.kort) + "</p>" +
+		'<div class="knoppen"><a class="z-knop" href="' + Z.speelLink(g) + '">' + ic("speel") + 'Speel nu</a><a class="z-knop tweede" href="' + g.info + '">' + (g.update ? "Wat is nieuw" : "Meer info") + "</a></div></div>";
+	groot.insertBefore(d, stippen);
+	var s = document.createElement("button");
+	s.type = "button";
+	s.setAttribute("aria-label", g.naam);
+	s.addEventListener("click", function () { toonDia(i, true); });
+	stippen.appendChild(s);
+});
+function toonDia(i, zelf) {
+	dia = (i + dias.length) % dias.length;
+	groot.querySelectorAll(".dia").forEach(function (d, j) { d.classList.toggle("aan", j === dia); });
+	stippen.querySelectorAll("button").forEach(function (b, j) { b.classList.toggle("aan", j === dia); b.setAttribute("aria-current", j === dia ? "true" : "false"); });
+	if (zelf) start();
+}
+function start() {
+	clearInterval(diaTimer);
+	if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+	diaTimer = setInterval(function () { if (!document.hidden && !groot.contains(document.activeElement)) toonDia(dia + 1); }, 7000);
+}
+groot.addEventListener("mouseenter", function () { clearInterval(diaTimer); });
+groot.addEventListener("mouseleave", start);
+// vegen op een gsm
+var veegX = null;
+groot.addEventListener("touchstart", function (e) { veegX = e.touches[0].clientX; }, { passive: true });
+groot.addEventListener("touchend", function (e) {
+	if (veegX === null) return;
+	var dx = e.changedTouches[0].clientX - veegX;
+	if (Math.abs(dx) > 40) toonDia(dia + (dx < 0 ? 1 : -1), true);
+	veegX = null;
+});
+
+// ---------- Ziggy geeft tips (klik voor een nieuwe)
+var TIPS = [
+	"In The Football Game kan je tackelen met F. Hebben zij de bal? Dan wordt Spatie ook een tackle!",
+	"Hapert een game op je schoollaptop? Zet bij Instellingen de grafiek op Licht.",
+	"In Zap Racing: hou drift ingedrukt in een bocht en laat los voor een turbo!",
+	"In Zap Jump krijg je 3 sterren als je alle munten pakt én snel genoeg bent.",
+	"In The Run Game kan je in de lucht naar beneden vegen om snel te landen.",
+	"Zombiewoud en The Football Game kan je met z'n tweeën spelen op één toetsenbord!",
+	"Klik op het hartje van een game om hem bij je favorieten te zetten.",
+	"Klik rechts bovenaan op je profiel: daar maak je je eigen profiel en je eigen Ziggy!",
+	"Maak een groep met je vrienden of speel met je hele klas: kies Groepen en klassen.",
+	"Elke dag nieuwe opdrachten in The Football Game en Zombiewoud. Kom morgen terug!",
+	"Schiet in Zombiewoud op een rood vat tussen de zombies voor een kettingreactie.",
+	"Ik heb een lange nek. Daarom zie ik alle munten als eerste!",
+	"In Sterrenjacht wist een Zap-bom alle kogels van het scherm. Bewaar hem voor de eindbaas!",
+	"In Kasteelwacht kunnen kanonnen geen vleermuizen raken. Bouw er boogschutters bij!",
+	"Zwarte ridders in Kasteelwacht hebben een harnas: een ijstoren gaat er dwars door.",
+	"Speel Sterrenjacht samen met een vriend: twee schepen, één missie!",
+	"In Zap Rally is er elke dag een nieuwe wereld. Vandaag woestijn, morgen misschien Snoepland!",
+	"Race in Zap Racing en Zap Rally online met tot 6 spelers!",
+	"Zap Rally: hou Shift vast in de bocht tot de vonken oranje worden. Loslaten = turbo!",
+	"In Ziggy Schaak springt het paard zoals ik: twee stappen rechtdoor en één opzij. Over iedereen heen!",
+	"Elke dag een nieuwe schaakpuzzel in Ziggy Schaak. Voor iedereen dezelfde!",
+	"Ziggy Schaak: win online en je Ziggy-punten gaan omhoog. Wie van je vrienden heeft er het meest?",
+	"Heb je een PlayStation- of Xbox-controller? Sluit hem aan, druk op een knop en speel alle games ermee!",
+	"Niemand online? Kies ONLINE en dan SPEEL ZONDER CODE. Na 20 seconden speelt Robo Ziggy met je mee!",
+	"Nieuw in The Football Game: Seizoen 1! Verzamel 150 spelers en train ze tot 99.",
+	"Nieuw in The Football Game: tik op MODI! Richt je eigen club op, speel een carrière met je eigen ster, reis langs gekke werelden, speel samen 2 tegen 2 of oefen in het Trainingskamp.",
+	"Klim in The Football Game van Divisie 10 naar de Topdivisie. Bovenaan zijn de ploegen echt sterk!",
+	"In de Scoutingmarkt van The Football Game zie je altijd welke speler je koopt. Geen verrassingspakjes!"
+];
+var tipNr = Math.floor(Date.now() / 86400000) % TIPS.length;
+// de eerste week van Seizoen 1 vertelt Ziggy eerst over de update
+if (new Date() < new Date(2026, 11, 14)) tipNr = TIPS.length - 3 + Math.floor(Date.now() / 86400000) % 3;
+function toonTip() { document.getElementById("tip").textContent = TIPS[tipNr % TIPS.length]; }
+document.getElementById("ziggy").addEventListener("click", function () { tipNr++; toonTip(); });
+
+// ---------- teller: aantal games
+document.getElementById("tel-games").textContent = Z.games.length;
+
+// ---------- Ziggy kijkt naar je muis
+(function () {
+	var svg = document.getElementById("ziggy");
+	var pupil = svg.querySelector("circle[r='9']"), glim = svg.querySelector("circle[r='3']");
+	if (!pupil || !glim || !window.matchMedia("(hover: hover)").matches) return;
+	var px = +pupil.getAttribute("cx"), py = +pupil.getAttribute("cy"), gx = +glim.getAttribute("cx"), gy = +glim.getAttribute("cy");
+	var wacht = false;
+	window.addEventListener("mousemove", function (e) {
+		if (wacht) return;
+		wacht = true;
+		requestAnimationFrame(function () {
+			wacht = false;
+			var r = svg.getBoundingClientRect();
+			var ox = r.left + r.width * ((214 - 110) / 200), oy = r.top + r.height * (92 / 200);   // waar het oog staat
+			var dx = e.clientX - ox, dy = e.clientY - oy, d = Math.sqrt(dx * dx + dy * dy) || 1;
+			var k = Math.min(1, d / 200) * 5;
+			pupil.setAttribute("cx", (px - 5 + dx / d * k).toFixed(1));
+			pupil.setAttribute("cy", (py - 2 + dy / d * k).toFixed(1));
+			glim.setAttribute("cx", (gx - 5 + dx / d * k).toFixed(1));
+			glim.setAttribute("cy", (gy - 2 + dy / d * k).toFixed(1));
+		});
+	}, { passive: true });
+})();
+
+vulRaster();
+vulVerder();
+toonDia(0);
+start();
+toonTip();
+// terug naar deze pagina (vorige-knop): "verder spelen" bijwerken
+window.addEventListener("pageshow", vulVerder);
+</script>
+<script src="instellingen.js"></script><script src="namen.js"></script><script src="profiel.js"></script><script src="cadeaus.js"></script><script src="beheer_sleutel.js"></script><script src="beheer.js"></script><script src="vrienden.js"></script><script src="uitdaag.js" defer></script><script src="toernooi.js"></script><script src="evenement_opdrachten.js"></script><script src="evenement.js"></script><script src="winterweken.js"></script>
+<script src="delen.js"></script>
+<script>
+// wil er iemand met jou ruilen? Dan staat er een getal op de knop Ruilen
+window.addEventListener("zaptor-ruil", function () { var R = window.ZAPTOR_RUIL, k = document.getElementById("k-ruil"), f = function () { var n = R.nieuw(); if (n) { k.dataset.n = n; k.title = n === 1 ? "1 voorstel" : n + " voorstellen"; } else { delete k.dataset.n; k.title = ""; } }; R.op(f); f(); });
+// de blikvanger toont wat er NU echt op Limited Editions staat (met de echte klok)
+(function () {
+	var B = window.ZAPTOR_BEHEER, v = document.getElementById("ltd"), t = v.querySelector("small"), k = v.querySelector("em"), ster = v.querySelector("img:last-child"), nu = null, T = [t.textContent, k.textContent, ster.getAttribute("src")];
+	if (!B || !B.limited) return;
+	function tik() {
+		if (!nu) return;
+		var straks = nu.van > B.nu(), s = Math.ceil(((straks ? nu.van : nu.tot) - B.nu()) / 1000), n = function (x) { return (x < 10 ? "0" : "") + x; };
+		if ((straks || nu.tot) && s <= 0) { nu = null; haal(); return; }
+		var d = Math.floor(s / 86400), u = Math.floor(s / 3600) % 24;
+		k.textContent = !straks && !nu.tot ? "Nu te krijgen!" : (straks ? "Over " : "Nog ") + (d ? d + (d === 1 ? " dag " : " dagen ") + u + " u" : n(u) + ":" + n(Math.floor(s / 60) % 60) + ":" + n(s % 60));
+	}
+	function haal() {
+		B.limited(false).then(function (r) {
+			nu = r.lijst[0] || null;
+			t.textContent = nu ? (nu.van > B.nu() ? "Binnenkort: " : "Nu: ") + nu.titel + (r.lijst.length > 1 ? " en nog " + (r.lijst.length - 1) + " meer!" : "") : T[0];
+			k.textContent = T[1]; ster.src = nu && nu.beeld || T[2]; tik();
+		}).catch(function () {});
+	}
+	haal(); setInterval(tik, 1000); setInterval(function () { if (!document.hidden) haal(); }, 120000);
+})();
+
+// ---------- het toernooiblok naast de held.
+// Alleen een toernooi uit de ONDERTEKENDE lijst van de eigenaar (toernooi.js). De top 3 komt uit dezelfde stand als op toernooi.html:
+// een naam staat er alleen als de eigenaar hem goedkeurde, anders "Speler #kenmerk". Geen toernooi: de game van de dag en samen spelen.
+(function () {
+	var T = window.ZAPTOR_TOERNOOI, vak = document.getElementById("toernooiblok"), live = document.getElementById("nav-live");
+	var DAG = 86400000, nuT = null, klokEl = null, topT = 0, merk = "";
+	function el(tag, kl, tekst) { var e = document.createElement(tag); if (kl) e.className = kl; if (tekst !== undefined) e.textContent = tekst; return e; }
+	function tw(x) { return (x < 10 ? "0" : "") + x; }
+	function klok(ms) {
+		var s = Math.max(0, Math.floor(ms / 1000)), d = Math.floor(s / 86400), u = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60);
+		return d ? d + "d " + tw(u) + "u " + tw(m) + "m" : tw(u) + ":" + tw(m) + ":" + tw(s % 60);
+	}
+	function nu() { return T && T.nu ? T.nu() : Date.now(); }
+	function kies() {
+		if (!T || !T.kan) return null;
+		var n = nu();
+		return T.lijst().filter(function (t) { return !t.k && n < t.e && t.a - 3 * DAG < n; }).sort(function (a, b) { return a.a - b.a; })[0] || null;
+	}
+	function zonder() {
+		var g = dagGame;
+		vak.textContent = "";
+		var a = el("a", "tb-dag z-kaart"); a.href = Z.speelLink(g);
+		var f = el("div", "z-foto"), im = el("img"); im.src = g.beeld; im.alt = ""; im.loading = "lazy"; f.appendChild(im); f.appendChild(el("span", "z-label blauw", "Game van de dag"));
+		a.appendChild(f); a.appendChild(el("b", "", g.naam)); a.appendChild(el("small", "", g.kort));
+		vak.appendChild(a);
+		var s = el("div", "z-blok tb-samen");
+		s.appendChild(el("h3", "", "Samen spelen"));
+		s.appendChild(el("p", "", "Speel online met een code, daag een vriend uit om je score te verbeteren of doe mee met je klas."));
+		var l = el("div", "tb-links");
+		[["profiel.html#mijn-vrienden", "vrienden", "Vrienden toevoegen"], ["groepen.html", "groep", "Groepen en klassen"], ["toernooi.html", "beker", "Toernooien"]].forEach(function (x) {
+			var k = el("a"); k.href = x[0]; k.innerHTML = ic(x[1]) + "<span></span>" + ic("pijl"); k.querySelector("span").textContent = x[2]; l.appendChild(k);
+		});
+		s.appendChild(l); vak.appendChild(s);
+	}
+	function met(t) {
+		var g = Z.game(t.s), bezig = t.a <= nu();
+		vak.textContent = "";
+		var b1 = el("div", "z-blok tb-klokblok");
+		b1.appendChild(el("span", "z-tag", bezig ? "Toernooi bezig" : "Toernooi binnenkort"));
+		var n = el("a", "tb-naam", (t.z ? "Zaptor Zaterdag: " : "") + (t.naam || t.uit.naam)); n.href = "toernooi.html"; b1.appendChild(n);
+		b1.appendChild(el("div", "tb-sub", [g ? g.naam : "", t.naam ? t.uit.naam : ""].filter(Boolean).join(" · ") + (t.so === "klas" ? " · klas tegen klas" : t.so === "groep" ? " · groep tegen groep" : "")));
+		klokEl = el("div", "tb-klok"); b1.appendChild(klokEl);
+		vak.appendChild(b1);
+		var b2 = el("div", "z-blok tb-topblok");
+		b2.appendChild(el("h3", "", t.so === "ind" ? "Top 3" : t.so === "klas" ? "Top 3 klassen" : "Top 3 groepen"));
+		var top = el("ol", "tb-top"); b2.appendChild(top);
+		var leeg = el("p", "tb-leeg-tekst", bezig ? "Stand laden..." : "Nog niet begonnen. Hou je klaar!"); b2.appendChild(leeg);
+		var prijs = T.beloning(t); if (prijs) b2.appendChild(el("p", "tb-prijs", "Te winnen: " + prijs));
+		var kn = el("div", "tb-knoppen");
+		if (bezig && g) { var s = el("a", "z-knop klein", "Doe mee"); s.href = Z.speelLink(g); kn.appendChild(s); }
+		var m = el("a", "z-knop klein tweede", bezig ? "Hele stand" : "Meer info"); m.href = "toernooi.html"; kn.appendChild(m);
+		b2.appendChild(kn); vak.appendChild(b2);
+		tik();
+		if (bezig) vulTop(t, top, leeg, false);
+	}
+	function vulTop(t, top, leeg, dwing) {
+		topT = Date.now();
+		T.rijen(t, dwing).then(function (x) {
+			if (!top.isConnected) return;
+			var l = t.so === "ind" ? x.ind : x.ploegen.filter(function (p) { return p.tellen > 0; });
+			top.textContent = "";
+			l.slice(0, 3).forEach(function (r) {
+				var li = el("li", r.ik ? "ik" : ""); li.appendChild(el("span", "", r.plek + ". " + r.naam + (r.ik ? " (jij)" : ""))); li.appendChild(el("b", "", r.tekst)); top.appendChild(li);
+			});
+			leeg.textContent = l.length ? "" : x.ok === false ? "De stand kon niet geladen worden." : "Nog niemand. Wees de eerste!";
+			leeg.hidden = !!l.length;
+		}).catch(function () { if (top.isConnected) leeg.textContent = "De stand kon niet geladen worden."; });
+	}
+	function tik() {
+		if (!nuT || !klokEl) return;
+		var n = nu(), bezig = nuT.a <= n;
+		klokEl.textContent = klok(bezig ? nuT.e - n : nuT.a - n);
+		klokEl.appendChild(el("small", "", bezig ? "tot de winnaars bekend zijn" : "tot de start"));
+		if (n >= nuT.e || (!bezig && nuT.a <= n + 1000)) setTimeout(teken, 1200);
+	}
+	function teken() {
+		var t = kies(), m = t ? t.id + "|" + (t.a <= nu() ? "nu" : "straks") + "|" + t.e : "";
+		live.hidden = !(t && t.a <= nu());
+		if (m === merk && vak.childNodes.length) {
+			if (t && t.a <= nu() && Date.now() - topT > 120000) { var top = vak.querySelector(".tb-top"), leeg = vak.querySelector(".tb-leeg-tekst"); if (top) vulTop(t, top, leeg, false); }
+			return;
+		}
+		merk = m; nuT = t; klokEl = null;
+		if (t) met(t); else zonder();
+	}
+	window.zaptorToernooiBlok = { teken: teken, _met: function (t) { nuT = t; merk = "test"; met(t); } };      // (_met: alleen voor een test op de eigen pc)
+	teken();
+	setInterval(tik, 1000);
+	if (!T || !T.kan) return;
+	T.op(function () { setTimeout(teken, 0); });
+	T.laad().then(teken, function () {});
+	setInterval(function () { if (!document.hidden) teken(); }, 30000);
+})();
+
+// de deelknop van delen.js: hier dezelfde teksten zonder emoji (de knop zelf en wat hij doet blijven gelijk)
+document.addEventListener("DOMContentLoaded", function () {
+	var d = document.querySelector("[data-delen] .delen"); if (!d) return;
+	var k = d.querySelector(".dknop"), wa = d.querySelector("[data-wa]"), ko = d.querySelector("[data-kopie]");
+	if (k) k.innerHTML = ic("vrienden") + "Daag een vriend uit";
+	if (wa) wa.textContent = "Via WhatsApp";
+	if (ko) ko.textContent = "Link kopiëren";
+});
+
+// 1 keer een melding voor wie hier al eerder speelde: The Football Game heeft een grote update.
+// Links onderaan, blokkeert niets, en wijkt als er een andere melding (vrienden, instellingen) open staat.
+(function () {
+	var SL = "zaptor_s1_pop";
+	try {
+		if (localStorage.getItem(SL) || window.zaptorBeheerTest) return;
+		var al = (JSON.parse(localStorage.getItem("zaptor_recent") || "[]") || []).length > 0;
+		if (!al) { localStorage.setItem(SL, "nieuw"); return; }       // eerste bezoek: de grote foto bovenaan is genoeg
+	} catch (e) { return; }
+	var p = document.createElement("aside");
+	p.className = "s1-pop";
+	p.setAttribute("aria-label", "Nieuws");
+	p.innerHTML = '<img src="beelden/gg_icoon.png" alt=""><b>The Football Game heeft een grote update</b><button type="button" class="s1-weg" aria-label="Sluiten">&times;</button>' +
+		'<p>150 spelers, 10 divisies, events en een gratis seizoenspad.</p><a class="s1-ga z-knop klein" href="voetbal.html#seizoen1">Bekijk Seizoen 1</a>';
+	var weg = function () { p.classList.remove("toon"); setTimeout(function () { p.remove(); }, 350); clearInterval(t); };
+	p.querySelector(".s1-weg").addEventListener("click", weg);
+	p.querySelector(".s1-ga").addEventListener("click", function () { clearInterval(t); });
+	var t = 0;
+	function anderOpen() { return !!document.querySelector(".zv:not([hidden]), .zi-achter.open"); }
+	setTimeout(function () {
+		if (anderOpen()) return;                                       // volgende keer dan
+		try { localStorage.setItem(SL, "gezien"); } catch (e) {}
+		document.body.appendChild(p);
+		requestAnimationFrame(function () { requestAnimationFrame(function () { p.classList.add("toon"); }); });
+		t = setInterval(function () { p.hidden = anderOpen(); }, 700);
+		setTimeout(weg, 25000);                                        // na 25 seconden gaat hij vanzelf weg
+	}, 1500);
+})();
+</script>
+</body>
+</html>

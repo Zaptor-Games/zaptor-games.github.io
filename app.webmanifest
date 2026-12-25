@@ -1,0 +1,36 @@
+{
+	"id": "/",
+	"name": "Zaptor Games",
+	"short_name": "Zaptor",
+	"description": "Gratis games van Ziggy de giraf: meteen spelen, geen download, geen account.",
+	"lang": "nl-BE",
+	"dir": "ltr",
+	"start_url": "./?app=1",
+	"scope": "./",
+	"display": "standalone",
+	"display_override": ["standalone", "minimal-ui"],
+	"orientation": "any",
+	"background_color": "#0a1220",
+	"theme_color": "#0a1220",
+	"categories": ["games", "kids", "entertainment"],
+	"prefer_related_applications": false,
+	"icons": [
+		{ "src": "beelden/app/app_icoon_48.png", "sizes": "48x48", "type": "image/png", "purpose": "any" },
+		{ "src": "beelden/app/app_icoon_72.png", "sizes": "72x72", "type": "image/png", "purpose": "any" },
+		{ "src": "beelden/app/app_icoon_96.png", "sizes": "96x96", "type": "image/png", "purpose": "any" },
+		{ "src": "beelden/app/app_icoon_128.png", "sizes": "128x128", "type": "image/png", "purpose": "any" },
+		{ "src": "beelden/app/app_icoon_144.png", "sizes": "144x144", "type": "image/png", "purpose": "any" },
+		{ "src": "beelden/app/app_icoon_152.png", "sizes": "152x152", "type": "image/png", "purpose": "any" },
+		{ "src": "beelden/app/app_icoon_180.png", "sizes": "180x180", "type": "image/png", "purpose": "any" },
+		{ "src": "beelden/app/app_icoon_192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+		{ "src": "beelden/app/app_icoon_256.png", "sizes": "256x256", "type": "image/png", "purpose": "any" },
+		{ "src": "beelden/app/app_icoon_384.png", "sizes": "384x384", "type": "image/png", "purpose": "any" },
+		{ "src": "beelden/app/app_icoon_512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+		{ "src": "beelden/app/app_maskeer_192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+		{ "src": "beelden/app/app_maskeer_512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+	],
+	"shortcuts": [
+		{ "name": "Verder spelen", "short_name": "Verder", "description": "Meteen verder met je laatste game", "url": "./?app=verder", "icons": [{ "src": "beelden/app/app_icoon_96.png", "sizes": "96x96", "type": "image/png" }] },
+		{ "name": "Topgame in de kijker", "short_name": "Topgame", "description": "Speel de game die nu in de kijker staat", "url": "./?app=kijker", "icons": [{ "src": "beelden/app/app_icoon_96.png", "sizes": "96x96", "type": "image/png" }] }
+	]
+}

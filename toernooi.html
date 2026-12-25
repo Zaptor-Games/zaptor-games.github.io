@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' data: blob:; connect-src 'self' https://zaptor-games.github.io data: blob: wss://0.peerjs.com wss://broker.hivemq.com:8884 wss://test.mosquitto.org:8081 wss://relay.primal.net wss://nostr.data.haus wss://relay.ditto.pub; worker-src 'self' blob:; frame-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<script>if(top!==self){var z=0;try{z=top.location.host===location.host}catch(e){}if(!z)document.documentElement.style.display='none'}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Toernooien · Zaptor Games</title>
+<meta name="description" content="Toernooien van Zaptor Games: speel mee, alleen, met je klas of met je groep. Gratis, en je ziet vooraf wat je kan winnen.">
+<!-- seo (gemaakt door tools/website_seo.ps1, niet met de hand aanpassen) -->
+<link rel="canonical" href="https://zaptorgames.netlify.app/toernooi.html">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Zaptor Games">
+<meta property="og:locale" content="nl_BE">
+<meta property="og:url" content="https://zaptorgames.netlify.app/toernooi.html">
+<meta property="og:title" content="Toernooien · Zaptor Games">
+<meta property="og:description" content="Toernooien van Zaptor Games: speel mee, alleen, met je klas of met je groep. Gratis, en je ziet vooraf wat je kan winnen.">
+<meta property="og:image" content="https://zaptorgames.netlify.app/beelden/zaptor_delen.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="/app.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Zaptor">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<script src="app.js"></script>
+<!-- /seo -->
+<meta name="theme-color" content="#0b0d12">
+<link rel="icon" type="image/png" href="beelden/zaptor_logo.png">
+<link rel="stylesheet" href="zaptor.css">
+<style>
+/* Toernooien in de stijl "Strak" (zelfde look als het toernooiblok op index.html). Basis in zaptor.css. */
+.z-logo i { margin-left: -2px; }
+.p-kop { margin: 40px 0 24px; }
+.p-kop h1 { font-size: 40px; font-weight: 800; line-height: 1.1; letter-spacing: -0.5px; margin-top: 8px; }
+.p-kop p { color: var(--z-zacht); font-size: 16px; max-width: 640px; margin-top: 10px; }
+
+/* ---------- een toernooi */
+.toer { padding: 0; margin-bottom: 24px; overflow: hidden; }
+.toer.nu { border-left: 3px solid var(--z-accent); border-radius: 0 var(--z-hoek) var(--z-hoek) 0; }
+.toer-kop { padding: 22px 24px 18px; border-bottom: 1px solid var(--z-vlak2); }
+.etiketten { display: flex; flex-wrap: wrap; gap: 6px; }
+.etiket { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; padding: 3px 8px; border-radius: 4px; border: 1px solid var(--z-rand2); color: var(--z-zacht); }
+.etiket.nu { background: var(--z-accent); border-color: var(--z-accent); color: #fff; }
+.etiket.klaar { background: var(--z-tekst); border-color: var(--z-tekst); color: var(--z-bg); }
+.toer h2 { font-size: 26px; font-weight: 800; line-height: 1.2; margin-top: 12px; overflow-wrap: anywhere; }
+.toer .sub { color: var(--z-stil); font-size: 14px; margin-top: 4px; overflow-wrap: anywhere; }
+.toer-raster { display: grid; grid-template-columns: 340px minmax(0, 1fr); }
+.toer-links { display: flex; flex-direction: column; gap: 22px; padding: 22px 24px; border-right: 1px solid var(--z-vlak2); min-width: 0; }
+.toer-rechts { padding: 22px 24px; min-width: 0; }
+.toer h3 { font-size: 12px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--z-stil); margin-bottom: 8px; }
+.toer p, .toer li { color: var(--z-zacht); font-size: 14px; overflow-wrap: anywhere; }
+.toer p + p { margin-top: 6px; }
+.klokvak .z-tag { letter-spacing: 1.5px; }
+.klok { margin-top: 8px; font-size: 38px; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; letter-spacing: -0.5px; color: var(--z-tekst); }
+.klok small { display: block; margin-top: 6px; font-size: 13px; font-weight: 400; letter-spacing: 0; color: var(--z-stil); }
+.klokvak .z-knop { margin-top: 16px; width: 100%; }
+.prijs { color: var(--z-tekst) !important; font-size: 15px !important; font-weight: 600; }
+.mijn { margin-top: 12px; padding: 10px 12px; border-radius: var(--z-hoek-klein); background: var(--z-accent-zacht); color: var(--z-accent2) !important; font-weight: 600; font-variant-numeric: tabular-nums; }
+.regels { border-top: 1px solid var(--z-vlak2); padding: 18px 24px 22px; }
+.regels ul { list-style: none; display: grid; gap: 6px; }
+.regels li { position: relative; padding-left: 16px; }
+.regels li::before { content: ""; position: absolute; left: 2px; top: 0.6em; width: 5px; height: 5px; border-radius: 50%; background: var(--z-accent); }
+
+/* ---------- de stand */
+.stand-kop { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 4px; }
+.stand-kop h3 { margin: 0; }
+.toer .stand-sub { font-size: 12px !important; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--z-stil) !important; margin: 16px 0 2px; }
+.toer .stand-sub:first-child { margin-top: 4px; }
+table { width: 100%; border-collapse: collapse; font-size: 15px; }
+th, td { text-align: left; padding: 9px 8px; border-bottom: 1px solid var(--z-vlak2); overflow-wrap: anywhere; }
+th { color: var(--z-stil); font-size: 11px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; padding-top: 6px; }
+td:first-child, th:first-child { width: 52px; white-space: nowrap; color: var(--z-stil); font-variant-numeric: tabular-nums; }
+td.getal, th.getal { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+td.getal { color: var(--z-zacht); font-weight: 600; }
+tr.ik td { color: var(--z-accent2); background: var(--z-accent-zacht); }
+tr.wint td:first-child { color: var(--z-accent); font-weight: 700; }
+tr.wint td:first-child .z-ic { width: 14px; height: 14px; margin: -2px 0 0 4px; }
+.toer .kijk { color: var(--z-stil) !important; font-size: 12px !important; margin-top: 12px; }
+.stand-leeg { color: var(--z-stil) !important; padding: 14px 0; }
+.leeg { text-align: center; color: var(--z-zacht); padding: 48px 24px; }
+.leeg .z-ic { width: 36px; height: 36px; color: var(--z-accent); margin: 0 auto 12px; display: block; stroke-width: 1.4; }
+
+.voet-in { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; }
+.voet-links { display: flex; flex-wrap: wrap; gap: 6px 18px; }
+.voet-links a { white-space: nowrap; }
+
+@media (max-width: 900px) {
+	.toer-raster { grid-template-columns: minmax(0, 1fr); }
+	.toer-links { border-right: 0; border-bottom: 1px solid var(--z-vlak2); }
+}
+@media (max-width: 700px) {
+	.p-kop { margin: 28px 0 18px; }
+	.p-kop h1 { font-size: 32px; }
+	.toer-kop, .toer-links, .toer-rechts, .regels { padding-left: 16px; padding-right: 16px; }
+	.toer h2 { font-size: 22px; }
+	.klok { font-size: 34px; }
+	th, td { padding: 8px 5px; font-size: 14px; }
+	td:first-child, th:first-child { width: 42px; }
+}
+/* (zaptor.css: .z-pagina button { font: inherit } wint van .z-knop; voor knoppen die een <button> zijn) */
+.z-pagina button.z-knop { font-size: 15px; font-weight: 700; }
+.z-pagina button.z-knop.tweede { font-weight: 600; }
+.z-pagina button.z-knop.klein { font-size: 14px; }
+/* de vraag van de teller (teller.js zet hem bovenaan; zelfde als op index.html) */
+#zaptor-tel-vraag { margin: 16px 0 0 !important; max-width: none !important; background: var(--z-vlak) !important; border: 1px solid var(--z-rand) !important; border-radius: var(--z-hoek) !important; font-family: var(--z-letter) !important; color: var(--z-zacht) !important; }
+#zaptor-tel-vraag a { color: var(--z-accent2) !important; }
+#zaptor-tel-vraag button { border-radius: var(--z-hoek-klein) !important; font-family: var(--z-letter) !important; font-weight: 700 !important; min-height: 38px; }
+#zaptor-tel-vraag button:first-child { background: var(--z-accent) !important; color: #fff !important; }
+#zaptor-tel-vraag button:last-child { background: transparent !important; color: #cfd5e2 !important; box-shadow: inset 0 0 0 1px var(--z-rand2); }
+</style>
+</head>
+<body class="z-pagina">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+	<symbol id="i-zoek" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></symbol>
+	<symbol id="i-beker" viewBox="0 0 24 24"><path d="M8 21h8"/><path d="M12 16v5"/><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 6h3v1.5A3.5 3.5 0 0 1 16.6 11"/><path d="M7 6H4v1.5A3.5 3.5 0 0 0 7.4 11"/></symbol>
+	<symbol id="i-speel" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor" stroke="none"/></symbol>
+	<symbol id="i-ververs" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.3-4.9L4 8"/><path d="M4 3.5V8h4.5"/><path d="M4 13a8 8 0 0 0 14.3 4.9L20 16"/><path d="M20 20.5V16h-4.5"/></symbol>
+</svg>
+
+<header class="balk z-balk">
+	<div class="breed z-breed">
+		<a class="z-logo" href="index.html" aria-label="Zaptor Games, naar het begin">ZAPTOR<i>.</i></a>
+		<nav class="z-nav" aria-label="Menu">
+			<a href="index.html#alle">Games</a>
+			<a href="toernooi.html" class="nu" aria-current="page">Toernooien<span class="z-live" id="nav-live" hidden title="Er is een toernooi bezig"></span></a>
+			<a href="profiel.html#mijn-vrienden">Vrienden</a>
+			<a href="ruilen.html">Ruilen</a>
+			<a href="code.html">Code</a>
+		</nav>
+		<form class="z-zoek" action="index.html" method="get" role="search">
+			<svg class="z-ic" aria-hidden="true"><use href="#i-zoek"/></svg>
+			<input name="zoek" type="search" placeholder="Zoek een game" autocomplete="off" aria-label="Zoek een game">
+		</form>
+	</div>
+</header>
+
+<main class="breed z-breed">
+	<div class="p-kop">
+		<span class="z-tag"><svg class="z-ic" aria-hidden="true"><use href="#i-beker"/></svg>Gratis meedoen</span>
+		<h1>Toernooien</h1>
+		<p>Speel mee en kijk hoe hoog je komt: alleen, met je klas of met je groep. Je ziet altijd vooraf wat je kan winnen. Alles is gratis.</p>
+	</div>
+	<div id="lijst" aria-live="polite"><div class="leeg z-blok">Even kijken welke toernooien er zijn...</div></div>
+</main>
+
+<footer class="z-voet">
+	<div class="breed z-breed voet-in">
+		<span>© <span id="jaar"></span> Zaptor Games</span>
+		<nav class="voet-links" aria-label="Meer"><a href="index.html">Alle games</a><a href="limited.html">Limited Editions</a><a href="profiel.html">Profiel</a><a href="code.html">Code invullen</a><a href="feedback.html">Fout of idee?</a><a href="licenties.html#privacy">Privacy</a></nav>
+	</div>
+</footer>
+<script src="instellingen.js"></script><script src="games.js"></script><script src="namen.js"></script><script src="profiel.js"></script><script src="cadeaus.js"></script><script src="beheer_sleutel.js"></script><script src="beheer.js"></script><script src="vrienden.js"></script>
+<script src="toernooi_uitdagingen.js"></script><script src="toernooi_lijst.js"></script><script src="toernooi.js"></script>
+<script>
+(function () {
+	"use strict";
+	document.getElementById("jaar").textContent = new Date().getFullYear();
+	var T = window.ZAPTOR_TOERNOOI, Z = window.ZAPTOR, vak = document.getElementById("lijst"), live = document.getElementById("nav-live"), klokken = [], standen = [], merk = "";
+	function el(tag, kl, tekst) { var e = document.createElement(tag); if (kl) e.className = kl; if (tekst !== undefined) e.textContent = tekst; return e; }
+	function ic(naam) { return '<svg class="z-ic" aria-hidden="true"><use href="#i-' + naam + '"/></svg>'; }
+	function datum(t) { return new Date(t).toLocaleString("nl-BE", { weekday: "long", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" }); }
+	function tw(x) { return (x < 10 ? "0" : "") + x; }
+	// de aftelklok zoals op de startpagina: "2d 13u 59m", of "05:12:09" op de laatste dag
+	function klok(doel, onder) {
+		var k = el("div", "klok");
+		klokken.push(function () {
+			var s = Math.max(0, Math.floor((doel - T.nu()) / 1000)), d = Math.floor(s / 86400), u = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60);
+			k.textContent = d ? d + "d " + tw(u) + "u " + tw(m) + "m" : tw(u) + ":" + tw(m) + ":" + tw(s % 60);
+			k.appendChild(el("small", "", onder));
+		});
+		klokken[klokken.length - 1]();
+		return k;
+	}
+	function regels(t) {
+		var u = t.uit, l = [];
+		l.push("Meedoen kan met een profiel. Anderen zien je naam pas als ze goedgekeurd is, tot dan staat er Speler # met je kenmerk.");
+		l.push(u.soort === "som" ? "Alles wat je tijdens het toernooi haalt, telt op" + (u.dagMax ? " (hoogstens " + u.dagMax + " per dag)." : ".") : "Alleen je beste uitslag telt. Je mag zo vaak spelen als je wil.");
+		if (u.bewijs === "spook") l.push("Je rit gaat mee als spoor. Een spoor dat niet bij je tijd past, telt niet.");
+		if (u.bewijs === "schaak" || u.bewijs === "voetbal") l.push("Alleen partijen tegen echte spelers die jullie allebei ondertekenden. Tegen dezelfde speler tellen er hoogstens 3.");
+		if (t.so !== "ind") l.push("De beste " + t.bn + " van elke " + (t.so === "klas" ? "klas" : "groep") + " tellen. Wie bij de start in de " + (t.so === "klas" ? "klas" : "groep") + " zat, telt mee.");
+		l.push("Robots doen niet mee. Valsspelen = geen beloning: de maker van Zaptor Games kijkt alles na en beslist.");
+		l.push("Alles is gratis. Betaal nooit iemand voor iets van Zaptor Games.");
+		return l;
+	}
+	function tabel(koppen, rijen) {
+		var t = el("table"), h = el("tr");
+		koppen.forEach(function (k, i) { h.appendChild(el("th", i === koppen.length - 1 ? "getal" : "", k)); });
+		t.appendChild(h);
+		rijen.forEach(function (r) {
+			var tr = el("tr", (r.ik ? "ik " : "") + (r.wint ? "wint" : ""));
+			r.c.forEach(function (c, i) { tr.appendChild(el("td", i === r.c.length - 1 ? "getal" : "", c)); });
+			if (r.wint) { tr.firstChild.insertAdjacentHTML("beforeend", ic("beker")); tr.firstChild.title = "Wint"; }
+			t.appendChild(tr);
+		});
+		return t;
+	}
+	function kaart(t) {
+		var st = T.stand(t), g = Z.game(t.s), d = el("section", "toer z-blok " + st);
+		var kop = el("div", "toer-kop"), et = el("div", "etiketten");
+		et.appendChild(el("span", "etiket " + (st === "nu" ? "nu" : st === "klaar" ? "klaar" : ""), { nu: "NU BEZIG", straks: "BINNENKORT", voorbij: "AFGELOPEN, WACHT OP DE UITSLAG", klaar: "UITSLAG" }[st]));
+		if (t.z) et.appendChild(el("span", "etiket", "ZAPTOR ZATERDAG"));
+		et.appendChild(el("span", "etiket", t.so === "ind" ? "Iedereen voor zich" : t.so === "klas" ? "Klas tegen klas" : "Groep tegen groep"));
+		kop.appendChild(et);
+		kop.appendChild(el("h2", "", t.naam || t.uit.naam));
+		kop.appendChild(el("p", "sub", (g ? g.naam : t.s) + " · " + t.uit.naam + (t.uit.p === "dag" ? " op Rit #" + (t.p + 1) : t.uit.p === "baan" ? " op baan " + (t.p + 1) : "")));
+		d.appendChild(kop);
+		var r = el("div", "toer-raster"), links = el("div", "toer-links");
+		// de klok (alleen als het bezig is of nog moet beginnen)
+		if (st === "nu" || st === "straks") {
+			var kv = el("div", "klokvak");
+			kv.appendChild(el("span", "z-tag", st === "nu" ? "Nog" : "Begint over"));
+			kv.appendChild(klok(st === "nu" ? t.e : t.a, st === "nu" ? "tot de winnaars bekend zijn" : "tot de start"));
+			if (st === "nu" && g) { var a = el("a", "z-knop"); a.href = Z.speelLink ? Z.speelLink(g) : "speel.html?game=" + g.id; a.innerHTML = ic("speel") + "Speel nu"; kv.appendChild(a); }
+			links.appendChild(kv);
+		}
+		var v1 = el("div"); v1.appendChild(el("h3", "", "Wat moet je doen?")); v1.appendChild(el("p", "", t.uit.uitleg));
+		v1.appendChild(el("p", "", "Van " + datum(t.a) + " tot " + datum(t.e) + "."));
+		var mijn = T.mijnScore(t); if (mijn) v1.appendChild(el("p", "prijs mijn", "Jouw score: " + mijn));
+		links.appendChild(v1);
+		var v2 = el("div"); v2.appendChild(el("h3", "", "Te winnen"));
+		v2.appendChild(el("p", "prijs", T.beloning(t) ? T.wieWint(t) + ": " + T.beloning(t) : "Eeuwige roem!"));
+		if (t.bm) v2.appendChild(el("p", "", "Iedereen die meedoet krijgt " + t.bm + " " + (window.ZAPTOR_CADEAUS[t.s] || { munt: "munten" }).munt + "."));
+		v2.appendChild(el("p", "", "Geen pakjes en geen geluk: je ziet precies wat je wint. De beloning komt vanzelf bij je als de maker de uitslag nakeek."));
+		links.appendChild(v2);
+		r.appendChild(links);
+		var v4 = el("div", "toer-rechts"), sk = el("div", "stand-kop");
+		sk.appendChild(el("h3", "", st === "klaar" ? "Uitslag" : "Stand"));
+		var opn = el("button", "z-knop klein tweede"); opn.type = "button"; opn.innerHTML = ic("ververs") + "Ververs"; sk.appendChild(opn);
+		v4.appendChild(sk);
+		var s = el("div", "", "Stand laden..."); v4.appendChild(s);
+		opn.addEventListener("click", function () { vulStand(t, s, true); });
+		v4.appendChild(el("p", "kijk", "Iedereen rekent de stand zelf na. De maker van Zaptor Games kijkt alles na en beslist wie wint."));
+		r.appendChild(v4);
+		d.appendChild(r);
+		var v3 = el("div", "regels"); v3.appendChild(el("h3", "", "Spelregels")); var ul = el("ul"); regels(t).forEach(function (x) { ul.appendChild(el("li", "", x)); }); v3.appendChild(ul); d.appendChild(v3);
+		standen.push({ t: t, s: s });
+		if (st !== "straks") vulStand(t, s, false);
+		else { s.textContent = ""; s.appendChild(el("p", "stand-leeg", "Nog niet begonnen.")); }
+		return d;
+	}
+	function vulStand(t, s, dwing) {
+		T.rijen(t, dwing).then(function (x) {
+			s.textContent = "";
+			if (t.so !== "ind") {
+				s.appendChild(el("p", "stand-sub", t.so === "klas" ? "Klassen" : "Groepen"));
+				if (!x.ploegen.length) s.appendChild(el("p", "stand-leeg", "Nog geen " + (t.so === "klas" ? "klassen" : "groepen") + " ingeschreven."));
+				else s.appendChild(tabel(["#", t.so === "klas" ? "Klas" : "Groep", "Tellen", "Score"], x.ploegen.slice(0, 30).map(function (p) { return { ik: p.ik, wint: p.wint, c: [String(p.plek), p.naam, p.tellen + "/" + t.bn, p.tekst] }; })));
+				s.appendChild(el("p", "stand-sub", "Spelers"));
+			}
+			if (!x.ind.length) { s.appendChild(el("p", "stand-leeg", x.ok ? "Nog niemand. Wees de eerste!" : "De stand kon niet geladen worden. Is er internet?")); return; }
+			var top = x.ind.slice(0, 25), mij = x.ind.filter(function (y) { return y.ik; })[0];
+			if (mij && top.indexOf(mij) < 0) top.push(mij);
+			s.appendChild(tabel(["#", "Speler", "Score"], top.map(function (y) { return { ik: y.ik, wint: y.wint, c: [String(y.plek), y.naam + (y.ik ? " (jij)" : ""), y.tekst] }; })));
+		}).catch(function () { s.textContent = ""; s.appendChild(el("p", "stand-leeg", "De stand kon niet geladen worden.")); });
+	}
+	function leeg(tekst) { var d = el("div", "leeg z-blok"); d.innerHTML = ic("beker"); d.appendChild(el("p", "", tekst)); return d; }
+	function teken() {
+		var l = T.lijst().filter(function (t) { return t.k ? T.nu() - t.e < 14 * 86400000 : true; }).sort(function (a, b) { var o = { nu: 0, straks: 1, voorbij: 2, klaar: 3 }; return o[T.stand(a)] - o[T.stand(b)] || a.a - b.a; });
+		live.hidden = !l.some(function (t) { return T.stand(t) === "nu"; });
+		var m = JSON.stringify(l.map(function (t) { return [t.id, T.stand(t), t.w, t.dq.length]; }));
+		if (m === merk) return; merk = m; klokken = []; standen = [];
+		vak.textContent = "";
+		if (!l.length) { vak.appendChild(leeg("Er is nu geen toernooi. Kom gauw terug: de maker van Zaptor Games kondigt ze hier aan!")); return; }
+		l.forEach(function (t) { vak.appendChild(kaart(t)); });
+	}
+	if (!T || !T.kan) { vak.textContent = ""; vak.appendChild(leeg("Toernooien werken niet in deze browser.")); return; }
+	T.op(teken);
+	T.laad().then(function () { teken(); return T.ververs(true); }).then(function () { merk = ""; teken(); });
+	setInterval(function () { klokken.forEach(function (f) { f(); }); }, 1000);
+	setInterval(function () { if (!document.hidden) { T.ververs(false).then(teken).then(function () { standen.forEach(function (x) { if (T.stand(x.t) === "nu") vulStand(x.t, x.s, true); }); }); } }, 60000);
+})();
+</script>
+</body>
+</html>

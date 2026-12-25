@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' data: blob:; connect-src 'self' https://zaptor-games.github.io data: blob: wss://0.peerjs.com wss://broker.hivemq.com:8884 wss://test.mosquitto.org:8081 wss://relay.primal.net wss://nostr.data.haus wss://relay.ditto.pub; worker-src 'self' blob:; frame-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<script>if(top!==self){var z=0;try{z=top.location.host===location.host}catch(e){}if(!z)document.documentElement.style.display='none'}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Geen internet · Zaptor Games</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0b0d12">
+<link rel="icon" type="image/png" href="beelden/zaptor_logo.png">
+<style>
+/* Zonder internet: stijl "Strak", maar helemaal in deze pagina zelf (de helper toont ze ook op adressen diep in een map,
+   waar zaptor.css niet altijd bewaard is). Zelfde kleuren als zaptor.css. */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { min-height: 100vh; display: flex; flex-direction: column; background: #0b0d12; color: #fff; font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif; font-size: 15px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+.balk { border-bottom: 1px solid #1c2030; }
+.balk div { width: min(1280px, 100% - 32px); margin-inline: auto; min-height: 56px; display: flex; align-items: center; }
+.logo { color: #fff; font-weight: 800; font-size: 18px; letter-spacing: 3px; }
+.logo i { font-style: normal; color: #3d8bff; margin-left: -2px; }
+main { flex: 1; display: grid; place-items: center; padding: 40px 16px; text-align: center; }
+.vak { width: min(560px, 100%); }
+.ziggy { width: 96px; height: 96px; margin: 0 auto 20px; display: block; border-radius: 8px; background: #1c2030; }
+.tag { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: #3d8bff; }
+.tag svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+h1 { font-size: 34px; font-weight: 800; line-height: 1.1; letter-spacing: -0.5px; margin-top: 8px; }
+p { color: #aab2c5; font-size: 16px; margin-top: 10px; }
+button { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; margin-top: 24px; padding: 0 24px; border-radius: 6px; border: 1px solid #3d8bff; background: #3d8bff; color: #fff; font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; }
+button:hover { background: #5c9dff; border-color: #5c9dff; }
+button:focus-visible, a:focus-visible { outline: 2px solid #3d8bff; outline-offset: 2px; }
+#zonder { margin-top: 36px; text-align: left; }
+#zonder[hidden] { display: none; }
+#zonder h2 { font-size: 12px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: #6b748a; }
+#lijst { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 160px), 1fr)); gap: 8px; margin-top: 12px; }
+#lijst a { display: flex; align-items: center; gap: 10px; min-width: 0; padding: 8px 10px; border-radius: 8px; background: #151925; border: 1px solid #1c2030; color: #fff; text-decoration: none; font-size: 14px; font-weight: 600; line-height: 1.2; }
+#lijst a:hover { border-color: #2c3448; }
+#lijst span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#lijst img { width: 36px; height: 36px; border-radius: 6px; flex: none; }
+@media (max-width: 700px) { h1 { font-size: 28px; } button { width: 100%; } }
+</style>
+</head>
+<body>
+<header class="balk"><div><span class="logo">ZAPTOR<i>.</i></span></div></header>
+<main>
+	<div class="vak">
+		<svg class="ziggy" viewBox="110 0 200 200" role="img" aria-label="Ziggy de giraf">
+			<path d="M170 150 L178 200 L226 200 L232 150 Z" fill="#e0b13c"/>
+			<rect x="176" y="18" width="12" height="44" rx="6" fill="#9a5a24"/><circle cx="182" cy="18" r="12" fill="#6e4520"/>
+			<rect x="206" y="14" width="12" height="46" rx="6" fill="#9a5a24"/><circle cx="212" cy="14" r="12" fill="#6e4520"/>
+			<path d="M150 110 Q150 60 205 58 L250 62 Q296 70 294 110 Q292 146 250 150 L196 152 Q150 150 150 110 Z" fill="#e0b13c"/>
+			<path d="M240 70 Q300 76 298 112 Q296 146 248 148 Q230 120 240 70 Z" fill="#f0d08a"/>
+			<path d="M160 76 Q122 56 118 82 Q126 100 162 96 Z" fill="#c9952c"/>
+			<ellipse cx="214" cy="92" rx="15" ry="17" fill="#fff"/><circle cx="219" cy="94" r="9" fill="#0b0d12"/><circle cx="222" cy="90" r="3" fill="#fff"/>
+			<path d="M168 120 q10 -8 20 0 q2 12 -10 14 q-12 -2 -10 -14z" fill="#b8762c"/>
+		</svg>
+		<span class="tag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 8.5a15 15 0 0 1 20 0"/><path d="M5.5 12a10 10 0 0 1 13 0"/><path d="M9 15.5a5 5 0 0 1 6 0"/><path d="M3 3l18 18"/></svg>Geen verbinding</span>
+		<h1>Oei, geen internet!</h1>
+		<p>Ziggy vindt de verbinding niet. Kijk of je wifi of mobiele data aan staat en probeer het opnieuw.</p>
+		<button type="button" id="opnieuw">Opnieuw proberen</button>
+		<section id="zonder" hidden>
+			<h2>Deze games kan je nu zonder internet spelen</h2>
+			<div id="lijst"></div>
+		</section>
+	</div>
+</main>
+<script src="games.js"></script>
+<script>
+document.getElementById("opnieuw").addEventListener("click", function () { location.reload(); });
+addEventListener("online", function () { location.reload(); });
+// welke games heeft de helper (app_sw.js) al helemaal bewaard? (alleen hier in de browser nagekeken, niets wordt verstuurd)
+(function () {
+	if (!window.caches || !window.ZAPTOR) return;
+	var b = new URL("./", location.href).href;
+	function heeft(u) { return caches.match(new URL(u, b).href).then(function (r) { return !!r; }).catch(function () { return false; }); }
+	Promise.all([heeft("speel.html"), heeft("spel/index.wasm.gz")]).then(function (x) {
+		if (!x[0] || !x[1]) return;
+		return Promise.all(ZAPTOR.games.map(function (g) { return Promise.all([heeft(g.map + "/index.pck"), heeft(g.map + "/index.html")]).then(function (y) { return y[0] && y[1] ? g : null; }); }));
+	}).then(function (l) {
+		l = (l || []).filter(Boolean); if (!l.length) return;
+		var lijst = document.getElementById("lijst");
+		l.forEach(function (g) {
+			var a = document.createElement("a"); a.href = "speel.html?game=" + encodeURIComponent(g.id);
+			var i = document.createElement("img"); i.src = g.icoon; i.alt = ""; a.appendChild(i);
+			var s = document.createElement("span"); s.textContent = g.naam; a.appendChild(s); lijst.appendChild(a);
+		});
+		document.getElementById("zonder").hidden = false;
+	});
+})();
+</script>
+</body>
+</html>
